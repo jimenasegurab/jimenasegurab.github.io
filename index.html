@@ -1939,6 +1939,61 @@
       }
     }
 
+    /* =========================================================
+       TOPIC BAR (publications)
+       ========================================================= */
+
+    .topic-bar{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:14px 18px;
+      max-width:1100px;
+      background:linear-gradient(135deg,#FBE4EC 0%,#F8DCE7 100%);
+      border:1px solid #F0C9D8;
+      padding:20px 24px;
+      margin:0 0 44px;
+      box-shadow:0 8px 24px rgba(214,122,152,0.10);
+    }
+    .topic-hint{
+      width:100%;
+      font-family:'Inter', sans-serif;
+      font-size:12px;
+      letter-spacing:0.04em;
+      color:var(--ink-soft);
+      margin-top:-4px;
+    }
+    .topic-bar-label{
+      font-family:'Cormorant Garamond', serif;
+      font-style:italic;
+      font-weight:700;
+      font-size:24px;
+      color:var(--ink);
+      margin-right:10px;
+      white-space:nowrap;
+    }
+    .topic-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .topic-pill{
+      font-family:'Inter', sans-serif;
+      font-size:14px;
+      font-weight:500;
+      color:#9A4F6C;
+      background:rgba(255,255,255,0.65);
+      border:1px solid #EBB8CB;
+      border-radius:6px;
+      padding:8px 16px;
+      transition:background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .topic-pill:hover{
+      background:#fff;
+      border-color:var(--rose-deep);
+      transform:translateY(-1px);
+    }
+
   </style>
 </head>
 
@@ -2483,6 +2538,18 @@
       <h2 class="pub-title">
         Publications
       </h2>
+
+      <div class="topic-bar">
+        <span class="topic-hint">Research areas · click to see related work in the portfolio</span>
+        <span class="topic-bar-label">Topics</span>
+        <div class="topic-pills">
+          <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport</a>
+          <a class="topic-pill" href="portfolio.html?topic=rl">Reinforcement learning</a>
+          <a class="topic-pill" href="portfolio.html?topic=generative">Generative models</a>
+          <a class="topic-pill" href="portfolio.html?topic=sb">Schrödinger bridges</a>
+          <a class="topic-pill" href="portfolio.html?topic=diffusion">Diffusion models</a>
+        </div>
+      </div>
 
 
       <div class="entries">
