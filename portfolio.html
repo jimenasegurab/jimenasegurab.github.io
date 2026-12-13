@@ -347,6 +347,17 @@ footer{
   .card{ transition:transform .2s ease, box-shadow .2s ease, opacity .25s ease; }
   .grid.previewing .card:not(.match){ opacity:0.35; }
   .card.hidden{ display:none; }
+
+  .topic-bar{ flex-direction:column; align-items:stretch; gap:14px; }
+  .topic-hint{ margin-top:0; }
+  .topic-row{ display:flex; align-items:flex-start; gap:12px 18px; }
+  .topic-row .topic-bar-label{ flex:0 0 150px; margin-right:0; padding-top:4px; }
+  .topic-row .topic-pills{ flex:1; }
+  .topic-count{ font-size:12px; opacity:0.6; margin-left:4px; }
+  @media (max-width:640px){
+    .topic-row{ flex-direction:column; }
+    .topic-row .topic-bar-label{ flex:none; }
+  }
 </style>
 </head>
 <body>
@@ -358,20 +369,32 @@ footer{
   <a class="scholar-link" href="https://scholar.google.com/citations?user=NRhphvgAAAAJ&hl=en&authuser=2">Complete list on Google Scholar</a>
 
   <div class="topic-bar" id="topic-bar">
-    <span class="topic-hint">Research areas · hover to preview, click to filter</span>
-    <span class="topic-bar-label">Topics</span>
-    <div class="topic-pills">
-      <button class="topic-pill" data-topic="ot">Optimal transport</button>
-      <button class="topic-pill" data-topic="rl">Reinforcement learning</button>
-      <button class="topic-pill" data-topic="generative">Generative models</button>
-      <button class="topic-pill" data-topic="sb">Schrödinger bridges</button>
-      <button class="topic-pill" data-topic="diffusion">Diffusion models</button>
+    <span class="topic-hint">Research areas · hover to preview, click to filter my papers</span>
+    <div class="topic-row">
+      <span class="topic-bar-label">Methods</span>
+      <div class="topic-pills">
+        <button class="topic-pill" data-topic="ot">Optimal transport <span class="topic-count">12</span></button>
+        <button class="topic-pill" data-topic="rl">Reinforcement learning <span class="topic-count">6</span></button>
+        <button class="topic-pill" data-topic="generative">Generative models <span class="topic-count">3</span></button>
+        <button class="topic-pill" data-topic="sb">Schrödinger bridges <span class="topic-count">4</span></button>
+        <button class="topic-pill" data-topic="diffusion">Diffusion models <span class="topic-count">3</span></button>
+      </div>
+    </div>
+    <div class="topic-row">
+      <span class="topic-bar-label">Applications</span>
+      <div class="topic-pills">
+        <button class="topic-pill" data-topic="decentralized">Decentralized training <span class="topic-count">7</span></button>
+        <button class="topic-pill" data-topic="posttraining">LLM post-training <span class="topic-count">3</span></button>
+        <button class="topic-pill" data-topic="geneval">Generative modeling evaluation <span class="topic-count">1</span></button>
+        <button class="topic-pill" data-topic="cellag">Cellular agriculture <span class="topic-count">4</span></button>
+        <button class="topic-pill" data-topic="cellstate">Cell state modeling <span class="topic-count">3</span></button>
+      </div>
     </div>
   </div>
 
   <div class="grid">
 
-    <div class="card" data-topics="sb rl ot diffusion">
+    <div class="card" data-topics="sb rl ot diffusion posttraining">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="chBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -508,7 +531,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot">
+    <div class="card" data-topics="ot decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="fBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -674,7 +697,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot">
+    <div class="card" data-topics="ot decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="mBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -798,7 +821,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="rl ot sb">
+    <div class="card" data-topics="rl ot sb decentralized posttraining">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="wBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -927,7 +950,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot sb rl">
+    <div class="card" data-topics="ot sb rl decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="wgBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1013,7 +1036,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot rl">
+    <div class="card" data-topics="ot rl posttraining">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="srBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1125,7 +1148,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot">
+    <div class="card" data-topics="ot decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="blBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1200,7 +1223,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot rl">
+    <div class="card" data-topics="ot rl decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="jfBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1256,7 +1279,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="rl">
+    <div class="card" data-topics="rl decentralized">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="hbBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1328,7 +1351,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="generative">
+    <div class="card" data-topics="generative cellag">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="d3Blur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1467,7 +1490,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="generative ot diffusion">
+    <div class="card" data-topics="generative ot diffusion cellag">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="agiBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1554,7 +1577,7 @@ footer{
           <a class="paper-pill" href="#">Article</a>
         </div>
       </div>
-    </div><div class="card" data-topics="generative ot">
+    </div><div class="card" data-topics="generative ot geneval cellag">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="ttBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1666,7 +1689,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot sb diffusion">
+    <div class="card" data-topics="ot sb diffusion cellag cellstate">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="caBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1758,7 +1781,7 @@ footer{
 
 
 
-    <div class="card" data-topics="">
+    <div class="card" data-topics="cellstate">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="orgBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -1934,7 +1957,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot">
+    <div class="card" data-topics="ot cellstate">
       <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="otBlur" x="-60%" y="-60%" width="220%" height="220%">
