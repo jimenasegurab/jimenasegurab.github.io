@@ -1994,6 +1994,17 @@
       transform:translateY(-1px);
     }
 
+  .topic-bar{ flex-direction:column; align-items:stretch; gap:14px; }
+  .topic-hint{ margin-top:0; }
+  .topic-row{ display:flex; align-items:flex-start; gap:12px 18px; }
+  .topic-row .topic-bar-label{ flex:0 0 150px; margin-right:0; padding-top:4px; }
+  .topic-row .topic-pills{ flex:1; }
+  .topic-count{ font-size:12px; opacity:0.6; margin-left:4px; }
+  @media (max-width:640px){
+    .topic-row{ flex-direction:column; }
+    .topic-row .topic-bar-label{ flex:none; }
+  }
+
   </style>
 </head>
 
@@ -2541,16 +2552,27 @@
 
       <div class="topic-bar">
         <span class="topic-hint">Research areas · click to see related work in the portfolio</span>
-        <span class="topic-bar-label">Topics</span>
-        <div class="topic-pills">
-          <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport</a>
-          <a class="topic-pill" href="portfolio.html?topic=rl">Reinforcement learning</a>
-          <a class="topic-pill" href="portfolio.html?topic=generative">Generative models</a>
-          <a class="topic-pill" href="portfolio.html?topic=sb">Schrödinger bridges</a>
-          <a class="topic-pill" href="portfolio.html?topic=diffusion">Diffusion models</a>
+        <div class="topic-row">
+          <span class="topic-bar-label">Methods</span>
+          <div class="topic-pills">
+            <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport <span class="topic-count">12</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=rl">Reinforcement learning <span class="topic-count">6</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=generative">Generative models <span class="topic-count">3</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=sb">Schrödinger bridges <span class="topic-count">4</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=diffusion">Diffusion models <span class="topic-count">3</span></a>
+          </div>
+        </div>
+        <div class="topic-row">
+          <span class="topic-bar-label">Applications</span>
+          <div class="topic-pills">
+            <a class="topic-pill" href="portfolio.html?topic=decentralized">Decentralized training <span class="topic-count">7</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=posttraining">LLM post-training <span class="topic-count">3</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=geneval">Generative modeling evaluation <span class="topic-count">1</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=cellag">Cellular agriculture <span class="topic-count">4</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=cellstate">Cell state modeling <span class="topic-count">3</span></a>
+          </div>
         </div>
       </div>
-
 
       <div class="entries">
 
