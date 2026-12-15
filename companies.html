@@ -1,283 +1,363 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research Companies | Jimena Segura Béjar </title>
+<title>Research Companies | Jimena Segura</title>
 <link rel="icon" type="image/png" href="me.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #FBF1F3;
-    --bg-deep: #F5E1E7;
-    --ink: #4A4750;
-    --ink-soft: #8B8790;
-    --rose: #EBA9C0;
-    --rose-deep: #D67A98;
-    --rose-card: #E9A9C4;
-    --line: #E8D3DC;
+    --bg:#FBF1F3;
+    --ink:#4A4750;
+    --ink-soft:#8B8790;
+    --rose:#EBA9C0;
+    --rose-deep:#D67A98;
+    --rose-card:#E9A9C4;
+    --plum:#9A4F6C;
+    --lavender:#CDB8EA;
+    --line:#E8D3DC;
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
 
   body{
-    background:var(--bg);
+    min-height:100vh;
     color:var(--ink);
     font-family:'Cormorant Garamond', serif;
     line-height:1.7;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(244,198,220,0.65), transparent 34%),
+      radial-gradient(circle at 8% 30%, rgba(217,199,242,0.45), transparent 36%),
+      radial-gradient(circle at 92% 78%, rgba(241,182,208,0.45), transparent 32%),
+      radial-gradient(circle at 15% 92%, rgba(250,214,230,0.6), transparent 38%),
+      linear-gradient(170deg, #fdeef4 0%, #fce6ef 45%, #fbe1ec 100%);
+  }
+
+  /* soft film grain */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.04;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   a{ color:inherit; text-decoration:none; }
 
   .wrap{
-    max-width:1280px;
+    position:relative;
+    max-width:1180px;
     margin:0 auto;
     padding:70px 40px 120px;
   }
 
   .back-link{
-    display:inline-block;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
     font-size:19px;
-    font-weight:700;
+    font-weight:600;
     letter-spacing:0.02em;
     color:var(--ink-soft);
-    margin-bottom:40px;
+    margin-bottom:56px;
+    transition:color .2s ease, gap .2s ease;
   }
-  .back-link:hover{ color:var(--rose-deep); }
+  .back-link:hover{ color:var(--rose-deep); gap:12px; }
+
+  /* ---------- header ---------- */
+
+  .eyebrow{
+    display:block;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin-bottom:14px;
+  }
 
   h1{
-    font-family:'Cormorant Garamond', serif;
     font-weight:700;
-    font-size:clamp(50px, 8vw, 88px);
-    margin-bottom:12px;
-    color:var(--ink);
+    font-size:clamp(50px, 8vw, 92px);
     line-height:1.02;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+
+  .word-wrap{ position:relative; display:inline-block; }
+
+  .name-icon{
+    position:absolute;
+    top:0.3em;
+    left:100%;
+    margin-left:-0.05em;
+    width:clamp(22px, 2.2vw, 34px);
+    height:auto;
+    filter:drop-shadow(0 2px 6px rgba(117,82,183,0.2));
+    animation:flutter 3.5s ease-in-out infinite;
+  }
+
+  @keyframes flutter{
+    0%  { transform:translate(0,0) rotate(-8deg); }
+    25% { transform:translate(3px,-6px) rotate(2deg); }
+    50% { transform:translate(-2px,-10px) rotate(-10deg); }
+    75% { transform:translate(4px,-4px) rotate(4deg); }
+    100%{ transform:translate(0,0) rotate(-8deg); }
   }
 
   .roles-subtitle{
-    font-family:'Cormorant Garamond', serif;
-    font-weight:600;
-    font-style:normal;
-    font-size:22px;
-    color:var(--rose-deep);
-    margin-bottom:50px;
+    font-style:italic;
+    font-weight:500;
+    font-size:24px;
+    color:var(--plum);
+    margin-bottom:64px;
   }
 
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(380px, 1fr));
-    gap:40px;
-  }
-
-  .card{
-    border-radius:0;
-    overflow:hidden;
-    background:var(--rose-card);
-    box-shadow:0 10px 30px rgba(214,122,152,0.18);
-    display:flex;
-    flex-direction:column;
-    cursor:pointer;
-    transition:transform .2s ease, box-shadow .2s ease;
-  }
-  .card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 16px 36px rgba(214,122,152,0.26);
-  }
-
-  .card:active{
-    transform:translateY(-1px) scale(0.99);
-  }
-
-  .card:active .card-body{
-    filter:brightness(1.32) saturate(1.4);
-    animation-duration:1.4s;
-  }
-
-  .card-preview{
-    background:#fff;
-    min-height:380px;
+  .ornament{
     display:flex;
     align-items:center;
-    justify-content:center;
-    padding:0;
-    overflow:hidden;
+    gap:14px;
+    margin:-40px 0 56px;
+    color:var(--rose);
+    max-width:340px;
   }
-  .card-preview img{
+  .ornament::before,
+  .ornament::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  /* ---------- feature card ---------- */
+
+  .feature{
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    background:rgba(255,255,255,0.45);
+    border:1px solid rgba(235,169,192,0.55);
+    box-shadow:
+      0 30px 70px rgba(214,122,152,0.18),
+      0 2px 0 rgba(255,255,255,0.8) inset;
+    backdrop-filter:blur(6px);
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .feature:hover{
+    transform:translateY(-4px);
+    box-shadow:0 38px 80px rgba(214,122,152,0.24);
+  }
+
+  .feature-image{
+    position:relative;
+    min-height:520px;
+    overflow:hidden;
+    background:var(--rose-card);
+  }
+  .feature-image img{
+    position:absolute;
+    inset:0;
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:center;
     display:block;
+    transform:scale(1.02);
+    transition:transform 1.2s ease;
   }
-  .card-preview .placeholder{
+  .feature:hover .feature-image img{ transform:scale(1.07); }
+
+  /* soft pink veil over the photo */
+  .feature-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(233,169,196,0.35) 100%),
+      linear-gradient(90deg, rgba(255,255,255,0) 70%, rgba(251,228,236,0.45) 100%);
+    pointer-events:none;
+  }
+
+  .feature-index{
+    position:absolute;
+    top:22px;
+    left:24px;
+    z-index:2;
     font-family:'Inter', sans-serif;
-    font-size:12px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--rose);
-  }
-
-  .card-body{
-    padding:34px 34px 38px;
+    font-size:11px;
+    letter-spacing:0.28em;
     color:#fff;
-    background:linear-gradient(
-      90deg,
-      var(--rose-card) 0%,
-      #F6D9E7 25%,
-      var(--rose-card) 50%,
-      var(--rose-card) 100%
-    );
-    background-size:300% 100%;
-    animation:shimmerLight 7s ease-in-out infinite;
-    transition:filter .25s ease;
+    background:rgba(154,79,108,0.35);
+    backdrop-filter:blur(6px);
+    padding:7px 12px;
   }
 
-  @keyframes shimmerLight{
-    0%{ background-position:0% 50%; }
-    50%{ background-position:100% 50%; }
+  .feature-body{
+    position:relative;
+    padding:64px 56px 56px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:
+      linear-gradient(120deg, rgba(251,228,236,0.9) 0%, rgba(246,217,231,0.75) 35%, rgba(255,255,255,0.65) 55%, rgba(246,217,231,0.8) 100%);
+    background-size:250% 100%;
+    animation:shimmer 9s ease-in-out infinite;
+  }
+
+  @keyframes shimmer{
+    0%  { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
     100%{ background-position:0% 50%; }
   }
 
-  .card-body h3{
-    font-family:'Cormorant Garamond', serif;
-    font-weight:700;
-    font-size:32px;
-    margin-bottom:8px;
-    color:#ffffff;
-    text-shadow:0 1px 3px rgba(0,0,0,0.15);
+  .feature-tag{
+    font-family:'Inter', sans-serif;
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin-bottom:22px;
   }
 
-  .card-body .tag{
+  .feature-body h2{
+    font-weight:600;
+    font-size:clamp(52px, 6vw, 78px);
+    letter-spacing:0.14em;
+    line-height:1;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+
+  .feature-tagline{
     font-style:italic;
-    font-size:18px;
-    color:#ffffff;
-    opacity:0.95;
-    margin-bottom:16px;
-    display:block;
+    font-weight:500;
+    font-size:24px;
+    line-height:1.45;
+    color:var(--plum);
+    margin-bottom:28px;
+    max-width:420px;
   }
 
-  .card-body .location{
+  .divider{
+    width:64px;
+    height:1px;
+    background:var(--rose-deep);
+    opacity:0.6;
+    margin-bottom:26px;
+  }
+
+  .location{
     display:flex;
     align-items:center;
-    gap:6px;
+    gap:8px;
     font-family:'Inter', sans-serif;
-    font-size:14px;
-    font-weight:600;
-    color:#fff;
-    margin-bottom:16px;
-  }
-
-  .card-body .location svg{
-    width:14px;
-    height:14px;
-    flex-shrink:0;
-  }
-
-  .card-body p{
-    font-family:'Cormorant Garamond', serif;
+    font-size:13px;
     font-weight:500;
-    font-size:17px;
-    line-height:1.6;
-    letter-spacing:0.01em;
-    color:#ffffff;
-    text-shadow:0 1px 2px rgba(0,0,0,0.12);
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-bottom:38px;
   }
+  .location svg{ width:14px; height:14px; color:var(--rose-deep); flex-shrink:0; }
 
   .card-footer{
     display:flex;
     flex-wrap:wrap;
-    align-items:center;
-    gap:16px;
-    margin-top:24px;
+    gap:12px;
   }
 
-  .visit-link{
+  .pill{
     font-family:'Inter', sans-serif;
-    font-size:14px;
-    font-weight:600;
-    color:#fff;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--plum);
+    background:rgba(255,255,255,0.6);
+    border:1px solid rgba(214,122,152,0.55);
+    padding:11px 22px;
+    transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
   }
-  .visit-link:hover{ opacity:0.85; }
-
-  .paper-pill{
-    font-family:'Inter', sans-serif;
-    font-size:13px;
-    font-weight:600;
+  .pill:hover{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
     color:#fff;
-    border:1.5px solid rgba(255,255,255,0.7);
-    border-radius:0;
-    padding:7px 18px;
+    transform:translateY(-2px);
   }
-  .paper-pill:hover{
-    background:rgba(255,255,255,0.15);
+  .pill.primary{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
+    color:#fff;
+  }
+  .pill.primary:hover{
+    background:var(--plum);
+    border-color:var(--plum);
   }
 
   footer{
+    position:relative;
     font-family:'Cormorant Garamond', serif;
-    font-weight:700;
+    font-style:italic;
     padding:40px 0;
     text-align:center;
-    font-size:16px;
+    font-size:18px;
     color:var(--ink-soft);
     border-top:1px solid var(--line);
   }
 
-  @media (max-width:640px){
+  @media (max-width:860px){
     .wrap{ padding:50px 24px 80px; }
-    .grid{ grid-template-columns:1fr; }
+    .feature{ grid-template-columns:1fr; }
+    .feature-image{ min-height:340px; }
+    .feature-body{ padding:42px 30px 44px; }
+    .feature-body h2{ letter-spacing:0.1em; }
   }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <a class="back-link" href="index.html">Back</a>
-  <h1>Research Companies</h1>
+  <a class="back-link" href="index.html">← Back</a>
+
+  <span class="eyebrow">Ventures</span>
+  <h1><span class="word-wrap">Research Companies<img src="me.png" alt="" class="name-icon"></span></h1>
   <p class="roles-subtitle">Research Scientist · Founding Scientist</p>
+  <div class="ornament">✦</div>
 
-  <div class="grid">
+  <article class="feature">
 
-    <div class="card">
-      <div class="card-preview"><img src="athenei logo.jpeg" alt="Athenei Biosciences"></div>
-      <div class="card-body">
-        <h3>Athenei Biosciences</h3>
-        <span class="tag">Venture</span>
-        <div class="location">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          Cambridge, United Kingdom
-        </div>
-        <p>Biological Superintelligence for Cellular Agriculture.</p>
-        <div class="card-footer">
-          <a class="paper-pill" href="https://athenei.com">Website</a>
-          <a class="paper-pill" href="https://github.com/Athenei-Biosciences">GitHub</a>
-          <a class="paper-pill" href="https://atheneibiosciences.com/#research">Research</a>
-        </div>
+    <div class="feature-image">
+      <span class="feature-index">01</span>
+      <img src="athenei%20logo.jpeg" alt="ATHENEI">
+    </div>
+
+    <div class="feature-body">
+      <span class="feature-tag">Venture</span>
+      <h2>ATHENEI</h2>
+      <p class="feature-tagline">Biological Superintelligence for Cellular Agriculture.</p>
+      <div class="divider"></div>
+      <div class="location">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Cambridge, United Kingdom
+      </div>
+      <div class="card-footer">
+        <a class="pill primary" href="https://athenei.framer.website" target="_blank" rel="noopener">Website</a>
+        <a class="pill" href="https://github.com/Athenei-Biosciences" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://athenei.framer.website/research" target="_blank" rel="noopener">Research</a>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-preview"><img src="imasion.png" alt="Imasion"></div>
-      <div class="card-body">
-        <h3>Imasion</h3>
-        <span class="tag">Venture</span>
-        <p>An edtech startup working to impact the 2.3 billion children in the planet Earth.</p>
-        <div class="card-footer">
-          <a class="paper-pill" href="https://imasion.org/">Website</a>
-          <a class="paper-pill" href="https://github.com/Imasion">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  </article>
 </div>
 
 <footer>
-  © Copyright 2026 Jimena Segura.
+  © 2026 Jimena Segura
 </footer>
 
 </body>
