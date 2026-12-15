@@ -26,6 +26,7 @@ mochi</a>
 <a href="#how" style="text-decoration: none">How it works</a>
 <a href="#mechanics" style="text-decoration: none">Mechanics</a>
 <a href="#system" style="text-decoration: none">System</a>
+<a href="#continual" style="text-decoration: none">RL × CL</a>
 <a href="#roadmap" style="text-decoration: none">Roadmap</a>
 <a href="#citation" style="text-decoration: none">Citation</a>
 </nav>
@@ -98,6 +99,24 @@ mochi</a>
 <div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">playdate</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">pairwise W₂ barycenter merge between peers</p></div>
 <div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">verifier</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Byzantine-robust filtering; OT distance as anomaly score</p></div>
 <div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">species</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">shared base model, synced with infrequent outer steps</p></div>
+</div>
+</div>
+</section>
+
+<section id="continual" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
+<h2 style="margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">RL × continual learning</h2>
+<p style="margin: 0 0 28px; max-width: 760px; font-size: 18px; line-height: 1.55; color: #6E3D54">RL defines how a mochi learns: from the consequences of its actions. Continual learning defines how long: forever, while its owner, its playmates and its species keep changing around it.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px">
+<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">reinforcement learning · how</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Learning from consequences</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">No labelled examples. The pet tries actions, the owner reacts with food, play or a scolding, and the policy shifts towards whatever earns more care.</p></div>
+<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">continual learning · how long</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Learning that never ends</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">There is no final optimal policy. What the owner rewards changes, and so does the species underneath, so the pet adapts without stopping, and must do it without forgetting.</p></div>
+</div>
+<div style="background: #FDE3EC; border-radius: 28px; padding: 32px">
+<p style="margin: 0 0 18px; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">One pet, four weeks</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 1</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">The owner rewards play. The pet learns to play.</p></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 3</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">The owner is busy and rewards calm and sleep. The reward has moved.</p></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 4</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">A playdate and a species sync change the model from outside.</p></div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">the risks</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">Forgetting: the pet loses what its owner taught it. Plasticity loss: an old pet stops being able to adapt.</p></div>
 </div>
 </div>
 </section>
