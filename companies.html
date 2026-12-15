@@ -300,6 +300,24 @@
     border-color:var(--plum);
   }
 
+  .features{ display:flex; flex-direction:column; gap:56px; }
+  .feature.reverse{ grid-template-columns:1fr 1.05fr; }
+  .feature.reverse .feature-image{ order:2; }
+  .feature.reverse .feature-image::after{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(205,184,234,0.35) 100%),
+      linear-gradient(270deg, rgba(255,255,255,0) 70%, rgba(240,230,250,0.45) 100%);
+  }
+  .feature.reverse .feature-body{
+    background:
+      linear-gradient(120deg, rgba(240,230,250,0.9) 0%, rgba(246,217,231,0.7) 35%, rgba(255,255,255,0.65) 55%, rgba(232,220,246,0.8) 100%);
+    background-size:250% 100%;
+  }
+  @media (max-width:860px){
+    .feature.reverse{ grid-template-columns:1fr; }
+    .feature.reverse .feature-image{ order:0; }
+  }
+
   footer{
     position:relative;
     font-family:'Cormorant Garamond', serif;
@@ -330,11 +348,13 @@
   <p class="roles-subtitle">Research Scientist · Founding Scientist</p>
   <div class="ornament">✦</div>
 
+  <div class="features">
+
   <article class="feature">
 
     <div class="feature-image">
       <span class="feature-index">01</span>
-      <img src="athenei%20logo.jpeg" alt="ATHENEI">
+      <img src="athenei.jpg" alt="ATHENEI">
     </div>
 
     <div class="feature-body">
@@ -354,6 +374,28 @@
     </div>
 
   </article>
+
+  <article class="feature reverse">
+
+    <div class="feature-image">
+      <span class="feature-index">02</span>
+      <img src="https://framerusercontent.com/images/x3OThG1wChRD1Tdt3900PRv2Reg.jpg?width=2400&amp;height=1849" alt="Physis Research">
+    </div>
+
+    <div class="feature-body">
+      <span class="feature-tag">Venture</span>
+      <h2>PHYSIS</h2>
+      <p class="feature-tagline">The geometry of physical intelligence.</p>
+      <div class="divider"></div>
+      <div class="card-footer">
+        <a class="pill primary" href="https://physis.framer.website/" target="_blank" rel="noopener">Website</a>
+        <a class="pill" href="mailto:hello@physisresearch.com">Contact</a>
+      </div>
+    </div>
+
+  </article>
+
+  </div>
 </div>
 
 <footer>
