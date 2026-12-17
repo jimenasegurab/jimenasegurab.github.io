@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WassersteinRL: A Geometric Theory of Distributed Policy Optimisation via Schrödinger Bridges</title>
+<link rel="icon" type="image/png" href="me.png">
+<meta name="claude:search" content="Academic project page for the paper WassersteinRL, a geometric theory of distributed policy optimisation via Schrödinger bridges. Readers see the title, author and links, a teaser of workers combined by averaging versus a Wasserstein barycenter, an interactive slider for corrupted workers, the three theorems, the one line of code it replaces, the repository structure and a BibTeX block. White page with rose-pink accents in the style of an academic project page.">
+<meta name="description" content="The outer synchronisation step of low-communication distributed training is a JKO step in Wasserstein space. WassersteinRL replaces parameter averaging with a Wasserstein barycenter computed by Sinkhorn.">
+<meta name="theme-color" content="#b94d91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --tint:#fdf2f6;
+    --ink:#2f2a2d;
+    --soft:#6f6a6d;
+    --rose:#df91bb;
+    --rose-deep:#b94d91;
+    --lilac:#6b5296;
+    --line:#f3dbe7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);line-height:1.15}
+  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;text-align:center}
+  h3{font-size:22px;margin:34px 0 12px;color:var(--rose-deep)}
+  p{margin-bottom:18px}
+  a{color:var(--rose-deep)}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--tint);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tint{background:var(--tint)}
+  section.tint code{background:#fff}
+  .eq{overflow-x:auto;margin:6px 0 22px;font-size:17px}
+  .cap{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:72px 0 28px;text-align:center}
+  .top h1{font-size:clamp(32px,5.5vw,50px);max-width:22ch;margin:0 auto 10px}
+  .top .short{font-family:Lora,serif;font-size:clamp(22px,3vw,28px);color:var(--rose-deep);margin-bottom:6px}
+  .venue{font-family:Lora,serif;font-style:italic;font-size:20px;color:var(--soft);margin-bottom:22px}
+  .authors{font-size:20px;font-weight:600;margin-bottom:28px}
+  .authors a{color:var(--rose-deep);text-decoration:none}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--rose-deep);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn.soon{background:#fff;color:var(--rose-deep);border:1.5px solid var(--rose)}
+  .btn small{font-weight:400;font-size:12px;opacity:.8}
+  .btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="short">WassersteinRL</div>
+    <h1>A Geometric Theory of Distributed Policy Optimisation via Schrödinger Bridges</h1>
+    <div class="venue">Preprint · 2026</div>
+    <div class="authors"><a href="index.html">Jimena Segura</a></div>
+    <div class="btns">
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/></svg>Paper <small>soon</small></span>
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
+      <a class="btn" href="wassersteinrl-blog.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Blog post</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M7 4h10v2H7zM5 8h14v12H5z"/></svg>BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .teaser{padding:20px 0 10px}
+  .teaser svg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px}
+  .jump a{text-decoration:none}
+</style>
+<div class="teaser">
+  <div class="wrap">
+    <svg id="heroSvg" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five workers around a curved region; the Euclidean average falls off the curve while the Wasserstein barycenter stays on it"></svg>
+    <p class="cap"><b>Overview.</b> Workers return policies that live on a curved space. Averaging their parameters cuts a straight line through it; a Wasserstein barycenter stays on the geometry the policies actually share.</p>
+    <nav class="jump"><a href="#abstract">Abstract</a><a href="#line">The line it replaces</a><a href="#theorems">Theorems</a><a href="#interactive">Interactive</a><a href="#method">Method</a><a href="#code">Code</a><a href="#experiments">Experiments</a><a href="#related">Related work</a></nav>
+  </div>
+</div>
+
+<section id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>Low-communication distributed training lets workers spread across the world optimise locally for many steps and synchronise rarely. At each synchronisation, their updates are combined by arithmetic averaging. We show that this outer step is a JKO proximal step in the space of probability measures \(\mathcal P_2(\mathbb R^d)\), and that averaging solves it in the wrong geometry. <b>WassersteinRL</b> replaces it with a Wasserstein barycenter computed by Sinkhorn iterations, framed as a Schrödinger bridge between worker distributions and consensus. We prove three results. Euclidean averaging carries a bias of order \(O(\sigma_T^2)\) in \(W_2^2\) that grows with heterogeneity across workers. The Wasserstein barycenter is the unique minimiser of the outer objective and has a Byzantine breakdown point of \(\lfloor n/2\rfloor\). Under asynchronous coupling, where workers arrive late, Sinkhorn aggregation converges at rate \(O(k^{-1})\). The method is a drop-in replacement for a single line of the outer loop, and applies to globally distributed pre-training and to asynchronous reinforcement learning post-training alike.</p>
+  </div>
+</section>
+
+<style>
+  .diff{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;font:15px/1.8 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+  .diff .del{color:#8a6a76;text-decoration:line-through;text-decoration-color:#df91bb}
+  .diff .add{color:var(--rose-deep);font-weight:600}
+  .diff .cm{color:#9a9497}
+</style>
+<section id="line" class="tint">
+  <div class="wrap">
+    <h2>One line of the outer loop</h2>
+    <p>In DiLoCo-style training, and in its open-source implementation OpenDiLoCo, every synchronisation reduces the workers' pseudo-gradients with an average. That single call is where geometry is thrown away. WassersteinRL changes only this step; local optimisation, communication schedule and the outer optimiser stay as they are.</p>
+<div class="diff"><span class="cm"># outer synchronisation step</span>
+<span class="del">dist.all_reduce(param.grad, op=ReduceOp.AVG)</span>
+<span class="add">param.grad = wasserstein_barycenter(gather(param.grad), eps=ε)</span></div>
+    <p class="cap">Illustrative call. The aggregation lives in <code>aggregation.py</code> and <code>torch_integration.py</code> of the repository.</p>
+  </div>
+</section>
+
+<style>
+  .thm{display:grid;gap:18px}
+  .thm div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose-deep);border-radius:14px;padding:22px}
+  .thm b{display:block;font-family:Lora,serif;font-size:20px;margin-bottom:6px}
+  .thm .eq{margin:6px 0 4px}
+</style>
+<section id="theorems">
+  <div class="wrap">
+    <h2>Three theorems</h2>
+    <div class="thm">
+      <div><b>Theorem 1 · Euclidean averaging is biased</b>When workers' policies differ, the arithmetic mean of their parameters is not the barycenter of their distributions. The gap grows with the spread \(\sigma_T\) of the workers after \(T\) local steps:
+        <div class="eq">$$W_2^2\big(\mu_{\text{avg}},\ \bar\mu\big)=O(\sigma_T^2)$$</div>
+        More heterogeneous data, longer local phases and more workers all widen it.</div>
+      <div><b>Theorem 2 · Uniqueness and Byzantine robustness</b>The Wasserstein barycenter is the unique minimiser of the outer objective, and it tolerates up to half of the workers sending arbitrary updates:
+        <div class="eq">$$\bar\mu=\arg\min_{\mu}\sum_{i=1}^n\lambda_i\,W_2^2(\mu,\mu_i),\qquad \text{breakdown point}=\lfloor n/2\rfloor$$</div>
+        A single faulty worker can move an arithmetic mean arbitrarily far.</div>
+      <div><b>Theorem 3 · Convergence with stragglers</b>Under asynchronous coupling, where some workers report stale updates, Sinkhorn aggregation still converges:
+        <div class="eq">$$W_2^2\big(\mu^{(k)},\ \bar\mu\big)=O(k^{-1})$$</div>
+        Late workers slow the rate's constant, not its order.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .figure{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+  .figure svg{width:100%;height:auto;display:block}
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+  .controls label{font-weight:600;font-size:14px;color:var(--soft)}
+  .controls input[type=range]{width:min(320px,70vw);accent-color:var(--rose-deep);height:30px}
+  .toggle-btn{font:600 14px Inter,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer}
+  .toggle-btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .stat-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:14px}
+  .stat{text-align:center}
+  .stat .num{font-family:Lora,serif;font-weight:700;font-size:26px;color:var(--rose-deep)}
+  .stat .label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+</style>
+<section id="interactive" class="tint">
+  <div class="wrap">
+    <h2>Corrupt the workers</h2>
+    <p style="text-align:center">Nine workers report an update. Increase the number of faulty ones and watch where each aggregation rule lands.</p>
+    <div class="figure">
+      <svg id="byzSvg" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Honest and faulty workers with the arithmetic mean and a robust barycenter"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#df91bb"></span>Honest worker</span>
+        <span><span class="dot" style="background:#c9b8c0"></span>Faulty worker</span>
+        <span><span class="dot" style="background:#6b5296"></span>Arithmetic mean</span>
+        <span><span class="dot" style="background:#b94d91"></span>Barycenter</span>
+      </div>
+      <div class="controls">
+        <label for="nbad">Faulty workers</label>
+        <input type="range" id="nbad" min="0" max="8" value="2">
+        <button class="toggle-btn" id="reroll" type="button">New attack</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="sBad">—</div><div class="label">Faulty of 9</div></div>
+        <div class="stat"><div class="num" id="sMean">—</div><div class="label">Mean error</div></div>
+        <div class="stat"><div class="num" id="sBar">—</div><div class="label">Barycenter error</div></div>
+      </div>
+      <p class="cap" id="byzCap"></p>
+      <p class="cap">Toy picture in two dimensions: the robust barycenter is drawn as a geometric median (Weiszfeld iterations), the point-mass analogue of the breakdown result.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 10px;background:#fff;border-radius:14px;overflow:hidden}
+  .map th{text-align:left;padding:12px 10px;background:var(--rose-deep);color:#fff;font-weight:600;font-size:14px}
+  .map td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map td:first-child{font-family:Lora,serif;font-weight:700;font-size:17px}
+  ol.steps{padding-left:1.3em;margin-bottom:10px}
+  ol.steps li{margin-bottom:8px}
+  @media(max-width:600px){.map{font-size:13px}.map td:first-child{font-size:15px}}
+</style>
+<section id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <h3>The outer step is a JKO step</h3>
+    <p>Write the workers' states after \(T\) local steps as measures \(\mu_1,\dots,\mu_n\). The outer update that low-communication training performs is a proximal step on the space of measures:</p>
+    <div class="eq">$$\mu^{t+1}=\arg\min_{\mu\in\mathcal P_2(\mathbb R^d)}\ \mathcal F(\mu)+\frac{1}{2\tau}\sum_{i=1}^n\lambda_i\,W_2^2\big(\mu,\mu_i^{t}\big)$$</div>
+    <p>Averaging solves this only if the space is flat. In \(\mathcal P_2\) the minimiser is the Wasserstein barycenter.</p>
+
+    <h3>Computing it: Sinkhorn and the Schrödinger bridge</h3>
+    <p>Entropic regularisation turns each transport problem into a Schrödinger bridge between a worker and consensus, solvable with Sinkhorn's matrix scalings, which parallelise and tolerate partial, late inputs:</p>
+    <div class="eq">$$\pi_i^\varepsilon=\arg\min_{\pi\in\Pi(\mu,\mu_i)}\int c\,d\pi+\varepsilon\,\mathrm{KL}\big(\pi\,\|\,\mu\otimes\mu_i\big)$$</div>
+    <p>For Gaussian summaries the barycenter has a closed form through the Bures metric, which keeps communication to means and covariances.</p>
+
+    <h3>What changes in a training run</h3>
+    <table class="map">
+      <thead><tr><th>Setting</th><th>With averaging</th><th>With WassersteinRL</th></tr></thead>
+      <tbody id="settings"></tbody>
+    </table>
+
+    <h3>One synchronisation round</h3>
+    <ol class="steps">
+      <li>Workers run \(T\) local optimisation steps on their own data or environments.</li>
+      <li>Each sends a compact summary of its update; late workers send stale summaries.</li>
+      <li>Sinkhorn computes the barycenter, weighting by \(\lambda_i\).</li>
+      <li>The outer optimiser steps along the barycentric direction, and workers resume.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .repo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .repo div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .repo code{background:var(--tint);font-weight:600;color:var(--rose-deep)}
+  .repo p{margin:8px 0 0;font-size:15px}
+</style>
+<section id="code" class="tint">
+  <div class="wrap">
+    <h2>Code</h2>
+    <p style="text-align:center">A PyTorch implementation, with a test suite validated against the analytic Bures metric and continuous integration.</p>
+    <div class="repo" id="repo"></div>
+  </div>
+</section>
+
+<style>
+  .rows{display:grid;gap:12px}
+  .rows div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .rows b{color:var(--rose-deep)}
+  @media(max-width:560px){.rows div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="experiments">
+  <div class="wrap">
+    <h2>Validation experiments</h2>
+    <p style="text-align:center">Each experiment swaps the averaging line for the barycenter and keeps everything else in the outer loop fixed.</p>
+    <div class="rows" id="exps"></div>
+    <p class="cap">Results will be added with the preprint.</p>
+  </div>
+</section>
+
+<section id="related" class="tint">
+  <div class="wrap">
+    <h2>Related work</h2>
+    <p><b>Low-communication training.</b> DiLoCo introduced inner and outer optimisation with rare synchronisation, and OpenDiLoCo made it open and globally distributed; INTELLECT-1 trained a 10B-parameter model this way across continents. All of them combine workers by averaging. WassersteinRL keeps their structure and changes the combination.</p>
+    <p><b>Asynchronous RL.</b> Decentralised RL post-training, as in INTELLECT-2, gathers rollouts and updates from workers that report at different times. Theorem 3 is written for exactly this regime.</p>
+    <p><b>Wasserstein barycenters and gradient flows.</b> The JKO scheme, Benamou–Brenier dynamics and entropic optimal transport (Peyré and Cuturi) supply the variational backbone.</p>
+    <p><b>The ButterflyOT series.</b> <a href="monarchbutterflyot-blog.html">MonarchButterflyOT</a> works out Fréchet means in curved policy space, <a href="forestbutterflyot-project.html">ForestButterflyOT</a> extends the barycenter to workers that join and leave, and <a href="learningasachild-project.html">Learning as a Child</a> studies the bridge inside a single learner.</p>
+  </div>
+</section>
+
+<style>
+  .bib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bib-head h2{margin:0;text-align:left}
+  #copyBib{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--rose-deep);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+  #copyBib:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .bib pre{margin-top:18px;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:24px;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);overflow-x:auto}
+</style>
+<section id="bibtex" class="bib">
+  <div class="wrap">
+    <div class="bib-head"><h2>BibTeX</h2><button id="copyBib" type="button">Copy</button></div>
+<pre id="bib">@article{segura2026wassersteinrl,
+  title={A Geometric Theory of Distributed Policy Optimisation
+         via Schr{\"o}dinger Bridges},
+  author={Segura, Jimena},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+  </div>
+</section>
+
+<style>
+  footer{background:var(--tint);text-align:center;padding:40px 20px;color:var(--ink);font-family:Lora,serif;font-size:16px;line-height:1.9}
+  footer a{color:var(--rose-deep)}
+</style>
+<footer>
+  WassersteinRL · <a href="blog.html">Cortex Dreams</a> · Jimena Segura<br>
+  Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,a,parent)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+const txt=(svg,x,y,t,o)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':13,'font-weight':600,fill:'#6f6a6d'},o||{}),svg);e.textContent=t;return e};
+const defs=svg=>{const d=el('defs',{},svg);
+  const g=el('radialGradient',{id:svg.id+'p',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#f3c2d3'],['55%','#c14a72'],['100%','#932b52']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));
+  const h=el('radialGradient',{id:svg.id+'v',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#d9c9ef'],['55%','#6b5296'],['100%','#4a3670']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},h));};
+
+/* ---------- teaser: points on an arc ---------- */
+const hero=document.getElementById('heroSvg');
+defs(hero);
+el('rect',{width:960,height:360,fill:'#fff'},hero);
+el('ellipse',{cx:480,cy:300,rx:420,ry:230,fill:'#fdf2f6'},hero);
+const cx=480,cy=430,R=330;
+el('path',{d:`M${cx-R*Math.cos(.25)} ${cy-R*Math.sin(.25)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(.25)} ${cy-R*Math.sin(.25)}`,fill:'none',stroke:'#efc9da','stroke-width':26,'stroke-linecap':'round'},hero);
+const angs=[2.5,2.05,1.57,1.1,.65];
+const P=angs.map(a=>[cx+R*Math.cos(a),cy-R*Math.sin(a)]);
+const avg=[P.reduce((s,p)=>s+p[0],0)/5,P.reduce((s,p)=>s+p[1],0)/5];
+const bar=[cx+R*Math.cos(1.574),cy-R*Math.sin(1.574)];
+P.forEach(p=>{el('line',{x1:p[0],y1:p[1],x2:avg[0],y2:avg[1],stroke:'#c9b8d8','stroke-width':1.2,'stroke-dasharray':'3 5'},hero)});
+P.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:16,fill:`url(#${hero.id}p)`},hero);txt(hero,p[0],p[1]-26,'worker '+(i+1),{'font-size':12})});
+el('circle',{cx:avg[0],cy:avg[1],r:13,fill:`url(#${hero.id}v)`},hero);
+txt(hero,avg[0],avg[1]+34,'Euclidean average · off the manifold',{fill:'#6b5296'});
+el('circle',{cx:bar[0],cy:bar[1],r:11,fill:'#b94d91',stroke:'#fff','stroke-width':3},hero);
+txt(hero,bar[0]+118,bar[1]+44,'Wasserstein barycenter',{fill:'#b94d91','font-family':'Lora, serif','font-size':18,'font-weight':700});
+
+/* ---------- interactive: Byzantine workers ---------- */
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const svg=document.getElementById('byzSvg');
+const slider=document.getElementById('nbad');
+const truth={x:230,y:190};
+let honest=[],attack=[],atkSeed=3;
+function setup(){
+  seed=11;honest=[...Array(9)].map(()=>({x:truth.x+(rnd()-.5)*110,y:truth.y+(rnd()-.5)*110}));
+  seed=atkSeed;const a=rnd()*0.8-0.4;attack=[...Array(9)].map(()=>({x:600+(rnd()-.5)*90,y:180+Math.sin(a)*120+(rnd()-.5)*90}));
+}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function median(pts){let m={x:pts.reduce((s,p)=>s+p.x,0)/pts.length,y:pts.reduce((s,p)=>s+p.y,0)/pts.length};
+  for(let k=0;k<200;k++){let wx=0,wy=0,w=0;pts.forEach(p=>{const d=Math.max(dist(p,m),1e-6);wx+=p.x/d;wy+=p.y/d;w+=1/d});m={x:wx/w,y:wy/w}}return m}
+function draw(){
+  const b=+slider.value;
+  const pts=honest.map((p,i)=>i<9-b?{...p,bad:0}:{...attack[i],bad:1});
+  const mean={x:pts.reduce((s,p)=>s+p.x,0)/9,y:pts.reduce((s,p)=>s+p.y,0)/9};
+  const med=median(pts);
+  svg.innerHTML='';defs(svg);
+  el('rect',{width:700,height:360,rx:12,fill:'#fdf7fa'},svg);
+  el('circle',{cx:truth.x,cy:truth.y,r:90,fill:'#fbe6ee'},svg);
+  txt(svg,truth.x,truth.y-104,'honest consensus',{fill:'#b94d91'});
+  pts.forEach(p=>el('circle',{cx:p.x,cy:p.y,r:11,fill:p.bad?'#d9ccd2':`url(#${svg.id}p)`,stroke:p.bad?'#a8949d':'none','stroke-dasharray':p.bad?'3 3':''},svg));
+  el('line',{x1:truth.x,y1:truth.y,x2:mean.x,y2:mean.y,stroke:'#6b5296','stroke-width':1.4,'stroke-dasharray':'4 5'},svg);
+  el('circle',{cx:mean.x,cy:mean.y,r:10,fill:`url(#${svg.id}v)`,stroke:'#fff','stroke-width':2.5},svg);
+  txt(svg,mean.x,mean.y-18,'mean',{fill:'#6b5296'});
+  el('circle',{cx:med.x,cy:med.y,r:10,fill:'#b94d91',stroke:'#fff','stroke-width':2.5},svg);
+  txt(svg,med.x,med.y+30,'barycenter',{fill:'#b94d91'});
+  const eM=dist(mean,truth),eB=dist(med,truth);
+  document.getElementById('sBad').textContent=b;
+  document.getElementById('sMean').textContent=Math.round(eM)+' px';
+  document.getElementById('sBar').textContent=Math.round(eB)+' px';
+  document.getElementById('byzCap').textContent=
+    b===0?'No faulty workers: both rules land in the honest consensus.':
+    b<=4?`${b} of 9 faulty: the mean is already pulled ${Math.round(eM)} px toward the attack, while the barycenter stays inside the honest region. Below ⌊n/2⌋ = 4 the attack cannot move it far.`:
+    `${b} of 9 faulty: a majority is corrupted. Past ⌊n/2⌋ no rule can recover the honest consensus — this is the limit Theorem 2 states.`;
+}
+slider.addEventListener('input',draw);
+document.getElementById('reroll').addEventListener('click',()=>{atkSeed=Math.floor(Math.random()*1e6)+1;setup();draw()});
+setup();draw();
+
+/* ---------- tables and cards ---------- */
+const settings=[
+ ['Heterogeneous data','Bias grows with worker spread (Thm 1)','Consensus in the workers\' shared geometry'],
+ ['Faulty or adversarial workers','One worker can move the result arbitrarily','Robust up to ⌊n/2⌋ faulty workers (Thm 2)'],
+ ['Stragglers and stale updates','Dropped or mixed in at full weight','Converges at O(1/k) under async coupling (Thm 3)'],
+ ['Long local phases','Workers drift apart, averaging worsens','Larger T tolerated by the geometry']
+];
+document.getElementById('settings').innerHTML=settings.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+const repo=[
+ ['geometry.py','Wasserstein and Bures distances, geodesics and the metric on Gaussian summaries.'],
+ ['barycenter.py','Sinkhorn and closed-form Gaussian barycenters.'],
+ ['aggregation.py','The outer-step aggregators: averaging, barycenter, robust variants.'],
+ ['torch_integration.py','Drop-in replacement for the all-reduce in a PyTorch outer loop.']
+];
+document.getElementById('repo').innerHTML=repo.map(([a,b])=>`<div><code>${a}</code><p>${b}</p></div>`).join('');
+const ex=[
+ ['Heterogeneity sweep','Workers on increasingly different data; bias of averaging against the barycenter'],
+ ['Byzantine workers','A growing fraction of corrupted updates in the outer step'],
+ ['Asynchronous stragglers','Workers reporting with random delays, as in decentralised RL post-training']
+];
+document.getElementById('exps').innerHTML=ex.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+const cb=document.getElementById('copyBib');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
