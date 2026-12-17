@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForestButterflyOT: Unbalanced Schrödinger Bridges for Decentralized Training</title>
+<meta name="claude:search" content="Academic project page for the paper ForestButterflyOT on unbalanced Schrödinger bridges and Wasserstein–Fisher–Rao geometry for decentralized training. Readers see the title, author and links, a forest teaser figure, an interactive comparison of averaging versus an unbalanced barycenter, method equations, contributions, planned experiments and a BibTeX block to copy. White page with rose-pink accents in the style of an academic project page.">
+<meta name="description" content="ForestButterflyOT replaces parameter averaging in decentralized training with an unbalanced Schrödinger bridge in Wasserstein–Fisher–Rao geometry.">
+<meta name="theme-color" content="#b94d91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --tint:#fdf2f6;
+    --ink:#2f2a2d;
+    --soft:#6f6a6d;
+    --rose:#df91bb;
+    --rose-deep:#b94d91;
+    --line:#f3dbe7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);line-height:1.15}
+  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;text-align:center}
+  h3{font-size:22px;margin:34px 0 12px;color:var(--rose-deep)}
+  p{margin-bottom:18px}
+  a{color:var(--rose-deep)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tint{background:var(--tint)}
+  .eq{overflow-x:auto;margin:6px 0 22px;font-size:17px}
+  .cap{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:72px 0 28px;text-align:center}
+  .top h1{font-size:clamp(34px,6vw,54px);max-width:18ch;margin:0 auto 14px}
+  .venue{font-family:Lora,serif;font-style:italic;font-size:22px;color:var(--rose-deep);margin-bottom:22px}
+  .authors{font-size:20px;font-weight:600;margin-bottom:28px}
+  .authors a{color:var(--rose-deep);text-decoration:none}
+  .aff{color:var(--soft);font-size:16px;margin-bottom:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--rose-deep);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn.soon{background:#fff;color:var(--rose-deep);border:1.5px solid var(--rose)}
+  .btn small{font-weight:400;font-size:12px;opacity:.8}
+  .btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>ForestButterflyOT: Unbalanced Schrödinger Bridges for Decentralized Training</h1>
+    <div class="venue">Preprint · 2026</div>
+    <div class="authors"><a href="index.html">Jimena Segura</a></div>
+    <div class="btns">
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/></svg>Paper <small>soon</small></span>
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
+      <a class="btn" href="forestbutterflyot.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Blog post</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M7 4h10v2H7zM5 8h14v12H5z"/></svg>BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .teaser{padding:20px 0 10px}
+  .teaser svg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px}
+  .jump a{text-decoration:none}
+</style>
+<div class="teaser">
+  <div class="wrap">
+    <svg id="heroSvg" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three butterfly colonies following curved bridges to one shared clearing in a forest; one arrives late"></svg>
+    <p class="cap"><b>Overview.</b> Each worker is a colony whose mass can grow and shrink. Colonies migrate along unbalanced Schrödinger bridges to a Wasserstein–Fisher–Rao barycenter instead of being averaged.</p>
+    <nav class="jump"><a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#interactive">Interactive</a><a href="#method">Method</a><a href="#contributions">Contributions</a><a href="#experiments">Experiments</a><a href="#related">Related work</a></nav>
+  </div>
+</div>
+
+<section id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>Decentralized training synchronizes workers by averaging their parameters. That operation is Euclidean, conserves mass, and has no notion of the geometry of the distributions it merges. Real decentralized systems break every one of these assumptions: workers join and leave, data shards are heterogeneous, updates arrive late, and some nodes are faulty. We introduce <b>ForestButterflyOT</b>, which treats each worker as a population measure in an ecosystem and replaces the outer synchronization step with an unbalanced Schrödinger bridge in Wasserstein–Fisher–Rao (WFR) geometry. The transport component moves mass between workers, while the Fisher–Rao component creates and destroys it, so churn, stragglers and adversarial nodes are absorbed by the geometry instead of corrupting consensus. Branched bridges keep several consensus modes alive, which gives decentralized specialization without collapse to a midpoint. ForestButterflyOT generalizes WassersteinRL from balanced to unbalanced, branched consensus and plugs into the same outer step as DiLoCo-style training.</p>
+  </div>
+</section>
+
+<style>
+  .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:10px}
+  .vs div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .vs b{display:block;font-family:Lora,serif;font-size:20px;margin-bottom:8px}
+  .vs .good b{color:var(--rose-deep)}
+  .vs ul{padding-left:1.1em}
+</style>
+<section id="problem" class="tint">
+  <div class="wrap">
+    <h2>Averaging assumes a forest that never changes</h2>
+    <p>The outer step of DiLoCo-style training is one line: <code>all_reduce(param.grad, op=ReduceOp.AVG)</code>. It is a balanced Euclidean barycenter. It needs a fixed set of workers, gives every update equal trust, and collapses distinct solutions into their midpoint.</p>
+    <div class="vs">
+      <div><b>Euclidean averaging</b><ul><li>Fixed number of workers</li><li>Mass is conserved</li><li>One consensus point</li><li>Stale and faulty updates at full weight</li></ul></div>
+      <div class="good"><b>Unbalanced WFR bridge</b><ul><li>Workers join and leave</li><li>Mass is created and destroyed</li><li>Several consensus modes</li><li>Stragglers transported, outliers decayed</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .figure{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+  .figure svg{width:100%;height:auto;display:block}
+  .toggle-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .toggle-btn{font:600 14px Inter,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer}
+  .toggle-btn.active{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+  .toggle-btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .stat-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:14px}
+  .stat{text-align:center}
+  .stat .num{font-family:Lora,serif;font-weight:700;font-size:26px;color:var(--rose-deep)}
+  .stat .label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+</style>
+<section id="interactive">
+  <div class="wrap">
+    <h2>What averaging does when the forest changes</h2>
+    <p style="text-align:center">Five workers, drawn as colonies whose size is their mass. Pick a scenario.</p>
+    <div class="figure">
+      <div class="toggle-row" id="scen"></div>
+      <svg id="forestSvg" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive comparison of arithmetic averaging and an unbalanced barycenter"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#df91bb"></span>Worker (size = mass)</span>
+        <span><span class="dot" style="background:#6b5296"></span>Arithmetic mean</span>
+        <span><span class="dot" style="background:#b94d91"></span>Unbalanced barycenter</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="statWorkers">—</div><div class="label">Active workers</div></div>
+        <div class="stat"><div class="num" id="statGap">—</div><div class="label">Distance between the two</div></div>
+      </div>
+      <p class="cap" id="scenCap"></p>
+      <p class="cap">Toy picture in two dimensions: the unbalanced barycenter here is a mass-reweighted mean, not the full WFR solver.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  ol.steps{padding-left:1.3em;margin-bottom:10px}
+  ol.steps li{margin-bottom:8px}
+  .map{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 10px;background:#fff;border-radius:14px;overflow:hidden}
+  .map th{text-align:left;padding:12px 10px;background:var(--rose-deep);color:#fff;font-weight:600;font-size:14px}
+  .map td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map td:first-child{font-family:Lora,serif;font-weight:700;font-size:17px}
+  @media(max-width:600px){.map{font-size:13px}.map td:first-child{font-size:15px}}
+</style>
+<section id="method" class="tint">
+  <div class="wrap">
+    <h2>Method</h2>
+    <h3>The forest is a training run</h3>
+    <table class="map">
+      <thead><tr><th>Forest</th><th>Decentralized training</th><th>Geometry</th></tr></thead>
+      <tbody id="maprows"></tbody>
+    </table>
+
+    <h3>Unbalanced dynamics in WFR</h3>
+    <p>A worker's population moves with velocity \(v\) and grows or decays at rate \(g\). The WFR distance is the Benamou–Brenier action with a source term:</p>
+    <div class="eq">$$\mathrm{WFR}_\delta^2(\mu_0,\mu_1)=\inf_{(\rho,v,g)}\int_0^1\!\!\int \big(|v|^2+\delta^2 g^2\big)\,d\rho_t\,dt \quad \text{s.t.}\quad \partial_t\rho+\nabla\!\cdot(\rho v)=\rho\,g$$</div>
+
+    <h3>The outer step as a WFR barycenter</h3>
+    <p>Averaging is replaced by a barycenter over the workers active at round \(t\), each carrying a mass \(\lambda_i^t\) that can grow or decay:</p>
+    <div class="eq">$$\bar\mu^{t+1}\in\arg\min_{\mu}\ \sum_{i\in\mathcal W_t}\lambda_i^t\,\mathrm{WFR}_\delta^2\big(\mu,\mu_i^t\big)$$</div>
+
+    <h3>Migration as an unbalanced Schrödinger bridge</h3>
+    <p>Each worker moves toward consensus along the most likely path under a diffusive reference process \(R^\varepsilon\). The entropy level sets how much drift is tolerated:</p>
+    <div class="eq">$$P^\star=\arg\min_{P}\ \mathrm{KL}\big(P\,\|\,R^\varepsilon\big)\quad \text{s.t.}\quad P_0=\mu_i^t,\ \ P_1=\bar\mu^{t+1}$$</div>
+
+    <h3>One sync round</h3>
+    <ol class="steps">
+      <li>Workers train locally on their own habitat: a data shard or an RL environment.</li>
+      <li>Active workers send a compact summary of \(\mu_i^t\). Late workers send stale summaries tagged with their age.</li>
+      <li>Unbalanced Sinkhorn computes the WFR barycenter, and Fisher–Rao reweighting decays outlier mass.</li>
+      <li>If consensus is multimodal, branched bridges keep each mode and move compute toward the better ones.</li>
+      <li>Workers are transported along the bridge and resume training.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .cards div{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+  .cards b{display:block;font-family:Lora,serif;font-size:20px;color:var(--rose-deep);margin-bottom:6px}
+</style>
+<section id="contributions">
+  <div class="wrap">
+    <h2>Contributions</h2>
+    <div class="cards" id="contribs"></div>
+  </div>
+</section>
+
+<style>
+  .rows{display:grid;gap:12px}
+  .rows div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .rows b{color:var(--rose-deep)}
+  @media(max-width:560px){.rows div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="experiments" class="tint">
+  <div class="wrap">
+    <h2>Planned experiments</h2>
+    <p style="text-align:center">Each setting compares the WFR outer step with DiLoCo averaging on final loss, stability across seeds and communication cost.</p>
+    <div class="rows" id="exps"></div>
+    <p class="cap">Results will be added with the preprint.</p>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <h2>Related work</h2>
+    <p><b>Inference-side bridges.</b> Branched Schrödinger Bridge Matching (Tang et al., ICLR 2026) learns branched bridges with growth from snapshot data, and Entangled Schrödinger Bridge Matching (Tang et al., NeurIPS 2026) learns interacting multi-particle dynamics. ForestButterflyOT approaches the same objects from the control side: the workers solve the bridges during training, instead of the bridges being fitted to observations.</p>
+    <p><b>Decentralized optimization.</b> DiLoCo and OpenDiLoCo synchronize workers with Euclidean averaging. ForestButterflyOT replaces that outer step.</p>
+    <p><b>The ButterflyOT series.</b> <a href="monarchbutterflyot-blog.html">MonarchButterflyOT</a> treats geometric aggregation with Fréchet means in curved policy space, and WassersteinRL gives convergence guarantees for the balanced case. ForestButterflyOT drops the last assumption, that the set of workers stays fixed.</p>
+  </div>
+</section>
+
+<style>
+  .bib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bib-head h2{margin:0;text-align:left}
+  #copyBib{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--rose-deep);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+  #copyBib:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .bib pre{margin-top:18px;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:24px;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);overflow-x:auto}
+</style>
+<section id="bibtex" class="bib">
+  <div class="wrap">
+    <div class="bib-head"><h2>BibTeX</h2><button id="copyBib" type="button">Copy</button></div>
+<pre id="bib">@article{segura2026forestbutterflyot,
+  title={ForestButterflyOT: Unbalanced Schr{\"o}dinger Bridges
+         for Decentralized Training},
+  author={Segura, Jimena},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+  </div>
+</section>
+
+<style>
+  footer{background:var(--tint);text-align:center;padding:40px 20px;color:var(--ink);font-family:Lora,serif;font-size:16px;line-height:1.9}
+  footer a{color:var(--rose-deep)}
+</style>
+<footer>
+  ForestButterflyOT · <a href="blog.html">Cortex Dreams</a> · Jimena Segura<br>
+  Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,a,parent)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+
+/* ---------- teaser ---------- */
+const hero=document.getElementById('heroSvg');
+el('rect',{width:960,height:360,fill:'#fff'},hero);
+el('ellipse',{cx:480,cy:270,rx:220,ry:60,fill:'#fdf2f6'},hero);
+const tree=(x,h,w,c,o)=>el('path',{d:`M${x} ${312-h} L${x-w} 314 L${x+w} 314Z`,fill:c,opacity:o},hero);
+for(let i=0;i<20;i++)tree(i*51+10,90+((i*37)%60),26,'#d7e2da',1);
+[[40,175,40],[170,135,32],[800,140,34],[920,180,42]].forEach(t=>tree(t[0],t[1],t[2],'#a9bfb1',1));
+el('path',{d:'M0 312 Q240 296 480 306 T960 302 V360 H0Z',fill:'#eef3ef'},hero);
+['M130 205 C260 100 380 150 480 262','M830 195 C700 100 570 160 480 262','M480 64 C430 140 530 190 480 262'].forEach(d=>el('path',{d,fill:'none',stroke:'#df91bb','stroke-width':2.2,'stroke-dasharray':'2 8','stroke-linecap':'round'},hero));
+const fly=(x,y,s,c)=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${s})`},hero);
+ el('path',{d:'M0 0 C-14 -16 -22 -4 -10 4 C-18 12 -6 18 0 4 C6 18 18 12 10 4 C22 -4 14 -16 0 0Z',fill:c},g);
+ el('path',{d:'M0 -4 V8',stroke:'#7a3b62','stroke-width':1.6},g)};
+[[130,205,1.1,'#df91bb'],[162,182,.8,'#efbdd6'],[104,186,.7,'#df91bb'],[830,195,1.1,'#b94d91'],[798,170,.8,'#df91bb'],[858,172,.7,'#b94d91'],[480,64,.8,'#e7a6c8'],[285,140,.65,'#df91bb'],[680,140,.65,'#b94d91'],[460,256,.9,'#df91bb'],[482,246,1,'#b94d91'],[506,258,.9,'#e7a6c8']].forEach(f=>fly(...f));
+const lab=(x,y,t,o)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':13,fill:'#6f6a6d'},o||{}),hero);e.textContent=t};
+lab(130,242,'worker μ₁');lab(830,232,'worker μ₃');lab(480,42,'worker μ₂ · arrives late');
+lab(480,294,'WFR barycenter',{'font-family':'Lora, serif','font-size':20,'font-weight':700,fill:'#b94d91'});
+
+/* ---------- interactive figure ---------- */
+const base=[{x:180,y:120,m:1},{x:260,y:250,m:1},{x:360,y:150,m:1},{x:450,y:240,m:1},{x:520,y:130,m:1}];
+const scen={
+ stable:{label:'Stable forest',cap:'Same five workers, equal mass. Both rules agree: with nothing changing, averaging is fine.',
+   w:()=>base.map(p=>({...p}))},
+ churn:{label:'Workers leave',cap:'Two workers drop out and one returns at half mass. The mean jumps to wherever the survivors happen to be; the unbalanced barycenter keeps a record of the mass it lost and moves less.',
+   w:()=>{const w=base.map(p=>({...p}));w[3].off=1;w[4].off=1;w[1].m=.5;return w}},
+ byz:{label:'Faulty worker',cap:'One worker sends a corrupted update far from the rest. Averaging gives it full weight and is dragged toward it; Fisher–Rao decay shrinks its mass instead.',
+   w:()=>{const w=base.map(p=>({...p}));w.push({x:650,y:330,m:1,bad:1});return w}},
+ branch:{label:'Two modes',cap:'Workers split into two good solutions. The mean lands in the empty space between them, a model no worker would choose; branched consensus keeps both modes.',
+   w:()=>[{x:150,y:110,m:1},{x:210,y:150,m:1},{x:170,y:180,m:1},{x:500,y:220,m:1},{x:560,y:260,m:1},{x:530,y:190,m:1}]}
+};
+const svg=document.getElementById('forestSvg');
+const row=document.getElementById('scen');
+let cur='stable';
+row.innerHTML=Object.entries(scen).map(([k,s])=>`<button class="toggle-btn${k===cur?' active':''}" data-k="${k}" type="button">${s.label}</button>`).join('');
+row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;row.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));draw()});
+
+function draw(){
+ svg.innerHTML='';
+ el('rect',{x:0,y:0,width:700,height:360,rx:12,fill:'#fdf2f6'},svg);
+ const w=scen[cur].w(), act=w.filter(p=>!p.off);
+ const mean={x:act.reduce((s,p)=>s+p.x,0)/act.length,y:act.reduce((s,p)=>s+p.y,0)/act.length};
+ const med={x:[...act].map(p=>p.x).sort((a,b)=>a-b)[act.length>>1],y:[...act].map(p=>p.y).sort((a,b)=>a-b)[act.length>>1]};
+ const d2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+ act.forEach(p=>{p.eff=p.m*Math.exp(-d2(p,med)/(2*160**2))});
+ let bars;
+ if(cur==='branch'){
+  const A=act.filter(p=>p.x<350),B=act.filter(p=>p.x>=350);
+  const ctr=g=>({x:g.reduce((s,p)=>s+p.x,0)/g.length,y:g.reduce((s,p)=>s+p.y,0)/g.length});
+  bars=[ctr(A),ctr(B)];
+ }else{
+  const W=act.reduce((s,p)=>s+p.eff,0);
+  bars=[{x:act.reduce((s,p)=>s+p.x*p.eff,0)/W,y:act.reduce((s,p)=>s+p.y*p.eff,0)/W}];
+ }
+ w.forEach(p=>{
+  bars.forEach(b=>{ if(!p.off) el('path',{d:`M${p.x} ${p.y} Q${(p.x+b.x)/2} ${Math.min(p.y,b.y)-40} ${b.x} ${b.y}`,fill:'none',stroke:'#df91bb','stroke-width':1.3,'stroke-dasharray':'2 6',opacity:p.bad?.35:.7},svg)});
+ });
+ w.forEach(p=>{
+  const r=p.off?14:10+18*(cur==='byz'||cur==='churn'?p.eff:p.m);
+  el('circle',{cx:p.x,cy:p.y,r,fill:p.off?'none':(p.bad?'#e9b9c9':'#df91bb'),stroke:p.off?'#c9b3bd':'#b94d91','stroke-width':p.off?1.5:1,'stroke-dasharray':p.off?'4 4':'',opacity:p.off?.8:.85},svg);
+  if(p.off||p.bad){const t=el('text',{x:p.x,y:p.y+r+16,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':11,fill:'#757575'},svg);t.textContent=p.off?'left':'faulty'}
+ });
+ const mark=(pt,col,txt,dy)=>{
+  el('circle',{cx:pt.x,cy:pt.y,r:9,fill:col,stroke:'#fff','stroke-width':2.5},svg);
+  const t=el('text',{x:pt.x,y:pt.y+dy,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':12,'font-weight':600,fill:col},svg);t.textContent=txt};
+ mark(mean,'#6b5296','mean',-16);
+ bars.forEach((b,i)=>mark(b,'#b94d91',bars.length>1?'mode '+(i+1):'barycenter',26));
+ document.getElementById('statWorkers').textContent=act.filter(p=>!p.bad).length+(act.some(p=>p.bad)?' + 1 faulty':'');
+ const gap=Math.min(...bars.map(b=>Math.sqrt(d2(b,mean))));
+ document.getElementById('statGap').textContent=gap<1?'≈ 0':Math.round(gap)+' px';
+ document.getElementById('scenCap').textContent=scen[cur].cap;
+}
+draw();
+
+
+/* ---------- table, cards, rows ---------- */
+const map=[
+ ['Colony','A worker or node','Measure μᵢ'],
+ ['Habitat','Non-IID data shard, RL environment','Local potential'],
+ ['Migration','Outer synchronization step','Schrödinger bridge'],
+ ['Birth and death','Workers joining and leaving','Fisher–Rao growth'],
+ ['Branching','Workers specializing into modes','Branched bridges'],
+ ['Late arrivals','Stragglers, stale updates','Multi-marginal bridge'],
+ ['Predators','Byzantine or faulty nodes','Mass decay']
+];
+document.getElementById('maprows').innerHTML=map.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+const con=[
+ ['Elastic consensus','A WFR outer step that stays stable when the set of active workers changes every round.'],
+ ['Geometric robustness','Fisher–Rao mass decay downweights adversarial updates, extending the ⌊n/2⌋ breakdown point of the balanced barycenter.'],
+ ['Branched specialization','Multimodal consensus through branched bridges: population-based training without collapse to the midpoint.'],
+ ['Straggler transport','Stale updates become earlier marginals of a multi-marginal bridge, transported forward rather than discarded.']
+];
+document.getElementById('contribs').innerHTML=con.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('');
+const ex=[
+ ['Churn','Random worker drop and join schedules during pre-training'],
+ ['Non-IID shards','Workers trained on disjoint data distributions'],
+ ['Byzantine fraction','A growing share of workers sending corrupted updates'],
+ ['Branching task','Objectives with several good solutions, where averaging collapses'],
+ ['Decentralized RL','Rollout workers across environments with different reward quality']
+];
+document.getElementById('exps').innerHTML=ex.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+const cb=document.getElementById('copyBib');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
