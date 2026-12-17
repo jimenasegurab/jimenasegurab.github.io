@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonarchButterflyOT: Geometric Aggregation in Wasserstein Space</title>
+<link rel="icon" type="image/png" href="me.png">
+<meta name="claude:search" content="Academic project page for the paper MonarchButterflyOT on geometric aggregation in Wasserstein space, Fréchet means, curved geometry and the failure of arithmetic averaging in distributed policy optimisation. Readers see a monarch migration arc from source to target, an interactive curvature slider comparing the arithmetic mean with the Fréchet mean, worked examples on Gaussian policies, method equations and a BibTeX block. White page with rose-pink and lilac accents in the style of an academic project page.">
+<meta name="description" content="Monarchs migrate along curved corridors, not straight lines. Policies returned by distributed workers live in a curved space too. MonarchButterflyOT replaces their arithmetic average with a Wasserstein Fréchet mean.">
+<meta name="theme-color" content="#b94d91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --tint:#fdf2f6;
+    --ink:#2f2a2d;
+    --soft:#6f6a6d;
+    --rose:#df91bb;
+    --rose-deep:#b94d91;
+    --lilac:#6b5296;
+    --line:#f3dbe7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);line-height:1.15}
+  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;text-align:center}
+  h3{font-size:22px;margin:34px 0 12px;color:var(--rose-deep)}
+  p{margin-bottom:18px}
+  a{color:var(--rose-deep)}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--tint);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tint{background:var(--tint)}
+  section.tint code{background:#fff}
+  .eq{overflow-x:auto;margin:6px 0 22px;font-size:17px}
+  .cap{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:72px 0 28px;text-align:center}
+  .top h1{font-size:clamp(32px,5.5vw,50px);max-width:22ch;margin:0 auto 10px}
+  .top .short{font-family:Lora,serif;font-size:clamp(22px,3vw,28px);color:var(--rose-deep);margin-bottom:6px}
+  .venue{font-family:Lora,serif;font-style:italic;font-size:20px;color:var(--soft);margin-bottom:22px}
+  .authors{font-size:20px;font-weight:600;margin-bottom:28px}
+  .authors a{color:var(--rose-deep);text-decoration:none}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--rose-deep);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn.soon{background:#fff;color:var(--rose-deep);border:1.5px solid var(--rose)}
+  .btn small{font-weight:400;font-size:12px;opacity:.8}
+  .btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="short">MonarchButterflyOT</div>
+    <h1>Geometric Aggregation in Wasserstein Space: Fréchet Means, Curved Geometry and the Failure of Arithmetic Averaging in Distributed Policy</h1>
+    <div class="venue">Preprint · 2026</div>
+    <div class="authors"><a href="index.html">Jimena Segura</a></div>
+    <div class="btns">
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/></svg>Paper <small>soon</small></span>
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
+      <a class="btn" href="monarchbutterflyot-blog.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Blog post</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M7 4h10v2H7zM5 8h14v12H5z"/></svg>BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .teaser{padding:20px 0 10px}
+  .teaser svg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px}
+  .jump a{text-decoration:none}
+</style>
+<div class="teaser">
+  <div class="wrap">
+    <svg id="heroSvg" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monarch butterflies migrating along a curved corridor from a pink source to a purple target; the straight chord between them cuts through empty space"></svg>
+    <p class="cap"><b>Overview.</b> A monarch's migration follows a curved corridor. The straight line between source and target is shorter on a map, and no butterfly ever flies it. Averaging distributed policies makes the same mistake.</p>
+    <nav class="jump"><a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#interactive">Interactive</a><a href="#gaussian">Gaussian policies</a><a href="#method">Method</a><a href="#applications">Applications</a><a href="#contributions">Contributions</a><a href="#experiments">Experiments</a><a href="#related">Related work</a></nav>
+  </div>
+</div>
+
+<section id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>Distributed policy optimisation trains copies of a policy on separate workers and periodically combines them. The combination is almost always an arithmetic average of parameters, which is correct only if the space of policies is flat. Under the Wasserstein metric it is not: policies are probability distributions, and the space they live in is curved. <b>MonarchButterflyOT</b> treats aggregation as a geometric problem. The right combination of \(n\) worker policies is their Fréchet mean, the point minimising total squared Wasserstein distance to all of them. We characterise when the arithmetic mean and the Fréchet mean coincide, show that the gap between them grows with curvature and with the spread of the workers, and give conditions under which an averaged policy performs worse than every policy that went into it. For Gaussian policies the Fréchet mean has a fixed-point form through the Bures metric, cheap enough to replace the averaging step of low-communication training directly — in globally distributed pre-training, in asynchronous RL post-training, and wherever specialised policies are merged and broadcast back to many workers.</p>
+  </div>
+</section>
+
+<style>
+  .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:10px}
+  .vs div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .vs b{display:block;font-family:Lora,serif;font-size:20px;margin-bottom:8px}
+  .vs .a b{color:var(--lilac)}.vs .c b{color:var(--rose-deep)}
+  .vs ul{padding-left:1.1em}
+</style>
+<section id="problem" class="tint">
+  <div class="wrap">
+    <h2>The average butterfly doesn't exist</h2>
+    <p>Average the GPS positions of monarchs flying a curved corridor and the result lands somewhere none of them has been. Average the parameters of policies trained on different workers and the result can sit in a region of policy space none of them would choose to visit — an average that underperforms every input.</p>
+    <div class="vs">
+      <div class="a"><b>Arithmetic mean</b><ul><li>Straight-line interpolation of parameters</li><li>Correct only in flat space</li><li>Leaves the manifold as curvature grows</li><li>Depends on how the policy is parameterised</li></ul></div>
+      <div class="c"><b>Wasserstein Fréchet mean</b><ul><li>Minimises total squared distance between distributions</li><li>Stays on the geometry the policies share</li><li>Equals the arithmetic mean when space is flat</li><li>Independent of parameterisation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .figure{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+  .figure svg{width:100%;height:auto;display:block}
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+  .controls label{font-weight:600;font-size:14px;color:var(--soft)}
+  .controls input[type=range]{width:min(260px,70vw);accent-color:var(--rose-deep);height:30px}
+  .legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .stat-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:14px}
+  .stat{text-align:center}
+  .stat .num{font-family:Lora,serif;font-weight:700;font-size:26px;color:var(--rose-deep)}
+  .stat .label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+</style>
+<section id="interactive">
+  <div class="wrap">
+    <h2>Bend the space</h2>
+    <p style="text-align:center">Five worker policies on a curved space. Increase curvature or spread and compare where each mean lands.</p>
+    <div class="figure">
+      <svg id="curveSvg" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five points on a curve with the arithmetic mean falling off the curve and the Fréchet mean staying on it"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#df91bb"></span>Worker policy</span>
+        <span><span class="dot" style="background:#6b5296"></span>Arithmetic mean</span>
+        <span><span class="dot" style="background:#b94d91"></span>Fréchet mean</span>
+      </div>
+      <div class="controls">
+        <label for="kappa">Curvature</label>
+        <input type="range" id="kappa" min="0" max="100" value="55">
+        <label for="spread">Worker spread</label>
+        <input type="range" id="spread" min="10" max="100" value="60">
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="sGap">—</div><div class="label">Mean off the manifold by</div></div>
+        <div class="stat"><div class="num" id="sCost">—</div><div class="label">Fréchet mean is better by</div></div>
+      </div>
+      <p class="cap" id="curveCap"></p>
+      <p class="cap">Toy picture: the manifold is a circle of radius 1/κ, and costs are squared geodesic distances along it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:6px}
+  .ex div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .ex b{display:block;font-family:Lora,serif;font-size:19px;color:var(--rose-deep);margin-bottom:6px}
+  .ex .eq{margin:8px 0 6px}
+</style>
+<section id="gaussian" class="tint">
+  <div class="wrap">
+    <h2>A worked case: Gaussian policies</h2>
+    <p>Continuous-control and many sampling policies are Gaussian, \(\pi_i=\mathcal N(m_i,\Sigma_i)\). The Wasserstein distance between two of them separates into a mean term and the Bures distance between covariances:</p>
+    <div class="eq">$$W_2^2(\pi_i,\pi_j)=\|m_i-m_j\|^2+\operatorname{tr}\Sigma_i+\operatorname{tr}\Sigma_j-2\operatorname{tr}\big(\Sigma_i^{1/2}\Sigma_j\Sigma_i^{1/2}\big)^{1/2}$$</div>
+    <div class="ex">
+      <div><b>Averaging variances overshoots</b>In one dimension the Fréchet mean averages standard deviations, \(\bar\sigma=\tfrac1n\sum_i\sigma_i\). Averaging variances instead gives \(\tfrac1n\sum_i\sigma_i^2\ge\bar\sigma^2\), so the aggregated policy explores more than the workers agree on.</div>
+      <div><b>Parameterisation changes the answer</b>Averaging \(\sigma\), \(\sigma^2\) or \(\log\sigma\) gives three different policies. The Fréchet mean is defined on the distributions themselves, so it gives one.</div>
+      <div><b>Covariances don't commute</b>In higher dimensions workers explore along different directions. The barycenter rotates and blends them; the entrywise average of matrices does not.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  ol.steps{padding-left:1.3em;margin-bottom:10px}
+  ol.steps li{margin-bottom:8px}
+</style>
+<section id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <h3>Aggregation as a Fréchet mean</h3>
+    <p>Given worker policies \(\pi_1,\dots,\pi_n\) with weights \(\lambda_i\), the aggregated policy is</p>
+    <div class="eq">$$\bar\pi=\arg\min_{\pi}\ \sum_{i=1}^n\lambda_i\,W_2^2(\pi,\pi_i)$$</div>
+    <p>In flat space this is the arithmetic mean. On a curved space the first-order condition is that the weighted log-maps sum to zero, \(\sum_i\lambda_i\log_{\bar\pi}(\pi_i)=0\): the tangent directions toward each worker cancel, rather than their coordinates.</p>
+
+    <h3>How far averaging drifts</h3>
+    <p>For workers within spread \(r\) of each other on a space of curvature \(\kappa\), the arithmetic mean leaves the manifold by an amount that grows with both:</p>
+    <div class="eq">$$d\big(\pi_{\text{avg}},\ \bar\pi\big)=O\big(\kappa\,r^2\big)$$</div>
+    <p>So the error is invisible when workers stay close and the space is nearly flat, and grows quickly with long local training phases or heterogeneous data.</p>
+
+    <h3>Computing it for Gaussian policies</h3>
+    <p>Means are averaged directly. Covariances follow a fixed-point iteration that converges to the Bures barycenter:</p>
+    <div class="eq">$$S_{k+1}=S_k^{-1/2}\Big(\sum_{i=1}^n\lambda_i\big(S_k^{1/2}\Sigma_iS_k^{1/2}\big)^{1/2}\Big)^{2}S_k^{-1/2}$$</div>
+
+    <h3>One aggregation round</h3>
+    <ol class="steps">
+      <li>Workers train locally and send their policy summaries.</li>
+      <li>Means are averaged; covariances go through the Bures fixed point.</li>
+      <li>For non-Gaussian policies, Sinkhorn computes the entropic Fréchet mean.</li>
+      <li>The aggregated policy is broadcast, and workers resume from it.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .apps{display:grid;gap:16px}
+  .apps div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose-deep);border-radius:14px;padding:22px}
+  .apps b{display:block;font-family:Lora,serif;font-size:20px;margin-bottom:4px}
+  .apps .where{font-size:13px;font-weight:600;color:var(--lilac);letter-spacing:.03em;margin-bottom:8px;display:block}
+  .apps p{margin:0}
+</style>
+<section id="applications" class="tint">
+  <div class="wrap">
+    <h2>Applications to decentralized training</h2>
+    <p style="text-align:center">Where the averaging step sits in today's open, globally distributed training stacks, and what the Fréchet mean changes there.</p>
+    <div class="apps" id="apps"></div>
+  </div>
+</section>
+
+<style>
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .cards div{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+  .cards b{display:block;font-family:Lora,serif;font-size:20px;color:var(--rose-deep);margin-bottom:6px}
+</style>
+<section id="contributions">
+  <div class="wrap">
+    <h2>Contributions</h2>
+    <div class="cards" id="contribs"></div>
+  </div>
+</section>
+
+<style>
+  .rows{display:grid;gap:12px}
+  .rows div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .rows b{color:var(--rose-deep)}
+  @media(max-width:560px){.rows div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="experiments" class="tint">
+  <div class="wrap">
+    <h2>Planned experiments</h2>
+    <p style="text-align:center">Each experiment replaces parameter averaging with the Fréchet mean and keeps the rest of training fixed.</p>
+    <div class="rows" id="exps"></div>
+    <p class="cap">Results will be added with the preprint.</p>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <h2>Related work</h2>
+    <p><b>Low-communication training.</b> DiLoCo and OpenDiLoCo combine workers by averaging after long local phases, and INTELLECT-1 trained a 10B-parameter model this way across continents. That is the regime where curvature effects are largest, and MonarchButterflyOT addresses the combination step directly.</p>
+    <p><b>Decentralized RL.</b> INTELLECT-2 and the prime-rl framework train with asynchronous, globally distributed rollout workers, where policies of different ages must be combined.</p>
+    <p><b>Wasserstein barycenters.</b> Agueh and Carlier introduced barycenters in Wasserstein space; the fixed-point iteration for Gaussian barycenters and entropic computation with Sinkhorn (Cuturi and Doucet) make them practical.</p>
+    <p><b>Model merging.</b> Weight averaging and model soups work when models stay in one basin. The Fréchet view explains when they stop working: when the workers' spread meets the curvature of the space.</p>
+    <p><b>The ButterflyOT series.</b> <a href="wassersteinrl-project.html">WassersteinRL</a> gives convergence and robustness guarantees for barycentric aggregation, <a href="forestbutterflyot-project.html">ForestButterflyOT</a> extends it to workers that join and leave, and <a href="learningasachild-project.html">Learning as a Child</a> studies the bridge inside a single learner.</p>
+  </div>
+</section>
+
+<style>
+  .bib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bib-head h2{margin:0;text-align:left}
+  #copyBib{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--rose-deep);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+  #copyBib:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .bib pre{margin-top:18px;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:24px;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);overflow-x:auto}
+</style>
+<section id="bibtex" class="bib">
+  <div class="wrap">
+    <div class="bib-head"><h2>BibTeX</h2><button id="copyBib" type="button">Copy</button></div>
+<pre id="bib">@article{segura2026monarchbutterflyot,
+  title={MonarchButterflyOT: Geometric Aggregation in Wasserstein
+         Space, Fr{\'e}chet Means, Curved Geometry, and the Failure
+         of Arithmetic Averaging in Distributed Policy},
+  author={Segura, Jimena},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+  </div>
+</section>
+
+<style>
+  footer{background:var(--tint);text-align:center;padding:40px 20px;color:var(--ink);font-family:Lora,serif;font-size:16px;line-height:1.9}
+  footer a{color:var(--rose-deep)}
+</style>
+<footer>
+  MonarchButterflyOT · <a href="blog.html">Cortex Dreams</a> · Jimena Segura<br>
+  Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,a,parent)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+const txt=(svg,x,y,t,o)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':13,'font-weight':600,fill:'#6f6a6d'},o||{}),svg);e.textContent=t;return e};
+const defs=svg=>{const d=el('defs',{},svg);
+  const g=el('radialGradient',{id:svg.id+'p',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#f3c2d3'],['55%','#c14a72'],['100%','#932b52']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));
+  const h=el('radialGradient',{id:svg.id+'v',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#d9c9ef'],['55%','#6b5296'],['100%','#4a3670']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},h));};
+const fly=(svg,x,y,s,c,rot)=>{const g=el('g',{transform:`translate(${x} ${y}) rotate(${rot||0}) scale(${s})`},svg);
+  el('path',{d:'M0 0 C-14 -16 -22 -4 -10 4 C-18 12 -6 18 0 4 C6 18 18 12 10 4 C22 -4 14 -16 0 0Z',fill:c},g);
+  el('path',{d:'M0 -4 V8',stroke:'#4a3670','stroke-width':1.6},g)};
+
+/* ---------- teaser ---------- */
+const hero=document.getElementById('heroSvg');
+defs(hero);
+el('rect',{width:960,height:360,fill:'#fff'},hero);
+el('ellipse',{cx:170,cy:280,rx:200,ry:120,fill:'#fdeaf1'},hero);
+el('ellipse',{cx:820,cy:70,rx:200,ry:120,fill:'#f1ecf8'},hero);
+const S=[150,280],T=[820,72],C=[300,40];
+for(let k=-3;k<=3;k++)el('path',{d:`M${S[0]} ${S[1]} Q${C[0]+k*14} ${C[1]+k*10} ${T[0]} ${T[1]}`,fill:'none',stroke:k%2?'#ecc6d8':'#d9cdea','stroke-width':1.2},hero);
+el('line',{x1:S[0],y1:S[1],x2:T[0],y2:T[1],stroke:'#c9b8d8','stroke-width':1.4,'stroke-dasharray':'4 7'},hero);
+txt(hero,560,236,'straight chord · no monarch flies it',{fill:'#6b5296','font-size':13});
+const cols=['#e6a2bd','#df91bb','#d47aa6','#b88cc8','#9d7cc2','#8a6bb8'];
+for(let i=1;i<=6;i++){const t=i/7;const x=(1-t)**2*S[0]+2*(1-t)*t*C[0]+t*t*T[0],y=(1-t)**2*S[1]+2*(1-t)*t*C[1]+t*t*T[1];
+  const dx=2*(1-t)*(C[0]-S[0])+2*t*(T[0]-C[0]),dy=2*(1-t)*(C[1]-S[1])+2*t*(T[1]-C[1]);
+  fly(hero,x,y,.9+t*.6,cols[i-1],Math.atan2(dy,dx)*180/Math.PI*.25)}
+el('circle',{cx:S[0],cy:S[1],r:24,fill:`url(#${hero.id}p)`},hero);
+el('circle',{cx:T[0],cy:T[1],r:24,fill:`url(#${hero.id}v)`},hero);
+txt(hero,S[0],S[1]+50,'SOURCE',{'font-family':'Lora, serif','font-size':16,'letter-spacing':3,fill:'#b94d91','font-weight':500});
+txt(hero,T[0],T[1]+50,'TARGET',{'font-family':'Lora, serif','font-size':16,'letter-spacing':3,fill:'#6b5296','font-weight':500});
+
+/* ---------- interactive ---------- */
+const svg=document.getElementById('curveSvg');
+const kS=document.getElementById('kappa'),sS=document.getElementById('spread');
+const offs=[-1,-.55,-.1,.4,1];
+function draw(){
+  const k=+kS.value/100, sp=+sS.value/100;
+  svg.innerHTML='';defs(svg);
+  el('rect',{width:700,height:380,rx:12,fill:'#fdf7fa'},svg);
+  const L=240*sp;               // half arc length covered by workers
+  const top=[350,90];
+  const arcs=offs.map(o=>o*L);
+  let pts,mean,fre,curvePath,gap=0,cost=0;
+  if(k<0.01){
+    pts=arcs.map(s=>[top[0]+s,top[1]+120]);
+    curvePath=`M40 ${top[1]+120} H660`;
+    mean=[pts.reduce((a,p)=>a+p[0],0)/5,top[1]+120];fre=mean;
+  }else{
+    const R=260/k;            // radius in px
+    const c=[top[0],top[1]+R];
+    const ang=s=>s/R;         // angle from top
+    const P=t=>[c[0]+R*Math.sin(t),c[1]-R*Math.cos(t)];
+    const span=Math.min(Math.PI*.95,330/R);
+    curvePath=`M${P(-span)[0]} ${P(-span)[1]} A${R} ${R} 0 0 1 ${P(span)[0]} ${P(span)[1]}`;
+    pts=arcs.map(s=>P(ang(s)));
+    mean=[pts.reduce((a,p)=>a+p[0],0)/5,pts.reduce((a,p)=>a+p[1],0)/5];
+    const tbar=arcs.reduce((a,s)=>a+ang(s),0)/5; fre=P(tbar);
+    gap=Math.hypot(mean[0]-fre[0],mean[1]-fre[1]);
+    // cost: squared geodesic distance; project mean to circle for its geodesic cost
+    const tm=Math.atan2(mean[0]-c[0],c[1]-mean[1]);
+    const cf=arcs.reduce((a,s)=>a+(R*(ang(s)-tbar))**2,0), cm=arcs.reduce((a,s)=>a+(R*(ang(s)-tm))**2,0)+5*gap*gap;
+    cost=cm>0?(1-cf/cm)*100:0;
+  }
+  el('path',{d:curvePath,fill:'none',stroke:'#efc9da','stroke-width':22,'stroke-linecap':'round'},svg);
+  txt(svg,640,34,'policy manifold',{fill:'#b94d91','text-anchor':'end'});
+  pts.forEach(p=>{el('line',{x1:p[0],y1:p[1],x2:mean[0],y2:mean[1],stroke:'#c9b8d8','stroke-width':1,'stroke-dasharray':'3 5'},svg)});
+  pts.forEach((p,i)=>{fly(svg,p[0],p[1]-22,.7,'#df91bb');el('circle',{cx:p[0],cy:p[1],r:10,fill:`url(#${svg.id}p)`},svg)});
+  el('circle',{cx:mean[0],cy:mean[1],r:10,fill:`url(#${svg.id}v)`,stroke:'#fff','stroke-width':2.5},svg);
+  el('circle',{cx:fre[0],cy:fre[1],r:9,fill:'#b94d91',stroke:'#fff','stroke-width':2.5},svg);
+  if(gap>4){txt(svg,mean[0],mean[1]+30,'arithmetic mean',{fill:'#6b5296'});txt(svg,fre[0],fre[1]-46,'Fréchet mean',{fill:'#b94d91'})}
+  else txt(svg,fre[0],fre[1]+34,'both means coincide',{fill:'#b94d91'});
+  document.getElementById('sGap').textContent=gap<1?'0 px':Math.round(gap)+' px';
+  document.getElementById('sCost').textContent=cost<0.5?'0%':Math.round(cost)+'%';
+  document.getElementById('curveCap').textContent=
+    k<0.01?'Flat space: the arithmetic mean is the Fréchet mean. Averaging is exactly right here, and only here.':
+    gap<15?'Slight curvature or close workers: the gap exists but is small — why averaging often looks fine in practice.':
+    'Strong curvature or spread-out workers: the arithmetic mean has left the manifold entirely and sits where no worker policy lives.';
+}
+kS.addEventListener('input',draw);sS.addEventListener('input',draw);
+draw();
+
+/* ---------- cards and rows ---------- */
+const apps=[
+ ['Globally distributed pre-training','OpenDiLoCo · INTELLECT-1','Workers on different continents run hundreds of local steps between synchronisations, then average their pseudo-gradients. Long local phases mean large worker spread, which is exactly where the gap between the arithmetic and Fréchet means is largest. The Fréchet mean replaces the outer all-reduce and leaves the inner optimiser and communication schedule unchanged.'],
+ ['Asynchronous RL post-training','INTELLECT-2 · prime-rl','Rollout workers sample from policies that are several steps stale while the trainer moves on. Combining their contributions is an aggregation over policies at different points of the manifold. A staleness-weighted Fréchet mean, with weights \\(\\lambda_i\\) decaying with lag, combines them geometrically instead of mixing old and new parameters linearly.'],
+ ['Merging environment-specialised policies','Large-scale multi-environment RL','When separate runs specialise on different environments or verifiers, merging their checkpoints by weight averaging assumes they share a basin. The Fréchet mean gives a merge defined on the policies\' output distributions, so it does not depend on how each run parameterised them.'],
+ ['Broadcasting one policy to many workers','SHARDCAST-style weight broadcast','After aggregation, a single policy is sent to every inference worker. If that policy is an arithmetic average off the manifold, every worker samples from a policy none of them trained. Broadcasting the Fréchet mean keeps the shared policy inside the region the workers agree on.']
+];
+document.getElementById('apps').innerHTML=apps.map(([t,w,d])=>`<div><b>${t}</b><span class="where">${w}</span><p>${d}</p></div>`).join('');
+
+const con=[
+ ['Aggregation as a Fréchet mean','Distributed policy aggregation posed as a Fréchet mean in Wasserstein space, with its first-order condition in terms of log-maps.'],
+ ['Where averaging breaks','A bound on the gap between the arithmetic and Fréchet means in terms of curvature and worker spread.'],
+ ['When the average loses to everyone','Conditions under which the averaged policy underperforms every worker policy that produced it.'],
+ ['A cheap Gaussian aggregator','The Bures fixed point as a drop-in replacement for averaging Gaussian policies, with a Sinkhorn version for general ones.']
+];
+document.getElementById('contribs').innerHTML=con.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('');
+const ex=[
+ ['Spread sweep','Longer local phases between synchronisations, measuring the gap between the two means'],
+ ['Gaussian control','Continuous-control policies aggregated by averaging versus the Bures barycenter'],
+ ['Parameterisation test','Averaging σ, σ² and log σ against the Fréchet mean, which is the same in all three'],
+ ['Worse-than-every-worker','Settings where the averaged policy scores below each of its inputs']
+];
+document.getElementById('exps').innerHTML=ex.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+const cb=document.getElementById('copyBib');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
