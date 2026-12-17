@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning as a Child: Schrödinger Bridges, Entropy Regularization and the Geometry of RL</title>
+<link rel="icon" type="image/png" href="me.png">
+<meta name="claude:search" content="Academic project page for the paper Learning as a Child on Schrödinger bridges, entropy regularization and the geometry of reinforcement learning. Readers see the title, author and links, a teaser of a child between an initial and a learned policy, an interactive entropy slider that widens or narrows bridge paths, method equations, contributions, planned experiments and a BibTeX block. White page with rose-pink and lilac accents in the style of an academic project page.">
+<meta name="description" content="Entropy-regularized reinforcement learning is a Schrödinger bridge from how a policy starts to what it learns. Entropy is how widely it is allowed to explore on the way.">
+<meta name="theme-color" content="#b94d91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --tint:#fdf2f6;
+    --ink:#2f2a2d;
+    --soft:#6f6a6d;
+    --rose:#df91bb;
+    --rose-deep:#b94d91;
+    --lilac:#6b5296;
+    --line:#f3dbe7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);line-height:1.15}
+  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;text-align:center}
+  h3{font-size:22px;margin:34px 0 12px;color:var(--rose-deep)}
+  p{margin-bottom:18px}
+  a{color:var(--rose-deep)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tint{background:var(--tint)}
+  .eq{overflow-x:auto;margin:6px 0 22px;font-size:17px}
+  .cap{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:72px 0 28px;text-align:center}
+  .top h1{font-size:clamp(32px,5.5vw,50px);max-width:22ch;margin:0 auto 14px}
+  .venue{font-family:Lora,serif;font-style:italic;font-size:22px;color:var(--rose-deep);margin-bottom:22px}
+  .authors{font-size:20px;font-weight:600;margin-bottom:28px}
+  .authors a{color:var(--rose-deep);text-decoration:none}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--rose-deep);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn.soon{background:#fff;color:var(--rose-deep);border:1.5px solid var(--rose)}
+  .btn small{font-weight:400;font-size:12px;opacity:.8}
+  .btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Learning as a Child: Schrödinger Bridges, Entropy Regularization and the Geometry of RL</h1>
+    <div class="venue">Preprint · 2026</div>
+    <div class="authors"><a href="index.html">Jimena Segura</a></div>
+    <div class="btns">
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/></svg>Paper <small>soon</small></span>
+      <span class="btn soon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
+      <a class="btn" href="blog.html"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Cortex Dreams</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M7 4h10v2H7zM5 8h14v12H5z"/></svg>BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .teaser{padding:20px 0 10px}
+  .teaser svg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px}
+  .jump a{text-decoration:none}
+</style>
+<div class="teaser">
+  <div class="wrap">
+    <svg id="heroSvg" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A child standing between a pink initial policy and a purple learned policy, with many wandering paths connecting them"></svg>
+    <p class="cap"><b>Overview.</b> Learning is a bridge from where a policy starts to where it ends up. Entropy sets how far the paths are allowed to wander in between — a child explores widely before settling.</p>
+    <nav class="jump"><a href="#abstract">Abstract</a><a href="#idea">Idea</a><a href="#interactive">Interactive</a><a href="#method">Method</a><a href="#contributions">Contributions</a><a href="#experiments">Experiments</a><a href="#related">Related work</a></nav>
+  </div>
+</div>
+
+<section id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>Children do not learn by moving in a straight line from what they know to what they need. They wander, try things that do not work, and narrow down only gradually. We argue that entropy-regularized reinforcement learning formalizes exactly this, and that its natural geometry is the Schrödinger bridge. A KL-regularized policy objective is a relative-entropy control problem on trajectory space: among all ways of moving from an initial policy to one that earns reward, choose the one closest to a reference process of free exploration. The entropy coefficient is the diffusion of that reference, so it sets how widely learning may wander. We develop this correspondence into a geometric account of RL: soft policy iteration as Sinkhorn-type alternating projections, entropy annealing as a path of entropic interpolations that tends to a Wasserstein geodesic as exploration vanishes, and KL-regularized post-training of language models as a bridge anchored at the pretrained reference. <b>Learning as a Child</b> turns the exploration–exploitation trade-off into a question about the shape of a path.</p>
+  </div>
+</section>
+
+<style>
+  .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:10px}
+  .vs div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .vs b{display:block;font-family:Lora,serif;font-size:20px;margin-bottom:8px}
+  .vs .a b{color:var(--rose-deep)}.vs .c b{color:var(--lilac)}
+</style>
+<section id="idea" class="tint">
+  <div class="wrap">
+    <h2>Three ages of a policy</h2>
+    <p>The same bridge, read at three levels of entropy. Exploration is not noise added to learning; it is the width of the path learning is allowed to take.</p>
+    <div class="vs">
+      <div class="a"><b>Child · high entropy</b>Many paths between start and goal. The policy tries actions it will later abandon, and that is what lets it find the goal at all.</div>
+      <div><b>Adolescent · annealing</b>The bridge narrows. Paths that kept paying off carry more mass; the rest fade. Entropy is lowered on a schedule, not switched off.</div>
+      <div class="c"><b>Adult · low entropy</b>Paths collapse toward one transport route — the Wasserstein geodesic. Efficient, but blind to anything it never explored.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .figure{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+  .figure svg{width:100%;height:auto;display:block}
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+  .controls label{font-weight:600;font-size:14px;color:var(--soft)}
+  .controls input[type=range]{width:min(320px,70vw);accent-color:var(--rose-deep);height:30px}
+  .toggle-btn{font:600 14px Inter,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer}
+  .toggle-btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .stat-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:14px}
+  .stat{text-align:center}
+  .stat .num{font-family:Lora,serif;font-weight:700;font-size:26px;color:var(--rose-deep)}
+  .stat .label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+</style>
+<section id="interactive">
+  <div class="wrap">
+    <h2>Turn the entropy up and down</h2>
+    <p style="text-align:center">Paths sampled from a bridge between an initial policy and a learned one. Move the slider to change the entropy of the reference process.</p>
+    <div class="figure">
+      <svg id="bridgeSvg" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sampled Schrödinger bridge paths whose spread follows the entropy slider"></svg>
+      <div class="controls">
+        <label for="eps">Entropy ε</label>
+        <input type="range" id="eps" min="0" max="100" value="60">
+        <button class="toggle-btn" id="resample" type="button">New paths</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="statAge">—</div><div class="label">Stage</div></div>
+        <div class="stat"><div class="num" id="statWidth">—</div><div class="label">Path spread at midpoint</div></div>
+      </div>
+      <p class="cap" id="ageCap"></p>
+      <p class="cap">Toy picture: Brownian bridges whose variance scales with ε, pinned at both policies. At ε = 0 every path is the straight transport route.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  ol.steps{padding-left:1.3em;margin-bottom:10px}
+  ol.steps li{margin-bottom:8px}
+  .map{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 10px;background:#fff;border-radius:14px;overflow:hidden}
+  .map th{text-align:left;padding:12px 10px;background:var(--rose-deep);color:#fff;font-weight:600;font-size:14px}
+  .map td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map td:first-child{font-family:Lora,serif;font-weight:700;font-size:17px}
+  @media(max-width:600px){.map{font-size:13px}.map td:first-child{font-size:15px}}
+</style>
+<section id="method" class="tint">
+  <div class="wrap">
+    <h2>Method</h2>
+    <h3>A dictionary between RL and Schrödinger bridges</h3>
+    <table class="map">
+      <thead><tr><th>Learning as a child</th><th>Reinforcement learning</th><th>Schrödinger bridge</th></tr></thead>
+      <tbody id="maprows"></tbody>
+    </table>
+
+    <h3>Entropy-regularized RL as relative-entropy control</h3>
+    <p>Let \(R^\varepsilon\) be the law of trajectories under free exploration, with diffusion \(\varepsilon\). Entropy-regularized RL chooses a trajectory law \(P\) that earns reward while staying close to it:</p>
+    <div class="eq">$$\max_{P}\ \mathbb E_P\Big[\textstyle\sum_t r(s_t,a_t)\Big]-\varepsilon\,\mathrm{KL}\big(P\,\|\,R^\varepsilon\big)$$</div>
+    <p>Its solution reweights the reference by exponentiated reward, \(dP^\star \propto e^{\sum_t r/\varepsilon}\,dR^\varepsilon\).</p>
+
+    <h3>Pinning both ends: the Schrödinger bridge</h3>
+    <p>Fixing where learning starts, \(\mu_0\), and where it should arrive, \(\mu_1\), turns the same objective into a Schrödinger bridge:</p>
+    <div class="eq">$$P^\star=\arg\min_{P}\ \mathrm{KL}\big(P\,\|\,R^\varepsilon\big)\quad\text{s.t.}\quad P_0=\mu_0,\ \ P_1=\mu_1$$</div>
+    <p>Its static form is entropic optimal transport, solved by Sinkhorn's alternating scalings — the same alternation as soft policy iteration between a value and a policy.</p>
+
+    <h3>Growing up: from entropic paths to geodesics</h3>
+    <p>As exploration is annealed, the bridge's marginals \(P_t^\varepsilon\) converge to McCann's displacement interpolation, the Wasserstein-2 geodesic between the two policies:</p>
+    <div class="eq">$$P_t^{\varepsilon}\ \xrightarrow[\ \varepsilon\to 0\ ]{}\ \big((1-t)\,\mathrm{id}+t\,T\big)_{\#}\mu_0,\qquad T=\text{optimal transport map from }\mu_0\text{ to }\mu_1$$</div>
+    <p>An entropy schedule \(\varepsilon_k\downarrow 0\) is then a curriculum: a path through bridges that ends on a geodesic.</p>
+
+    <h3>One learning round</h3>
+    <ol class="steps">
+      <li>Sample trajectories from the current policy under exploration at level \(\varepsilon_k\).</li>
+      <li>Reweight them by exponentiated reward, the forward half of a Sinkhorn step.</li>
+      <li>Project back onto the start constraint, the backward half.</li>
+      <li>Fit the policy to the reweighted paths, and lower \(\varepsilon_k\) on schedule.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .cards div{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+  .cards b{display:block;font-family:Lora,serif;font-size:20px;color:var(--rose-deep);margin-bottom:6px}
+</style>
+<section id="contributions">
+  <div class="wrap">
+    <h2>Contributions</h2>
+    <div class="cards" id="contribs"></div>
+  </div>
+</section>
+
+<style>
+  .rows{display:grid;gap:12px}
+  .rows div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .rows b{color:var(--rose-deep)}
+  @media(max-width:560px){.rows div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="experiments" class="tint">
+  <div class="wrap">
+    <h2>Planned experiments</h2>
+    <p style="text-align:center">Each setting compares bridge-based entropy schedules with fixed-temperature entropy regularization.</p>
+    <div class="rows" id="exps"></div>
+    <p class="cap">Results will be added with the preprint.</p>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <h2>Related work</h2>
+    <p><b>Control as inference.</b> Linearly solvable control and path-integral control showed that KL-regularized control has exponentiated-reward solutions. This work places them in the Schrödinger bridge picture and asks what the geometry says about learning.</p>
+    <p><b>Entropic optimal transport.</b> Sinkhorn scaling and the convergence of entropic interpolations to Wasserstein geodesics as the entropy vanishes give the geometric backbone.</p>
+    <p><b>Maximum-entropy RL.</b> Soft Q-learning and soft actor-critic use entropy as a fixed bonus. Here entropy is the width of a bridge, and its schedule is part of the method.</p>
+    <p><b>The ButterflyOT series.</b> <a href="forestbutterflyot-project.html">ForestButterflyOT</a> and <a href="monarchbutterflyot-blog.html">MonarchButterflyOT</a> study bridges between workers in decentralized training. Learning as a Child studies the bridge inside a single learner.</p>
+  </div>
+</section>
+
+<style>
+  .bib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bib-head h2{margin:0;text-align:left}
+  #copyBib{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--rose-deep);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+  #copyBib:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .bib pre{margin-top:18px;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:24px;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);overflow-x:auto}
+</style>
+<section id="bibtex" class="bib">
+  <div class="wrap">
+    <div class="bib-head"><h2>BibTeX</h2><button id="copyBib" type="button">Copy</button></div>
+<pre id="bib">@article{segura2026learningasachild,
+  title={Learning as a Child: Schr{\"o}dinger Bridges, Entropy
+         Regularization and the Geometry of RL},
+  author={Segura, Jimena},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+  </div>
+</section>
+
+<style>
+  footer{background:var(--tint);text-align:center;padding:40px 20px;color:var(--ink);font-family:Lora,serif;font-size:16px;line-height:1.9}
+  footer a{color:var(--rose-deep)}
+</style>
+<footer>
+  Learning as a Child · <a href="blog.html">Cortex Dreams</a> · Jimena Segura<br>
+  Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,a,parent)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+
+/* seeded random so the teaser is stable */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+/* Brownian bridge path from (x0,y0) to (x1,y1) with spread s */
+const bridge=(x0,y0,x1,y1,s,n)=>{
+  let w=0;const W=[0];for(let i=1;i<=n;i++){w+=gauss()/Math.sqrt(n);W.push(w)}
+  const pts=[];for(let i=0;i<=n;i++){const t=i/n;const b=W[i]-t*W[n];pts.push([x0+(x1-x0)*t,y0+(y1-y0)*t+s*b])}
+  return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+};
+const defs=(svg)=>{const d=el('defs',{},svg);
+  const g1=el('radialGradient',{id:svg.id+'p',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#f3c2d3'],['55%','#c14a72'],['100%','#932b52']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g1));
+  const g2=el('radialGradient',{id:svg.id+'v',cx:'35%',cy:'30%',r:'70%'},d);
+  [['0%','#d9c9ef'],['55%','#6b5296'],['100%','#4a3670']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g2));
+};
+
+/* ---------- teaser ---------- */
+const hero=document.getElementById('heroSvg');
+defs(hero);
+el('rect',{width:960,height:360,fill:'#fff'},hero);
+el('ellipse',{cx:180,cy:170,rx:190,ry:140,fill:'#fdeaf1'},hero);
+el('ellipse',{cx:780,cy:170,rx:190,ry:140,fill:'#f1ecf8'},hero);
+for(let k=0;k<26;k++)el('path',{d:bridge(180,170,780,170,90,60),fill:'none',stroke:k%2?'#df91bb':'#b7a4d6','stroke-width':1,opacity:.45},hero);
+for(let k=0;k<40;k++)el('circle',{cx:120+rnd()*720,cy:40+rnd()*260,r:1.5+rnd()*2.5,fill:rnd()<.5?'#df91bb':'#b7a4d6',opacity:.6},hero);
+el('circle',{cx:180,cy:170,r:30,fill:`url(#${hero.id}p)`},hero);
+el('circle',{cx:780,cy:170,r:30,fill:`url(#${hero.id}v)`},hero);
+const kid=el('g',{transform:'translate(480 150)',fill:'#7a4a6a'},hero);
+el('circle',{cx:0,cy:-30,r:13},kid);
+el('path',{d:'M-14 -10 H14 V30 H5 V8 H-5 V30 H-14Z'},kid);
+el('path',{d:'M-14 -6 L-34 14 M14 -6 L34 14',stroke:'#7a4a6a','stroke-width':5,'stroke-linecap':'round'},kid);
+const lab=(x,y,t,c)=>{const e=el('text',{x,y,'text-anchor':'middle','font-family':'Lora, serif','font-size':17,'letter-spacing':3,fill:c},hero);e.textContent=t};
+lab(180,240,'INITIAL POLICY','#b94d91');lab(780,240,'LEARNED POLICY','#6b5296');
+
+/* ---------- interactive ---------- */
+const svg=document.getElementById('bridgeSvg');
+const slider=document.getElementById('eps');
+let pathSeed=11;
+const stages=[
+ [0,'Adult','Entropy is almost gone. Every path collapses onto the straight transport route: efficient, but it never sees anything off that line.'],
+ [35,'Adolescent','The bridge is narrowing. Paths still explore, but most mass already follows the route that paid off.'],
+ [70,'Child','High entropy. Paths wander far from the straight route — this is where new behaviour gets discovered.']
+];
+function draw(){
+  seed=pathSeed;
+  svg.innerHTML='';defs(svg);
+  const v=+slider.value, s=v*1.6;
+  el('rect',{width:700,height:340,rx:12,fill:'#fdf7fa'},svg);
+  el('line',{x1:100,y1:170,x2:600,y2:170,stroke:'#e6d6df','stroke-dasharray':'4 6'},svg);
+  for(let k=0;k<30;k++)el('path',{d:bridge(100,170,600,170,s,80),fill:'none',stroke:k%2?'#df91bb':'#b7a4d6','stroke-width':1.3,opacity:.6},svg);
+  el('circle',{cx:100,cy:170,r:24,fill:`url(#${svg.id}p)`},svg);
+  el('circle',{cx:600,cy:170,r:24,fill:`url(#${svg.id}v)`},svg);
+  const t=(x,y,txt,c)=>{const e=el('text',{x,y,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':13,'font-weight':600,fill:c},svg);e.textContent=txt};
+  t(100,220,'μ₀ initial','#b94d91');t(600,220,'μ₁ learned','#6b5296');
+  const st=[...stages].reverse().find(x=>v>=x[0]);
+  document.getElementById('statAge').textContent=st[1];
+  document.getElementById('statWidth').textContent=v===0?'0':'±'+Math.round(s*0.5)+' px';
+  document.getElementById('ageCap').textContent=st[2];
+}
+slider.addEventListener('input',draw);
+document.getElementById('resample').addEventListener('click',()=>{pathSeed=Math.floor(Math.random()*1e6)+1;draw()});
+draw();
+
+/* ---------- table, cards, rows ---------- */
+const map=[
+ ['Starting point','Initial policy','Marginal μ₀'],
+ ['What it should learn','Reward-optimal behaviour','Marginal μ₁ or reward tilt'],
+ ['Free play','Exploration under a reference policy','Reference process R^ε'],
+ ['Curiosity','Entropy coefficient','Diffusion ε'],
+ ['Growing up','Entropy annealing','ε → 0, path to a geodesic'],
+ ['Trying and revising','Soft policy iteration','Sinkhorn alternating projections'],
+ ['What it was taught first','Pretrained model in post-training','KL anchor at the reference']
+];
+document.getElementById('maprows').innerHTML=map.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+const con=[
+ ['A bridge view of entropy-regularized RL','KL-regularized policy optimization written as a Schrödinger bridge on trajectory space, with entropy as the diffusion of the reference.'],
+ ['Entropy schedules as curricula','Annealing ε as a path of entropic interpolations whose limit is the Wasserstein geodesic between the initial and learned policies.'],
+ ['Soft policy iteration as Sinkhorn','The alternation between value and policy updates read as the two half-steps of iterative proportional fitting.'],
+ ['Post-training as an anchored bridge','KL-to-reference objectives in language-model post-training read as bridges anchored at the pretrained model, so the penalty sets how far learning may wander.']
+];
+document.getElementById('contribs').innerHTML=con.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('');
+const ex=[
+ ['Gridworlds','Sparse-reward mazes where exploration width decides whether the goal is found'],
+ ['Continuous control','Bridge-based annealing against fixed-temperature soft actor-critic'],
+ ['Schedule study','Linear, cosine and geodesic-aware schedules for ε'],
+ ['LLM post-training','Varying the KL anchor to a reference model on reasoning tasks']
+];
+document.getElementById('exps').innerHTML=ex.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+const cb=document.getElementById('copyBib');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
