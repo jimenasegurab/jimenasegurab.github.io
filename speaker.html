@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaker | Jimena Segura</title>
+<link rel="icon" type="image/png" href="me.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FBF1F3;
+    --bg-deep: #F5E1E7;
+    --ink: #4A4750;
+    --ink-soft: #8B8790;
+    --rose: #EBA9C0;
+    --rose-deep: #D67A98;
+    --rose-card: #E9A9C4;
+    --line: #E8D3DC;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1280px;
+    margin:0 auto;
+    padding:70px 40px 120px;
+  }
+
+  .back-link{
+    display:inline-block;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    color:var(--ink-soft);
+    margin-bottom:40px;
+  }
+  .back-link:hover{ color:var(--rose-deep); }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(50px, 8vw, 88px);
+    margin-bottom:16px;
+    color:var(--ink);
+    line-height:1.02;
+  }
+
+  .word-wrap{
+    position:relative;
+    display:inline-block;
+  }
+
+  .name-icon{
+    position:absolute;
+    top:0.32em;
+    left:100%;
+    margin-left:-0.1em;
+    width:clamp(20px, 2vw, 32px);
+    height:auto;
+    filter:drop-shadow(0 2px 6px rgba(117,82,183,0.2));
+    animation:flutter 3.5s ease-in-out infinite;
+  }
+
+  @keyframes flutter{
+    0%{ transform:translate(0, 0) rotate(-8deg); }
+    25%{ transform:translate(3px, -6px) rotate(2deg); }
+    50%{ transform:translate(-2px, -10px) rotate(-10deg); }
+    75%{ transform:translate(4px, -4px) rotate(4deg); }
+    100%{ transform:translate(0, 0) rotate(-8deg); }
+  }
+
+  .intro-blurb{
+    max-width:none;
+    font-size:19px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin-bottom:22px;
+  }
+
+  .scholar-link{
+    display:inline-block;
+    font-size:26px;
+    font-weight:600;
+    color:var(--rose-deep);
+    margin-bottom:50px;
+  }
+  .scholar-link:hover{
+    color:var(--ink);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(min(480px, 100%), 1fr));
+    gap:32px;
+  }
+
+  .card{
+    border-radius:0;
+    overflow:hidden;
+    background:var(--rose-card);
+    box-shadow:0 10px 30px rgba(214,122,152,0.18);
+    display:flex;
+    flex-direction:column;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 36px rgba(214,122,152,0.26);
+  }
+
+  .card:active{
+    transform:translateY(-1px) scale(0.99);
+  }
+
+  .card:active .card-body{
+    filter:brightness(1.32) saturate(1.4);
+    animation-duration:1.4s;
+  }
+
+  .card-preview{
+    background:#fff;
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    overflow:hidden;
+  }
+  .card-preview .organoid-art{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .card-preview .placeholder{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--rose);
+  }
+
+  .card-body{
+    padding:26px 26px 24px;
+    color:#fff;
+    background:linear-gradient(
+      90deg,
+      var(--rose-card) 0%,
+      #F6D9E7 25%,
+      var(--rose-card) 50%,
+      var(--rose-card) 100%
+    );
+    background-size:300% 100%;
+    animation:shimmerLight 7s ease-in-out infinite;
+    transition:filter .25s ease;
+  }
+
+  @keyframes shimmerLight{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+
+  .card-body h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:24px;
+    margin-bottom:6px;
+  }
+  .card-body h3 em{
+    font-style:italic;
+    font-weight:500;
+    color:#fff5f8;
+  }
+
+  .card-body .preprint{
+    font-style:normal;
+    font-weight:700;
+    font-size:22px;
+    color:#ffffff;
+    margin-bottom:14px;
+    display:block;
+  }
+
+  .card-body .location{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Inter', sans-serif;
+    font-size:17px;
+    font-weight:600;
+    color:#fff;
+    margin-bottom:14px;
+  }
+
+  .card-body .location svg{
+    width:17px;
+    height:17px;
+    flex-shrink:0;
+  }
+
+  .card-body p{
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    line-height:1.65;
+    color:#fdeef4;
+  }
+
+  .card-footer{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:20px;
+  }
+
+  .visit-link{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .visit-link:hover{ opacity:0.85; }
+
+  .paper-pill{
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    color:#fff;
+    border:1.5px solid rgba(255,255,255,0.7);
+    border-radius:0;
+    padding:6px 16px;
+  }
+  .paper-pill:hover{
+    background:rgba(255,255,255,0.15);
+  }
+
+  footer{
+    font-family:'Times New Roman', Times, serif;
+    font-weight:400;
+    padding:40px 0;
+    text-align:center;
+    font-size:26px;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:50px 24px 80px; }
+    .grid{ grid-template-columns:1fr; }
+  }
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+  margin-bottom:14px;
+}
+
+.icon-link{
+  color:var(--ink-soft);
+  display:inline-flex;
+  transition:color .2s ease, transform .2s ease;
+}
+
+.icon-link:hover{
+  color:var(--rose-deep);
+  transform:translateY(-2px);
+}
+
+footer{
+  text-align:center;
+}
+
+  /* ===== topic bar ===== */
+  .topic-bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px 18px;
+    background:linear-gradient(135deg,#FBE4EC 0%,#F8DCE7 100%);
+    border:1px solid #F0C9D8;
+    padding:22px 26px;
+    margin:0 0 50px;
+    box-shadow:0 8px 24px rgba(214,122,152,0.10);
+  }
+  .topic-bar-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:24px;
+    color:var(--ink);
+    margin-right:10px;
+    white-space:nowrap;
+  }
+  .topic-hint{
+    width:100%;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+    margin-top:-4px;
+  }
+  .topic-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .topic-pill{
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    font-weight:500;
+    color:#9A4F6C;
+    background:rgba(255,255,255,0.65);
+    border:1px solid #EBB8CB;
+    border-radius:6px;
+    padding:8px 16px;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .topic-pill:hover{
+    background:#fff;
+    border-color:var(--rose-deep);
+    transform:translateY(-1px);
+  }
+  .topic-pill.active{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
+    color:#fff;
+  }
+  .card{ transition:transform .2s ease, box-shadow .2s ease, opacity .25s ease; }
+  .grid.previewing .card:not(.match){ opacity:0.35; }
+  .card.hidden{ display:none; }
+
+  .topic-bar{ flex-direction:column; align-items:stretch; gap:14px; }
+  .topic-hint{ margin-top:0; }
+  .topic-row{ display:flex; align-items:flex-start; gap:12px 18px; }
+  .topic-row .topic-bar-label{ flex:0 0 150px; margin-right:0; padding-top:4px; }
+  .topic-row .topic-pills{ flex:1; }
+  .topic-count{ font-size:12px; opacity:0.6; margin-left:4px; }
+  @media (max-width:640px){
+    .topic-row{ flex-direction:column; }
+    .topic-row .topic-bar-label{ flex:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back-link" href="index.html">Back</a>
+  <h1><span class="word-wrap">Speaker<img src="me.png" alt="" class="name-icon"></span></h1>
+  <p class="intro-blurb">Talks, panels and invited lectures on optimal transport, reinforcement learning and the geometry of learning.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="sp1Blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <radialGradient id="sp1Pink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E86A8A" stop-opacity="0.32"/><stop offset="100%" stop-color="#E86A8A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sp1Purple" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7552B7" stop-opacity="0.3"/><stop offset="100%" stop-color="#7552B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sp1Soma" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3c2d3"/><stop offset="55%" stop-color="#c14a72"/><stop offset="100%" stop-color="#932b52"/></radialGradient>
+    <radialGradient id="sp1SomaP" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#d9c9ef"/><stop offset="55%" stop-color="#6b5296"/><stop offset="100%" stop-color="#4a3670"/></radialGradient>
+  </defs>
+  <rect width="600" height="440" fill="#fdf6f8"/>
+  <g filter="url(#sp1Blur)">
+    <ellipse cx="150" cy="230" rx="170" ry="180" fill="url(#sp1Pink)"/>
+    <ellipse cx="450" cy="230" rx="170" ry="180" fill="url(#sp1Purple)"/>
+  </g>
+  <!-- stage + microphone -->
+  <g fill="none" stroke="#a1477e" stroke-linecap="round">
+    <path d="M300 300 L300 205" stroke-width="2.4" opacity="0.7"/>
+    <path d="M270 300 L330 300" stroke-width="2.4" opacity="0.7"/>
+    <path d="M300 205 Q 300 175, 300 170" stroke-width="2" opacity="0.6"/>
+  </g>
+  <rect x="286" y="138" width="28" height="44" rx="14" fill="url(#sp1Soma)"/>
+  <g fill="none" stroke="#b98fc9" stroke-width="1.1" opacity="0.6">
+    <path d="M335 140 q 18 20 0 40"/><path d="M350 128 q 30 32 0 64"/><path d="M365 116 q 42 44 0 88"/>
+    <path d="M265 140 q -18 20 0 40"/><path d="M250 128 q -30 32 0 64"/><path d="M235 116 q -42 44 0 88"/>
+  </g>
+  <g>
+    <circle cx="150" cy="340" r="9" fill="url(#sp1Soma)"/><circle cx="210" cy="355" r="9" fill="url(#sp1SomaP)"/>
+    <circle cx="270" cy="362" r="9" fill="url(#sp1Soma)"/><circle cx="330" cy="362" r="9" fill="url(#sp1SomaP)"/>
+    <circle cx="390" cy="355" r="9" fill="url(#sp1Soma)"/><circle cx="450" cy="340" r="9" fill="url(#sp1SomaP)"/>
+  </g>
+  <text x="300" y="42" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="16" letter-spacing="2" fill="#5a4a5e">TALK TITLE</text>
+  <text x="300" y="64" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="11" fill="#8a7a8e">event name</text>
+</svg></div>
+      <div class="card-body">
+        <h3>Talk title</h3>
+        <span class="preprint">Event name · 2026</span>
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          City, Country
+        </div>
+        <p>Add a short description of this talk here.</p>
+        <div class="card-footer">
+          <a class="paper-pill" href="#">Slides</a>
+          <a class="paper-pill" href="#">Video</a>
+          <a class="paper-pill" href="#">Event</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="sp2Blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <radialGradient id="sp2Pink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E86A8A" stop-opacity="0.32"/><stop offset="100%" stop-color="#E86A8A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sp2Purple" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7552B7" stop-opacity="0.3"/><stop offset="100%" stop-color="#7552B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sp2Soma" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3c2d3"/><stop offset="55%" stop-color="#c14a72"/><stop offset="100%" stop-color="#932b52"/></radialGradient>
+    <radialGradient id="sp2SomaP" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#d9c9ef"/><stop offset="55%" stop-color="#6b5296"/><stop offset="100%" stop-color="#4a3670"/></radialGradient>
+  </defs>
+  <rect width="600" height="440" fill="#fdf6f8"/>
+  <g filter="url(#sp2Blur)">
+    <ellipse cx="150" cy="230" rx="170" ry="180" fill="url(#sp2Pink)"/>
+    <ellipse cx="450" cy="230" rx="170" ry="180" fill="url(#sp2Purple)"/>
+  </g>
+  <!-- stage + microphone -->
+  <g fill="none" stroke="#a1477e" stroke-linecap="round">
+    <path d="M300 300 L300 205" stroke-width="2.4" opacity="0.7"/>
+    <path d="M270 300 L330 300" stroke-width="2.4" opacity="0.7"/>
+    <path d="M300 205 Q 300 175, 300 170" stroke-width="2" opacity="0.6"/>
+  </g>
+  <rect x="286" y="138" width="28" height="44" rx="14" fill="url(#sp2Soma)"/>
+  <g fill="none" stroke="#b98fc9" stroke-width="1.1" opacity="0.6">
+    <path d="M335 140 q 18 20 0 40"/><path d="M350 128 q 30 32 0 64"/><path d="M365 116 q 42 44 0 88"/>
+    <path d="M265 140 q -18 20 0 40"/><path d="M250 128 q -30 32 0 64"/><path d="M235 116 q -42 44 0 88"/>
+  </g>
+  <g>
+    <circle cx="150" cy="340" r="9" fill="url(#sp2Soma)"/><circle cx="210" cy="355" r="9" fill="url(#sp2SomaP)"/>
+    <circle cx="270" cy="362" r="9" fill="url(#sp2Soma)"/><circle cx="330" cy="362" r="9" fill="url(#sp2SomaP)"/>
+    <circle cx="390" cy="355" r="9" fill="url(#sp2Soma)"/><circle cx="450" cy="340" r="9" fill="url(#sp2SomaP)"/>
+  </g>
+  <text x="300" y="42" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="16" letter-spacing="2" fill="#5a4a5e">TALK TITLE</text>
+  <text x="300" y="64" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="11" fill="#8a7a8e">event name</text>
+</svg></div>
+      <div class="card-body">
+        <h3>Talk title</h3>
+        <span class="preprint">Event name · 2026</span>
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          City, Country
+        </div>
+        <p>Add a short description of this talk here.</p>
+        <div class="card-footer">
+          <a class="paper-pill" href="#">Slides</a>
+          <a class="paper-pill" href="#">Video</a>
+          <a class="paper-pill" href="#">Event</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+
+  <div class="footer-links">
+    <a href="https://x.com/jimenasegurab" class="icon-link" aria-label="X">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    </a>
+    <a href="https://github.com/jimenasegurabejar" class="icon-link" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.2 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.6A10.5 10.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>
+      </svg>
+    </a>
+    <a href="https://scholar.google.com/citations?user=NRhphvgAAAAJ&hl=en&authuser=2" class="icon-link" aria-label="Google Scholar">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zM5 13.18v4.36L12 21l7-3.46v-4.36L12 17l-7-3.82z"/>
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/in/jimena-segura-bejar/" class="icon-link" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.11 20.45H3.56V9h3.55v11.45z"/>
+      </svg>
+    </a>
+    <a href="mailto:#" class="icon-link" aria-label="Email">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.3 7.3 6.1a.75.75 0 0 0 .96 0l7.3-6.1H4.2zM20 7.06l-6.87 5.73a2.25 2.25 0 0 1-2.87 0L3.4 7.06V18h16.6V7.06z"/>
+      </svg>
+    </a>
+  </div>
+
+  © Copyright 2026 Jimena Segura.
+</footer>
+
+</body>
+</html>
