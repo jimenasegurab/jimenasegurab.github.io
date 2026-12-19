@@ -2005,6 +2005,80 @@
     .topic-row .topic-bar-label{ flex:none; }
   }
 
+    /* =========================================================
+       HERO ANIMATION
+       ========================================================= */
+
+    .hero-art .flow-line{
+      animation:lineBreath 9s ease-in-out infinite;
+    }
+    @keyframes lineBreath{
+      0%,100%{ stroke-opacity:0.6; }
+      50%{ stroke-opacity:1; }
+    }
+
+    .hero-art .soma{
+      transform-box:fill-box;
+      transform-origin:center;
+      animation:somaFloat 7s ease-in-out infinite;
+    }
+    @keyframes somaFloat{
+      0%,100%{ transform:translate(0,0) scale(1); }
+      20%{ transform:translate(7px,-9px) scale(1.06); }
+      45%{ transform:translate(-6px,-14px) scale(1.12); }
+      70%{ transform:translate(-9px,-4px) scale(1.04); }
+      85%{ transform:translate(4px,5px) scale(0.97); }
+    }
+
+    /* soft halos drift too */
+    .hero-art .halo{
+      animation:haloDrift 14s ease-in-out infinite;
+    }
+    @keyframes haloDrift{
+      0%,100%{ transform:translate(0,0); }
+      33%{ transform:translate(10px,-12px); }
+      66%{ transform:translate(-12px,8px); }
+    }
+
+    .hero-art .pulse-ring{
+      transform-box:fill-box;
+      transform-origin:center;
+      opacity:0;
+      animation:pulseRing 6s ease-out infinite;
+    }
+    @keyframes pulseRing{
+      0%{ transform:scale(1); opacity:0.55; }
+      100%{ transform:scale(5.5); opacity:0; }
+    }
+
+    .hero-art .center-glow{
+      transform-box:fill-box;
+      transform-origin:center;
+      animation:glowBreath 8s ease-in-out infinite;
+    }
+    @keyframes glowBreath{
+      0%,100%{ transform:scale(1); opacity:0.85; }
+      50%{ transform:scale(1.12); opacity:1; }
+    }
+
+    .hero-art .wash{
+      animation:washBreath 12s ease-in-out infinite;
+    }
+    @keyframes washBreath{
+      0%,100%{ opacity:0.85; }
+      50%{ opacity:1; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .hero-art .flow-line,
+      .hero-art .soma,
+      .hero-art .pulse-ring,
+      .hero-art .center-glow,
+      .hero-art .wash,
+      .hero-art .halo{ animation:none; }
+      .hero-art .travellers{ display:none; }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -2219,10 +2293,16 @@
             <stop offset="100%" stop-color="#8a6bc2" stop-opacity="0.5"/>
           </linearGradient>
 
+
+          <radialGradient id="travelGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="40%" stop-color="#f3b3cf" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#df91bb" stop-opacity="0"/>
+          </radialGradient>
         </defs>
 
 
-        <g filter="url(#wideBlur)">
+        <g class="wash" filter="url(#wideBlur)">
           <ellipse cx="110" cy="90" rx="140" ry="100" fill="url(#pinkWash)"/>
           <ellipse cx="220" cy="200" rx="150" ry="120" fill="url(#roseWash)"/>
           <ellipse cx="90" cy="300" rx="150" ry="120" fill="url(#pinkWash)"/>
@@ -2238,37 +2318,40 @@
           <ellipse cx="720" cy="600" rx="150" ry="120" fill="url(#lavenderWash)"/>
         </g>
 
-        <circle cx="500" cy="360" r="130" fill="url(#centerGlow)"/>
+        <circle class="center-glow" cx="500" cy="360" r="130" fill="url(#centerGlow)"/>
 
         <g fill="none" stroke="url(#flowGradient)" stroke-linecap="round">
-          <path d="M220 200 C 495 188, 495 179, 770 200" opacity="0.13" stroke-width="0.72"/>
-          <path d="M220 200 C 475 322, 467 344, 750 390" opacity="0.27" stroke-width="0.66"/>
-          <path d="M220 200 C 488 377, 503 359, 720 600" opacity="0.2" stroke-width="0.42"/>
-          <path d="M90 300 C 486 180, 483 168, 890 90" opacity="0.12" stroke-width="0.59"/>
-          <path d="M240 390 C 579 375, 582 398, 910 300" opacity="0.28" stroke-width="0.74"/>
-          <path d="M240 390 C 558 424, 560 411, 870 490" opacity="0.17" stroke-width="0.43"/>
-          <path d="M130 490 C 428 528, 431 514, 720 600" opacity="0.27" stroke-width="0.59"/>
-          <path d="M270 600 C 593 457, 596 463, 910 300" opacity="0.24" stroke-width="0.51"/>
-          <path d="M270 600 C 506 486, 503 478, 750 390" opacity="0.27" stroke-width="0.7"/>
-          <path d="M270 600 C 567 530, 565 518, 870 490" opacity="0.14" stroke-width="0.42"/>
-          <path d="M110 90 C 309 220, 312 215, 500 360" opacity="0.26" stroke-width="0.53"/>
-          <path d="M220 200 C 363 275, 366 270, 500 360" opacity="0.28" stroke-width="0.44"/>
-          <path d="M90 300 C 295 333, 294 335, 500 360" opacity="0.2" stroke-width="0.53"/>
-          <path d="M240 390 C 369 369, 369 365, 500 360" opacity="0.22" stroke-width="0.69"/>
-          <path d="M130 490 C 317 431, 319 435, 500 360" opacity="0.22" stroke-width="0.67"/>
-          <path d="M270 600 C 381 476, 377 473, 500 360" opacity="0.24" stroke-width="0.66"/>
-          <path d="M500 360 C 697 227, 698 229, 890 90" opacity="0.19" stroke-width="0.7"/>
-          <path d="M500 360 C 632 275, 630 271, 770 200" opacity="0.22" stroke-width="0.63"/>
-          <path d="M500 360 C 705 327, 704 324, 910 300" opacity="0.22" stroke-width="0.42"/>
-          <path d="M500 360 C 626 367, 627 360, 750 390" opacity="0.26" stroke-width="0.47"/>
-          <path d="M500 360 C 684 427, 684 428, 870 490" opacity="0.23" stroke-width="0.54"/>
-          <path d="M500 360 C 603 486, 598 491, 720 600" opacity="0.25" stroke-width="0.57"/>
+          <path id="fp0" class="flow-line" style="animation-delay:-0.0s" d="M220 200 C 495 188, 495 179, 770 200" opacity="0.13" stroke-width="0.72"/>
+          <path id="fp1" class="flow-line" style="animation-delay:-0.7s" d="M220 200 C 475 322, 467 344, 750 390" opacity="0.27" stroke-width="0.66"/>
+          <path id="fp2" class="flow-line" style="animation-delay:-1.4s" d="M220 200 C 488 377, 503 359, 720 600" opacity="0.2" stroke-width="0.42"/>
+          <path id="fp3" class="flow-line" style="animation-delay:-2.1s" d="M90 300 C 486 180, 483 168, 890 90" opacity="0.12" stroke-width="0.59"/>
+          <path id="fp4" class="flow-line" style="animation-delay:-2.8s" d="M240 390 C 579 375, 582 398, 910 300" opacity="0.28" stroke-width="0.74"/>
+          <path id="fp5" class="flow-line" style="animation-delay:-3.5s" d="M240 390 C 558 424, 560 411, 870 490" opacity="0.17" stroke-width="0.43"/>
+          <path id="fp6" class="flow-line" style="animation-delay:-4.2s" d="M130 490 C 428 528, 431 514, 720 600" opacity="0.27" stroke-width="0.59"/>
+          <path id="fp7" class="flow-line" style="animation-delay:-4.9s" d="M270 600 C 593 457, 596 463, 910 300" opacity="0.24" stroke-width="0.51"/>
+          <path id="fp8" class="flow-line" style="animation-delay:-5.6s" d="M270 600 C 506 486, 503 478, 750 390" opacity="0.27" stroke-width="0.7"/>
+          <path id="fp9" class="flow-line" style="animation-delay:-0.3s" d="M270 600 C 567 530, 565 518, 870 490" opacity="0.14" stroke-width="0.42"/>
+          <path id="fp10" class="flow-line" style="animation-delay:-1.0s" d="M110 90 C 309 220, 312 215, 500 360" opacity="0.26" stroke-width="0.53"/>
+          <path id="fp11" class="flow-line" style="animation-delay:-1.7s" d="M220 200 C 363 275, 366 270, 500 360" opacity="0.28" stroke-width="0.44"/>
+          <path id="fp12" class="flow-line" style="animation-delay:-2.4s" d="M90 300 C 295 333, 294 335, 500 360" opacity="0.2" stroke-width="0.53"/>
+          <path id="fp13" class="flow-line" style="animation-delay:-3.1s" d="M240 390 C 369 369, 369 365, 500 360" opacity="0.22" stroke-width="0.69"/>
+          <path id="fp14" class="flow-line" style="animation-delay:-3.8s" d="M130 490 C 317 431, 319 435, 500 360" opacity="0.22" stroke-width="0.67"/>
+          <path id="fp15" class="flow-line" style="animation-delay:-4.5s" d="M270 600 C 381 476, 377 473, 500 360" opacity="0.24" stroke-width="0.66"/>
+          <path id="fp16" class="flow-line" style="animation-delay:-5.2s" d="M500 360 C 697 227, 698 229, 890 90" opacity="0.19" stroke-width="0.7"/>
+          <path id="fp17" class="flow-line" style="animation-delay:-5.9s" d="M500 360 C 632 275, 630 271, 770 200" opacity="0.22" stroke-width="0.63"/>
+          <path id="fp18" class="flow-line" style="animation-delay:-0.6s" d="M500 360 C 705 327, 704 324, 910 300" opacity="0.22" stroke-width="0.42"/>
+          <path id="fp19" class="flow-line" style="animation-delay:-1.3s" d="M500 360 C 626 367, 627 360, 750 390" opacity="0.26" stroke-width="0.47"/>
+          <path id="fp20" class="flow-line" style="animation-delay:-2.0s" d="M500 360 C 684 427, 684 428, 870 490" opacity="0.23" stroke-width="0.54"/>
+          <path id="fp21" class="flow-line" style="animation-delay:-2.7s" d="M500 360 C 603 486, 598 491, 720 600" opacity="0.25" stroke-width="0.57"/>
         </g>
 
         <circle cx="500" cy="360" r="8" fill="#a1477e"/>
         <circle cx="500" cy="360" r="15" fill="none" stroke="#a1477e" stroke-width="0.6" opacity="0.5"/>
+        <circle class="pulse-ring" cx="500" cy="360" r="15" fill="none" stroke="#c9679a" stroke-width="0.8"/>
+        <circle class="pulse-ring" style="animation-delay:-2s" cx="500" cy="360" r="15" fill="none" stroke="#b98fc9" stroke-width="0.8"/>
+        <circle class="pulse-ring" style="animation-delay:-4s" cx="500" cy="360" r="15" fill="none" stroke="#c9679a" stroke-width="0.8"/>
 
-        <g filter="url(#softBlur)">
+        <g class="halo" filter="url(#softBlur)">
           <circle cx="101" cy="92" r="36" fill="url(#pinkWash)" opacity="0.4"/>
           <circle cx="115" cy="74" r="27" fill="url(#pinkWash)" opacity="0.45"/>
           <circle cx="101" cy="80" r="52" fill="url(#pinkWash)" opacity="0.37"/>
@@ -2300,15 +2383,15 @@
         </g>
 
         <g>
-          <circle cx="110" cy="90" r="12" fill="url(#somaPink)"/>
-          <circle cx="220" cy="200" r="14" fill="url(#somaPink)"/>
-          <circle cx="90" cy="300" r="11" fill="url(#somaPink)"/>
-          <circle cx="240" cy="390" r="13" fill="url(#somaPink)"/>
-          <circle cx="130" cy="490" r="12" fill="url(#somaPink)"/>
-          <circle cx="270" cy="600" r="11" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-0.0s;animation-duration:6.0s" cx="110" cy="90" r="12" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-0.9s;animation-duration:7.0s" cx="220" cy="200" r="14" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-1.8s;animation-duration:8.0s" cx="90" cy="300" r="11" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-2.7s;animation-duration:9.0s" cx="240" cy="390" r="13" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-3.6s;animation-duration:6.0s" cx="130" cy="490" r="12" fill="url(#somaPink)"/>
+          <circle class="soma" style="animation-delay:-4.5s;animation-duration:7.0s" cx="270" cy="600" r="11" fill="url(#somaPink)"/>
         </g>
 
-        <g filter="url(#softBlur)">
+        <g class="halo" filter="url(#softBlur)">
           <circle cx="904" cy="86" r="38" fill="url(#purpleWash)" opacity="0.38"/>
           <circle cx="895" cy="93" r="41" fill="url(#purpleWash)" opacity="0.4"/>
           <circle cx="906" cy="90" r="38" fill="url(#purpleWash)" opacity="0.42"/>
@@ -2340,12 +2423,12 @@
         </g>
 
         <g>
-          <circle cx="890" cy="90" r="12" fill="url(#somaPurple)"/>
-          <circle cx="770" cy="200" r="14" fill="url(#somaPurple)"/>
-          <circle cx="910" cy="300" r="11" fill="url(#somaPurple)"/>
-          <circle cx="750" cy="390" r="13" fill="url(#somaPurple)"/>
-          <circle cx="870" cy="490" r="12" fill="url(#somaPurple)"/>
-          <circle cx="720" cy="600" r="11" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-5.4s;animation-duration:8.0s" cx="890" cy="90" r="12" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-6.3s;animation-duration:9.0s" cx="770" cy="200" r="14" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-0.2s;animation-duration:6.0s" cx="910" cy="300" r="11" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-1.1s;animation-duration:7.0s" cx="750" cy="390" r="13" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-2.0s;animation-duration:8.0s" cx="870" cy="490" r="12" fill="url(#somaPurple)"/>
+          <circle class="soma" style="animation-delay:-2.9s;animation-duration:9.0s" cx="720" cy="600" r="11" fill="url(#somaPurple)"/>
         </g>
 
         <g fill="#d98cae" opacity="0.7">
@@ -2425,6 +2508,185 @@
           fill="#6f5aa0"
         >DISTRIBUTION</text>
         <line x1="835" y1="722" x2="915" y2="722" stroke="#6f5aa0" stroke-width="1"/>
+
+        <g class="travellers">
+          <circle r="4.0" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.9s" begin="-1.3s" repeatCount="indefinite" rotate="auto"><mpath href="#fp0"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="8.9s" begin="-1.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.6" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.4s" begin="-4.0s" repeatCount="indefinite" rotate="auto"><mpath href="#fp1"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.4s" begin="-4.0s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.3s" begin="-3.7s" repeatCount="indefinite" rotate="auto"><mpath href="#fp2"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.3s" begin="-3.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="9.6s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#fp3"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="9.6s" begin="-0.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.2" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="9.5s" begin="-7.9s" repeatCount="indefinite" rotate="auto"><mpath href="#fp4"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="9.5s" begin="-7.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.3s" begin="-5.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp5"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="8.3s" begin="-5.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.6" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.5s" begin="-4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp6"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="10.5s" begin="-4.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.3s" begin="-6.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp7"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.3s" begin="-6.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.9s" begin="-0.9s" repeatCount="indefinite" rotate="auto"><mpath href="#fp8"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.9s" begin="-0.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.9" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="11.9s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp9"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="11.9s" begin="-2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.9" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.8s" begin="-4.0s" repeatCount="indefinite" rotate="auto"><mpath href="#fp10"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="10.8s" begin="-4.0s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.3" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.4s" begin="-0.4s" repeatCount="indefinite" rotate="auto"><mpath href="#fp11"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.4s" begin="-0.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="11.1s" begin="-4.7s" repeatCount="indefinite" rotate="auto"><mpath href="#fp12"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="11.1s" begin="-4.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.5s" begin="-4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#fp13"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="10.5s" begin="-4.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.4" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="11.8s" begin="-8.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp14"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="11.8s" begin="-8.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.4" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.4s" begin="-5.5s" repeatCount="indefinite" rotate="auto"><mpath href="#fp15"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="10.4s" begin="-5.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.6" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="11.4s" begin="-3.3s" repeatCount="indefinite" rotate="auto"><mpath href="#fp16"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="11.4s" begin="-3.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.2" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.7s" begin="-3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fp17"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.7s" begin="-3.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.9s" begin="-3.9s" repeatCount="indefinite" rotate="auto"><mpath href="#fp18"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.9s" begin="-3.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.9" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="11.0s" begin="-8.4s" repeatCount="indefinite" rotate="auto"><mpath href="#fp19"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="11.0s" begin="-8.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="12.3s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#fp20"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="12.3s" begin="-3.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.6s" begin="-6.1s" repeatCount="indefinite" rotate="auto"><mpath href="#fp21"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="10.6s" begin="-6.1s" repeatCount="indefinite"/>
+          </circle>
+                  <circle r="4.3" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.3s" begin="-4.1s" repeatCount="indefinite"><mpath href="#fp0"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="7.3s" begin="-4.1s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.3s" begin="-3.7s" repeatCount="indefinite"><mpath href="#fp1"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="7.3s" begin="-3.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="5.9s" begin="-3.0s" repeatCount="indefinite"><mpath href="#fp2"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="5.9s" begin="-3.0s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="9.0s" begin="-0.8s" repeatCount="indefinite"><mpath href="#fp3"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="9.0s" begin="-0.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.8" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="5.5s" begin="-4.4s" repeatCount="indefinite"><mpath href="#fp4"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="5.5s" begin="-4.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.3" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="5.2s" begin="-5.1s" repeatCount="indefinite"><mpath href="#fp5"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="5.2s" begin="-5.1s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.9" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.3s" begin="-5.1s" repeatCount="indefinite"><mpath href="#fp6"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="8.3s" begin="-5.1s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="5.1s" begin="-2.7s" repeatCount="indefinite"><mpath href="#fp7"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="5.1s" begin="-2.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="6.0s" begin="-1.4s" repeatCount="indefinite"><mpath href="#fp8"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="6.0s" begin="-1.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.3s" begin="-3.2s" repeatCount="indefinite"><mpath href="#fp9"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="7.3s" begin="-3.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.6s" begin="-4.9s" repeatCount="indefinite"><mpath href="#fp10"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="7.6s" begin="-4.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.3s" begin="-3.8s" repeatCount="indefinite"><mpath href="#fp11"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="8.3s" begin="-3.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="10.0s" begin="-9.9s" repeatCount="indefinite"><mpath href="#fp12"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="10.0s" begin="-9.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.0" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.5s" begin="-2.7s" repeatCount="indefinite"><mpath href="#fp13"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="8.5s" begin="-2.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.0" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="6.4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#fp14"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="6.4s" begin="-0.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.3" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="7.0s" begin="-5.9s" repeatCount="indefinite"><mpath href="#fp15"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="7.0s" begin="-5.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.6" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="9.8s" begin="-8.3s" repeatCount="indefinite"><mpath href="#fp16"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="9.8s" begin="-8.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.4" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="6.0s" begin="-5.5s" repeatCount="indefinite"><mpath href="#fp17"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="6.0s" begin="-5.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.7" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="9.9s" begin="-3.9s" repeatCount="indefinite"><mpath href="#fp18"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="9.9s" begin="-3.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.1" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.1s" begin="-6.3s" repeatCount="indefinite"><mpath href="#fp19"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="8.1s" begin="-6.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4.3" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="5.4s" begin="-1.8s" repeatCount="indefinite"><mpath href="#fp20"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="5.4s" begin="-1.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.0" fill="url(#travelGlow)" opacity="0">
+            <animateMotion dur="8.8s" begin="-1.0s" repeatCount="indefinite"><mpath href="#fp21"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="8.8s" begin="-1.0s" repeatCount="indefinite"/>
+          </circle>
+        </g>
 
       </svg>
 
