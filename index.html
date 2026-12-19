@@ -1106,6 +1106,39 @@
         var(--purple-deep);
     }
 
+    .entry-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .entry-links a.entry-pill{
+      font-family:'Inter', sans-serif;
+
+      font-size:12.5px;
+
+      font-weight:600;
+
+      letter-spacing:0.02em;
+
+      color:var(--rose-deep);
+
+      border:1.5px solid var(--rose);
+
+      border-radius:0;
+
+      padding:6px 16px;
+    }
+
+    .entry-links a.entry-pill:hover{
+      color:var(--white);
+
+      background:var(--rose-deep);
+
+      border-color:var(--rose-deep);
+    }
+
 
     /* =========================================================
        EXPANDABLE ENTRY
@@ -2595,7 +2628,7 @@
         <div class="topic-row">
           <span class="topic-bar-label">Methods</span>
           <div class="topic-pills">
-            <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport <span class="topic-count">12</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport <span class="topic-count">13</span></a>
             <a class="topic-pill" href="portfolio.html?topic=rl">Reinforcement learning <span class="topic-count">6</span></a>
             <a class="topic-pill" href="portfolio.html?topic=generative">Generative models <span class="topic-count">3</span></a>
             <a class="topic-pill" href="portfolio.html?topic=sb">Schrödinger bridges <span class="topic-count">4</span></a>
@@ -2608,7 +2641,7 @@
             <a class="topic-pill" href="portfolio.html?topic=decentralized">Decentralized training <span class="topic-count">7</span></a>
             <a class="topic-pill" href="portfolio.html?topic=posttraining">LLM post-training <span class="topic-count">3</span></a>
             <a class="topic-pill" href="portfolio.html?topic=geneval">Generative modeling evaluation <span class="topic-count">1</span></a>
-            <a class="topic-pill" href="portfolio.html?topic=cellag">Cellular agriculture <span class="topic-count">4</span></a>
+            <a class="topic-pill" href="portfolio.html?topic=cellag">Cellular agriculture <span class="topic-count">5</span></a>
             <a class="topic-pill" href="portfolio.html?topic=cellstate">Cell state modeling <span class="topic-count">3</span></a>
           </div>
         </div>
@@ -2666,10 +2699,22 @@
           </h3>
 
           <p>
-            Cellular agriculture framed as an optimal
-            transport problem, solvable via Wasserstein
-            geometry and Schrödinger bridges.
+            Entropic unbalanced optimal transport for the
+            cell proliferation problem in cellular
+            agriculture. Mass is not conserved when cells
+            divide and die, so balanced OT reads growth as
+            motion. ProlifOT fits a Wasserstein&ndash;Fisher&ndash;Rao
+            coupling to sparse bioreactor timepoints,
+            separates drift from net growth, and forecasts
+            population density with calibrated prediction
+            intervals. Ships as <code>pip install prolifot</code>.
           </p>
+
+          <div class="entry-links">
+            <a class="entry-pill" href="https://athenei.framer.website/research/prolifot" target="_blank" rel="noopener">Website</a>
+            <a class="entry-pill" href="#">Paper</a>
+            <a class="entry-pill" href="https://github.com/jimenasegurab/prolifot" target="_blank" rel="noopener">Code</a>
+          </div>
 
         </div>
 
