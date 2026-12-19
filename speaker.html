@@ -358,6 +358,37 @@ footer{
     .topic-row{ flex-direction:column; }
     .topic-row .topic-bar-label{ flex:none; }
   }
+
+  .intro-blurb a{
+    color:var(--rose-deep);
+    font-weight:600;
+    transition:color .2s ease;
+  }
+  .intro-blurb a:hover{ color:var(--ink); }
+  .intro-blurb{ margin-bottom:44px; }
+
+  .intro-blurb{ margin-bottom:22px; }
+  .yt-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    color:#fff;
+    background:var(--rose-deep);
+    border:1.5px solid var(--rose-deep);
+    padding:11px 22px;
+    margin-bottom:50px;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .yt-btn svg{ width:20px; height:20px; flex-shrink:0; }
+  .yt-btn:hover{
+    background:#fff;
+    color:var(--rose-deep);
+    transform:translateY(-2px);
+  }
 </style>
 </head>
 <body>
@@ -365,7 +396,13 @@ footer{
 <div class="wrap">
   <a class="back-link" href="index.html">Back</a>
   <h1><span class="word-wrap">Speaker<img src="me.png" alt="" class="name-icon"></span></h1>
-  <p class="intro-blurb">Talks, panels and invited lectures on optimal transport, reinforcement learning and the geometry of learning.</p>
+  <p class="intro-blurb">Talks, panels and invited lectures on optimal transport, reinforcement learning and the geometry of learning, spanning my work at <a href="https://athenei.framer.website" target="_blank" rel="noopener">ATHENEI</a> and <a href="https://physis.framer.website/" target="_blank" rel="noopener">Physis</a>, invited research talks, and invited talks at the UN for my non-profit <a href="https://imasion.org/" target="_blank" rel="noopener">Imasion</a>.</p>
+
+  <a class="yt-btn" href="https://www.youtube.com/channel/UCoa7zuA_1DWoBRDMq9U-15g" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1 31.4 31.4 0 0 0 .5-5.8 31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+    Watch on YouTube
+  </a>
+
 
   <div class="grid">
 
@@ -491,6 +528,11 @@ footer{
     <a href="https://www.linkedin.com/in/jimena-segura-bejar/" class="icon-link" aria-label="LinkedIn">
       <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
         <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.11 20.45H3.56V9h3.55v11.45z"/>
+      </svg>
+    </a>
+    <a href="https://www.youtube.com/channel/UCoa7zuA_1DWoBRDMq9U-15g" target="_blank" rel="noopener" class="icon-link" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1 31.4 31.4 0 0 0 .5-5.8 31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
       </svg>
     </a>
     <a href="mailto:#" class="icon-link" aria-label="Email">
