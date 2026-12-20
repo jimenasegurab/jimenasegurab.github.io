@@ -1977,7 +1977,7 @@
     }
     .topic-bar-label{
       font-family:'Cormorant Garamond', serif;
-      font-style:italic;
+      font-style:normal;
       font-weight:700;
       font-size:24px;
       color:var(--ink);
@@ -2011,6 +2011,18 @@
   .topic-row{ display:flex; align-items:flex-start; gap:12px 18px; }
   .topic-row .topic-bar-label{ flex:0 0 150px; margin-right:0; padding-top:4px; }
   .topic-row .topic-pills{ flex:1; }
+  .topic-bar-label .label-wrap{ position:relative; display:inline-block; }
+  .topic-bar-label .label-icon{
+    position:absolute;
+    top:-0.1em;
+    left:100%;
+    margin-left:0.05em;
+    width:20px;
+    height:auto;
+    filter:drop-shadow(0 2px 6px rgba(117,82,183,0.2));
+    animation:flutter 6s ease-in-out infinite;
+    pointer-events:none;
+  }
   .topic-count{ font-size:12px; opacity:0.6; margin-left:4px; }
   @media (max-width:640px){
     .topic-row{ flex-direction:column; }
@@ -2868,7 +2880,7 @@
       <div class="topic-bar">
         <span class="topic-hint">Research areas · click to see related work in the portfolio</span>
         <div class="topic-row">
-          <span class="topic-bar-label">Methods</span>
+          <span class="topic-bar-label"><span class="label-wrap">Methods<img src="me.png" alt="" class="label-icon"></span></span>
           <div class="topic-pills">
             <a class="topic-pill" href="portfolio.html?topic=ot">Optimal transport <span class="topic-count">13</span></a>
             <a class="topic-pill" href="portfolio.html?topic=rl">Reinforcement learning <span class="topic-count">7</span></a>
@@ -2879,7 +2891,7 @@
           </div>
         </div>
         <div class="topic-row">
-          <span class="topic-bar-label">Applications</span>
+          <span class="topic-bar-label"><span class="label-wrap">Applications<img src="me.png" alt="" class="label-icon"></span></span>
           <div class="topic-pills">
             <a class="topic-pill" href="portfolio.html?topic=decentralized">Decentralized training <span class="topic-count">7</span></a>
             <a class="topic-pill" href="portfolio.html?topic=posttraining">LLM post-training <span class="topic-count">3</span></a>
