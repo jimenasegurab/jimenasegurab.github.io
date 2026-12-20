@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mochi: Pets That Learn Together</title>
+<link rel="icon" type="image/png" href="me.png">
+<meta name="claude:search" content="Project page for Mochi, a virtual-pet research project on decentralized reinforcement learning from human care. Readers meet three hand-drawn mochi pets, raise one by feeding, playing and scolding to see preference pairs shape its personality, try a playdate that merges two pets with a Wasserstein barycenter, and read the system spec, research questions, roadmap and BibTeX. Soft white and blush-pink page with pastel strawberry, matcha and taro mochi characters.">
+<meta name="description" content="Every pet is a tiny policy on someone's device. Caring for it is the reward. Playdates merge pets through Wasserstein barycenters, and a swarm of untrusted nodes trains one shared species.">
+<meta name="theme-color" content="#b94d91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;
+    --tint:#fdf2f6;
+    --ink:#3a2d34;
+    --soft:#7a6a72;
+    --rose:#df91bb;
+    --rose-deep:#b94d91;
+    --line:#f3dbe7;
+    --ichigo:#f8c9d8;
+    --matcha:#d4e6c6;
+    --taro:#e0d4f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);line-height:1.15}
+  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;text-align:center}
+  h3{font-size:22px;margin:30px 0 12px;color:var(--rose-deep)}
+  p{margin-bottom:18px}
+  a{color:var(--rose-deep)}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--tint);padding:1px 6px;border-radius:6px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  section.tint{background:var(--tint)}
+  .lede{text-align:center;max-width:62ch;margin:0 auto 26px}
+  .eq{overflow-x:auto;margin:6px 0 20px;font-size:17px}
+  .cap{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+  .cute{font-family:Fredoka,Inter,sans-serif}
+  /* mochi idle motion */
+  .squish{transform-box:fill-box;transform-origin:50% 100%;animation:squish 3.2s ease-in-out infinite}
+  .blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+  .bob{animation:bob 4s ease-in-out infinite}
+  .petal{animation:fall linear infinite}
+  @keyframes squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes fall{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(60px,420px) rotate(260deg)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:64px 0 10px;text-align:center}
+  .kicker{font-family:Fredoka,sans-serif;font-size:16px;color:var(--rose-deep);margin-bottom:10px}
+  .top h1{font-size:clamp(40px,7vw,64px);margin-bottom:8px}
+  .sub{font-family:Lora,serif;font-style:italic;font-size:clamp(19px,2.6vw,24px);color:var(--soft);margin-bottom:18px}
+  .authors{font-size:19px;font-weight:600;margin-bottom:24px}
+  .authors a{display:inline-block;background:#fddfe9;color:#2e2a2c;text-decoration:none;padding:8px 22px;border-radius:18px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:18px;background:#fddfe9;color:#2e2a2c;text-decoration:none;font-weight:600;font-size:16px}
+  .btn.soon{background:#fff;color:#2e2a2c;border:1.5px solid #fddfe9}
+  .btn small{font-weight:400;font-size:12px;opacity:.8}
+  .btn:focus-visible{outline:3px solid #2e2a2c;outline-offset:2px}
+  .hero{padding:26px 0 6px}
+  .hero svg{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:24px;font-weight:600;font-size:15px}
+  .jump a{text-decoration:none}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">decentralized reinforcement learning · research preview</div>
+    <h1>Mochi</h1>
+    <div class="sub">Pets that learn together — decentralized RL from human care</div>
+    <div class="authors"><a href="index.html">Jimena Segura</a></div>
+    <div class="btns">
+      <span class="btn soon">Paper <small>soon</small></span>
+      <span class="btn soon">Code <small>soon</small></span>
+      <a class="btn" href="mochi.html">Play the preview</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <svg id="heroSvg" viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three round mochi pets — strawberry, matcha and taro — sitting in a blush meadow under falling sakura petals, connected by soft dotted lines"></svg>
+    <p class="cap">Ichigo, Matcha and Taro: three pets on three devices, one species.</p>
+    <nav class="jump"><a href="#idea">Idea</a><a href="#meet">Meet the mochis</a><a href="#raise">Raise one</a><a href="#playdate">Playdates</a><a href="#system">System</a><a href="#spec">Spec</a><a href="#questions">Research questions</a><a href="#roadmap">Roadmap</a></nav>
+  </div>
+</div>
+
+<section id="idea">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>A Tamagotchi is already a reinforcement learning loop: a small agent acts, its owner reacts, and the agent should change. <b>Mochi</b> makes that loop real and distributes it. Every pet is a small policy living in a 2D habitat on its owner's device, made of a shared species model and a personal low-rank adapter. Owners never write a reward function. Feeding, playing and scolding become preference pairs that update the pet's adapter. When two pets meet on a playdate, their policies merge through a Wasserstein barycenter rather than an average of weights. Across thousands of devices, the shared species model is trained with infrequent, robust synchronisation over untrusted nodes that come and go, and interaction data never leaves the device. Mochi is a testbed for decentralized RL from human feedback that is non-IID, non-stationary and different on every node — the tension between personalisation, where every pet is unique, and consensus, where the species improves.</p>
+  </div>
+</section>
+
+<style>
+  .pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .pet{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 20px 22px;text-align:center}
+  .pet svg{width:170px;height:150px;display:block;margin:0 auto 4px}
+  .pet b{display:block;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+  .pet .kind{font-size:13px;color:var(--soft);margin-bottom:10px;display:block}
+  .pet p{font-size:15px;margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--rose-deep)}
+</style>
+<section id="meet" class="tint">
+  <div class="wrap">
+    <h2>Meet the mochis</h2>
+    <p class="lede">Same species, different owners, different rewards. Each personality is a small adapter on top of one shared model.</p>
+    <div class="pets" id="pets"></div>
+    <p class="cap">Sample pets, drawn to show how one species model yields different personalities.</p>
+  </div>
+</section>
+
+<style>
+  .raise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:760px){.raise{grid-template-columns:minmax(0,1fr)}}
+  .stage{background:linear-gradient(180deg,#fff7fa,#fdeef4);border:1px solid var(--line);border-radius:24px;padding:14px;text-align:center}
+  .stage svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+  .speech{font-family:Fredoka,sans-serif;font-size:17px;color:var(--rose-deep);min-height:26px}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .act{font:600 15px Fredoka,Inter,sans-serif;min-height:48px;border-radius:18px;border:0;background:#fddfe9;color:#2e2a2c;cursor:pointer}
+  .act:hover{background:#f9cfdd}
+  .act:focus-visible{outline:3px solid var(--rose-deep);outline-offset:2px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+  .trait{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+  .bar{height:12px;background:var(--tint);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f3b5cd,#b94d91);transition:width .35s}
+  .log{margin-top:14px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--soft);max-height:150px;overflow:auto;background:var(--tint);border-radius:14px;padding:10px 12px}
+  .log div{white-space:nowrap}
+  .row2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .small{font:600 13px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:14px;border:0;background:#fddfe9;color:#2e2a2c;cursor:pointer}
+  .small.on{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+</style>
+<section id="raise">
+  <div class="wrap">
+    <h2>Raise a mochi</h2>
+    <p class="lede">Each time you care for Ichigo, it records which behaviour you preferred over another. Those preference pairs shift its personality adapter.</p>
+    <div class="raise">
+      <div class="stage">
+        <svg id="petSvg" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ichigo the strawberry mochi, reacting to care"></svg>
+        <div class="speech" id="speech">hi! i'm ichigo ♡</div>
+        <div class="actions">
+          <button class="act" data-a="feed" type="button">🍡 Feed</button>
+          <button class="act" data-a="play" type="button">🧶 Play</button>
+          <button class="act" data-a="nap" type="button">🌙 Nap together</button>
+          <button class="act" data-a="scold" type="button">💢 Scold begging</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Personality adapter</h3>
+        <div id="traits"></div>
+        <div class="row2">
+          <span class="cute" style="font-size:14px;color:var(--soft)">preference pairs: <b id="npairs">0</b></span>
+          <button class="small" id="reset" type="button">Start over</button>
+        </div>
+        <div class="log" id="log" aria-live="polite"><div>// every action becomes a pair (chosen ≻ rejected)</div></div>
+      </div>
+    </div>
+    <p class="cap">Toy model: traits are a softmax over four behaviours, nudged by a Bradley–Terry step on each pair. Feeding too often teaches begging — the pet's version of reward hacking.</p>
+  </div>
+</section>
+
+<style>
+  .figure{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 18px}
+  .figure svg{width:100%;height:auto;display:block}
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .controls label{font-weight:600;font-size:14px;color:var(--soft)}
+  .controls input[type=range]{width:min(320px,70vw);accent-color:var(--rose-deep);height:30px}
+  .legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:22px;height:4px;border-radius:2px;display:inline-block}
+</style>
+<section id="playdate" class="tint">
+  <div class="wrap">
+    <h2>Playdates merge policies</h2>
+    <p class="lede">Ichigo is energetic and certain; Matcha is calm and uncertain. Each personality is a distribution over how much energy the pet spends. Their playdate produces a merged policy — but which merge?</p>
+    <div class="figure">
+      <svg id="dateSvg" viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parent energy distributions and two candidate merges: a Wasserstein barycenter and an average of parameters"></svg>
+      <div class="controls">
+        <label for="tw">Weight toward Matcha</label>
+        <input type="range" id="tw" min="0" max="100" value="50">
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:#e58aab"></span>Ichigo</span>
+        <span><span class="sw" style="background:#8fbf7a"></span>Matcha</span>
+        <span><span class="sw" style="background:#b94d91"></span>W₂ barycenter</span>
+        <span><span class="sw" style="background:#a99bc4"></span>Averaged variances</span>
+      </div>
+      <p class="cap" id="dateCap"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layers{display:grid;gap:14px}
+  .layer{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .layer b{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;color:var(--rose-deep)}
+  .layer small{display:block;color:var(--soft);font-size:13px}
+  .layer p{margin:0;font-size:16px}
+  @media(max-width:560px){.layer{grid-template-columns:minmax(0,1fr);gap:4px}}
+  .note{background:var(--tint);border-radius:16px;padding:16px 20px;margin-top:18px;font-size:15px}
+</style>
+<section id="system">
+  <div class="wrap">
+    <h2>The system, in three layers</h2>
+    <div class="layers">
+      <div class="layer"><div><b>Device</b><small>every few seconds</small></div><p>The pet acts in its habitat. The owner's reactions become preference pairs, and a few gradient steps update only the personality adapter. Interaction data never leaves the device.</p></div>
+      <div class="layer"><div><b>Playdate</b><small>when two pets meet</small></div><p>Two peers exchange adapter summaries and compute a Wasserstein barycenter of their policies. Each pet keeps its own adapter and moves part of the way toward the other.</p></div>
+      <div class="layer"><div><b>Species</b><small>every few hundred steps</small></div><p>Nodes send pseudo-gradients of the shared species model, DiLoCo-style. A robust aggregator scores each update by its transport distance to the others and down-weights outliers before the outer step.</p></div>
+    </div>
+    <div class="note"><b>What travels over the network:</b> species pseudo-gradients and, on playdates, compact adapter summaries. <b>What never does:</b> the owner's interactions, rewards or habitat state.</div>
+  </div>
+</section>
+
+<style>
+  .map{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:16px;overflow:hidden}
+  .map th{text-align:left;padding:12px 12px;background:var(--rose-deep);color:#fff;font-weight:600;font-size:14px}
+  .map td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map td:first-child{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;color:var(--ink);white-space:nowrap}
+  @media(max-width:600px){.map{font-size:13px}.map td:first-child{white-space:normal}}
+</style>
+<section id="spec" class="tint">
+  <div class="wrap">
+    <h2>Spec sheet</h2>
+    <p class="lede">The design as planned for v0–v2. Numbers are starting choices, to be tuned.</p>
+    <table class="map">
+      <thead><tr><th>Component</th><th>Design</th></tr></thead>
+      <tbody id="specrows"></tbody>
+    </table>
+
+    <h3>Learning from care</h3>
+    <p>Each interaction gives a pair: the behaviour the owner rewarded \(a^+\) and one it did not \(a^-\), in habitat state \(s\). The adapter \(\phi\) is trained with a Bradley–Terry likelihood, anchored to the species policy \(\pi_\theta\):</p>
+    <div class="eq">$$\mathcal L(\phi)=-\log\sigma\!\Big(\beta\log\tfrac{\pi_{\theta,\phi}(a^+\mid s)}{\pi_\theta(a^+\mid s)}-\beta\log\tfrac{\pi_{\theta,\phi}(a^-\mid s)}{\pi_\theta(a^-\mid s)}\Big)$$</div>
+    <p>The anchor keeps a pet recognisably of its species; \(\beta\) sets how far its personality may drift.</p>
+
+    <h3>Playdates as barycenters</h3>
+    <p>For two pets with policies \(\pi_A,\pi_B\) and weight \(t\), the playdate target is the point that minimises transport to both:</p>
+    <div class="eq">$$\pi_{AB}^{(t)}=\arg\min_{\pi}\ (1-t)\,W_2^2(\pi,\pi_A)+t\,W_2^2(\pi,\pi_B)$$</div>
+
+    <h3>The species step</h3>
+    <p>Every \(H\) local steps, node \(i\) reports \(\Delta_i=\theta-\theta_i^{(H)}\). The outer update uses robust weights \(w_i\), small for updates far from the rest in transport distance:</p>
+    <div class="eq">$$\theta\leftarrow\theta-\eta\,\mathrm{OuterOpt}\Big(\textstyle\sum_i w_i\,\Delta_i\Big),\qquad w_i\propto\exp\!\big(-\,d_{\mathrm{OT}}(\Delta_i,\bar\Delta)/\tau\big)$$</div>
+  </div>
+</section>
+
+<style>
+  .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+  .q b{display:block;font-family:Lora,serif;font-size:19px;color:var(--rose-deep);margin-bottom:6px}
+  .q p{margin:0;font-size:15px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+  .metrics div{border-radius:16px;padding:16px;background:var(--tint)}
+  .metrics b{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;display:block}
+  .metrics span{font-size:14px;color:var(--soft)}
+</style>
+<section id="questions">
+  <div class="wrap">
+    <h2>Research questions</h2>
+    <div class="qs" id="qs"></div>
+    <h3 style="text-align:center">What we measure, in pet terms</h3>
+    <div class="metrics" id="metrics"></div>
+  </div>
+</section>
+
+<style>
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .stagecard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;text-align:center}
+  .stagecard svg{width:120px;height:100px;display:block;margin:0 auto 6px}
+  .stagecard b{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;display:block}
+  .stagecard .v{font-size:13px;font-weight:700;color:var(--rose-deep);letter-spacing:.04em}
+  .stagecard p{font-size:15px;margin:6px 0 0}
+</style>
+<section id="roadmap" class="tint">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <h2>Related work</h2>
+    <p><b>Decentralized training.</b> DiLoCo and OpenDiLoCo synchronise workers rarely to tolerate slow links; INTELLECT-2 ran fully asynchronous RL over a swarm of permissionless contributors, with rollout verification and weight broadcast. Mochi brings that setting to consumer devices, where every node also has its own reward.</p>
+    <p><b>Learning from human preferences.</b> Bradley–Terry reward models and direct preference optimisation turn pairwise choices into policy updates. In Mochi the preferences come from play, not annotation, and they drift over time.</p>
+    <p><b>Environments for agents.</b> Mochi's pet shop is an environment hub in miniature: habitats are environments, toys are tools, and each owner is a live, non-stationary reward signal.</p>
+    <p><b>The ButterflyOT series.</b> Playdate merges build on <a href="monarchbutterflyot-project.html">MonarchButterflyOT</a> and <a href="wassersteinrl-project.html">WassersteinRL</a>; pets joining and leaving the swarm is the setting of <a href="forestbutterflyot-project.html">ForestButterflyOT</a>; and how each pet explores is the subject of <a href="learningasachild-project.html">Learning as a Child</a>.</p>
+  </div>
+</section>
+
+<style>
+  .bib-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .bib-head h2{margin:0;text-align:left}
+  #copyBib{min-height:48px;padding:0 26px;border:0;border-radius:18px;background:#fddfe9;color:#2e2a2c;font:600 16px Inter,sans-serif;cursor:pointer}
+  #copyBib:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+  .bib pre{margin-top:18px;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:24px;font:14px/1.7 "JetBrains Mono",monospace;color:var(--ink);overflow-x:auto}
+</style>
+<section id="bibtex" class="bib tint">
+  <div class="wrap">
+    <div class="bib-head"><h2>BibTeX</h2><button id="copyBib" type="button">Copy</button></div>
+<pre id="bib">@misc{segura2026mochi,
+  title  = {Mochi: Pets That Learn Together. Decentralized
+            Reinforcement Learning from Care},
+  author = {Segura, Jimena},
+  year   = {2026},
+  note   = {Project page}
+}</pre>
+  </div>
+</section>
+
+<style>
+  footer{background:#fff;text-align:center;padding:40px 20px 48px;color:var(--ink);font-family:Lora,serif;font-size:16px;line-height:1.9}
+  footer a{color:var(--rose-deep)}
+  footer svg{width:70px;height:60px;display:block;margin:0 auto 8px}
+</style>
+<footer>
+  <svg id="footPet" viewBox="0 0 140 120" aria-hidden="true"></svg>
+  Mochi · <a href="blog.html">Cortex Dreams</a> · Jimena Segura<br>
+  Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,a,parent)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+let uid=0;
+
+/* palettes: body, shade, deep, cheek, topper */
+const PAL={
+  ichigo:{body:'#fbd3df',shade:'#f2adc3',deep:'#e58aab',cheek:'#ff8fb1',top:'strawberry'},
+  matcha:{body:'#dcebd0',shade:'#bcd7a8',deep:'#8fbf7a',cheek:'#f4a6b8',top:'leaf'},
+  taro:{body:'#e7ddf6',shade:'#cdbdea',deep:'#a993d6',cheek:'#f5a3c0',top:'star'},
+  baby:{body:'#f6e1ea',shade:'#e6c6d8',deep:'#c89bb8',cheek:'#ff9dbb',top:'sprout'}
+};
+
+/* draw one mochi into g at (cx, cy-bottom), scale s, mood: happy|joy|sleepy|pout|hungry */
+function mochi(g,cx,cy,s,p,mood,opts){
+  opts=opts||{};
+  const id='m'+(uid++);
+  const d=el('defs',{},g);
+  const gr=el('radialGradient',{id:id+'b',cx:'40%',cy:'32%',r:'75%'},d);
+  [['0%','#ffffff'],['38%',p.body],['100%',p.shade]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},gr));
+  const root=el('g',{transform:`translate(${cx} ${cy}) scale(${s})`},g);
+  el('ellipse',{cx:0,cy:2,rx:54,ry:8,fill:p.deep,opacity:.18},root);
+  const body=el('g',{class:opts.still?'':'squish'},root);
+  // soft daifuku body
+  el('path',{d:'M-56 0 C-62 -36 -40 -78 0 -78 C40 -78 62 -36 56 0 C40 6 -40 6 -56 0Z',fill:`url(#${id}b)`,stroke:p.deep,'stroke-width':1.4,'stroke-opacity':.35},body);
+  // dusting of flour
+  [[-30,-58],[22,-64],[38,-34],[-42,-26],[8,-70]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:1.4,fill:'#fff',opacity:.9},body));
+  // glossy highlight
+  el('path',{d:'M-34 -56 C-30 -68 -16 -72 -8 -70 C-18 -64 -26 -58 -30 -48Z',fill:'#fff',opacity:.75},body);
+  // little paws
+  el('ellipse',{cx:-20,cy:-6,rx:8,ry:5,fill:p.body,stroke:p.deep,'stroke-opacity':.35},body);
+  el('ellipse',{cx:20,cy:-6,rx:8,ry:5,fill:p.body,stroke:p.deep,'stroke-opacity':.35},body);
+  // topper
+  const top=el('g',{transform:'translate(0 -78)'},body);
+  if(p.top==='strawberry'){
+    el('path',{d:'M-9 2 C-12 -10 -4 -18 0 -18 C4 -18 12 -10 9 2 C4 6 -4 6 -9 2Z',fill:'#ff6f91'},top);
+    el('path',{d:'M-8 -14 L-3 -20 L0 -15 L3 -20 L8 -14 L3 -15 L0 -12 L-3 -15Z',fill:'#7fb86a'},top);
+    [[-3,-6],[3,-8],[0,-2],[4,-2],[-4,-1]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:.9,fill:'#ffe2a8'},top));
+  }else if(p.top==='leaf'){
+    el('path',{d:'M0 0 C-2 -8 -2 -12 0 -16',stroke:'#6aa25a','stroke-width':2,fill:'none','stroke-linecap':'round'},top);
+    el('path',{d:'M0 -12 C6 -22 18 -20 20 -14 C12 -8 4 -8 0 -12Z',fill:'#8cc47a'},top);
+    el('path',{d:'M0 -8 C-6 -16 -16 -15 -17 -10 C-10 -5 -3 -5 0 -8Z',fill:'#a8d596'},top);
+  }else if(p.top==='star'){
+    el('path',{d:'M0 -20 L4 -10 L15 -10 L6 -3 L9 8 L0 1 L-9 8 L-6 -3 L-15 -10 L-4 -10Z',fill:'#ffd9f0',stroke:'#c7a6e8','stroke-width':1.4,transform:'scale(.75) translate(0 -6)'},top);
+  }else{
+    el('path',{d:'M0 0 C0 -6 0 -10 1 -14',stroke:'#7fb86a','stroke-width':2,fill:'none','stroke-linecap':'round'},top);
+    el('ellipse',{cx:6,cy:-15,rx:6,ry:3.4,fill:'#a8d596',transform:'rotate(-25 6 -15)'},top);
+    el('ellipse',{cx:-4,cy:-13,rx:5,ry:3,fill:'#bfe2ae',transform:'rotate(25 -4 -13)'},top);
+  }
+  // face
+  const face=el('g',{transform:'translate(0 -34)'},body);
+  el('ellipse',{cx:-26,cy:6,rx:9,ry:5.5,fill:p.cheek,opacity:.55},face);
+  el('ellipse',{cx:26,cy:6,rx:9,ry:5.5,fill:p.cheek,opacity:.55},face);
+  const ink='#3a2430';
+  if(mood==='joy'){
+    el('path',{d:'M-22 -2 Q-15 -10 -8 -2',stroke:ink,'stroke-width':3,fill:'none','stroke-linecap':'round'},face);
+    el('path',{d:'M8 -2 Q15 -10 22 -2',stroke:ink,'stroke-width':3,fill:'none','stroke-linecap':'round'},face);
+  }else if(mood==='sleepy'){
+    el('path',{d:'M-22 -2 Q-15 3 -8 -2',stroke:ink,'stroke-width':3,fill:'none','stroke-linecap':'round'},face);
+    el('path',{d:'M8 -2 Q15 3 22 -2',stroke:ink,'stroke-width':3,fill:'none','stroke-linecap':'round'},face);
+  }else{
+    const eyes=el('g',{class:opts.still?'':'blink'},face);
+    [-15,15].forEach(x=>{
+      el('ellipse',{cx:x,cy:-2,rx:6.2,ry:7.4,fill:ink},eyes);
+      el('circle',{cx:x+2.2,cy:-5,r:2.4,fill:'#fff'},eyes);
+      el('circle',{cx:x-2,cy:1.5,r:1.1,fill:'#fff',opacity:.9},eyes);
+    });
+    if(mood==='pout'){el('path',{d:'M-22 -13 L-9 -10 M9 -10 L22 -13',stroke:ink,'stroke-width':2.2,'stroke-linecap':'round'},face)}
+  }
+  // mouth
+  if(mood==='pout') el('path',{d:'M-5 10 Q0 6 5 10',stroke:ink,'stroke-width':2.2,fill:'none','stroke-linecap':'round'},face);
+  else if(mood==='hungry'){el('ellipse',{cx:0,cy:9,rx:4.5,ry:5.5,fill:'#c2506f'},face);el('path',{d:'M8 11 q2 6 0 8',stroke:'#9fd4f5','stroke-width':2.4,fill:'none','stroke-linecap':'round'},face)}
+  else if(mood==='sleepy') el('path',{d:'M-3 9 Q0 11 3 9',stroke:ink,'stroke-width':2,fill:'none','stroke-linecap':'round'},face);
+  else el('path',{d:'M-7 7 Q-3.5 12 0 7 Q3.5 12 7 7',stroke:ink,'stroke-width':2.2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},face);
+  return root;
+}
+const petal=(g,x,y,s,dur,delay)=>{const w=el('g',{transform:`translate(${x} ${y})`},g);const p=el('g',{class:'petal',style:`animation-duration:${dur}s;animation-delay:${delay}s`},w);
+  el('path',{d:'M0 0 C-5 -6 -3 -12 0 -10 C3 -12 5 -6 0 0Z',fill:'#f7b6cc',opacity:.85,transform:`scale(${s})`},p)};
+const heart=(g,x,y,s,c)=>el('path',{d:'M0 3 C-6 -3 -10 -8 -6 -12 C-3 -15 0 -12 0 -10 C0 -12 3 -15 6 -12 C10 -8 6 -3 0 3Z',fill:c||'#ff8fb1',transform:`translate(${x} ${y}) scale(${s})`},g);
+const sparkle=(g,x,y,s,c)=>el('path',{d:'M0 -8 Q1 -1 8 0 Q1 1 0 8 Q-1 1 -8 0 Q-1 -1 0 -8Z',fill:c||'#fff3a8',transform:`translate(${x} ${y}) scale(${s})`},g);
+
+/* ---------- hero ---------- */
+const hero=document.getElementById('heroSvg');
+{const d=el('defs',{},hero);const sky=el('linearGradient',{id:'sky',x1:0,y1:0,x2:0,y2:1},d);
+ [['0','#fff9fb'],['1','#fde6ef']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},sky));}
+el('rect',{width:960,height:400,fill:'url(#sky)'},hero);
+el('circle',{cx:820,cy:80,r:46,fill:'#fff',opacity:.9},hero);
+el('circle',{cx:820,cy:80,r:62,fill:'#fff',opacity:.35},hero);
+// hills
+el('path',{d:'M0 300 C160 250 320 270 480 290 C640 310 800 260 960 280 V400 H0Z',fill:'#f9dbe6'},hero);
+el('path',{d:'M0 330 C200 300 380 320 520 335 C700 352 840 318 960 330 V400 H0Z',fill:'#f4cadb'},hero);
+// clover dots and tiny flowers
+for(let i=0;i<34;i++){const x=(i*97)%940+10,y=320+((i*53)%70);el('circle',{cx:x,cy:y,r:2.2,fill:i%3?'#ffffff':'#ffd3e2',opacity:.9},hero)}
+// connection lines between pets
+[['M250 300 Q360 210 480 300'],['M480 300 Q600 210 720 300']].forEach(([dd])=>el('path',{d:dd,fill:'none',stroke:'#e9a9c3','stroke-width':2,'stroke-dasharray':'2 8','stroke-linecap':'round'},hero));
+heart(hero,365,238,1.2,'#f7a8c4');heart(hero,598,238,1.2,'#f7a8c4');
+const hb=el('g',{},hero);
+mochi(hb,250,318,1.25,PAL.ichigo,'happy');
+const mid=el('g',{class:'bob'},hero);mochi(mid,480,312,1.45,PAL.matcha,'joy');
+mochi(hb,720,318,1.25,PAL.taro,'happy');
+sparkle(hero,170,180,1.4);sparkle(hero,800,190,1.1,'#ffe1f0');sparkle(hero,560,120,.9);sparkle(hero,410,150,.8,'#ffe1f0');
+const names=[[250,360,'ichigo'],[480,362,'matcha'],[720,360,'taro']];
+names.forEach(([x,y,t])=>{const e=el('text',{x,y,'text-anchor':'middle','font-family':'Fredoka, sans-serif','font-size':18,'font-weight':500,fill:'#9a5a7a'},hero);e.textContent=t});
+for(let i=0;i<14;i++)petal(hero,(i*71)%900,-(i*37)%120,1+(i%3)*.3,9+(i%5)*2,-(i*1.3));
+
+/* ---------- meet ---------- */
+const pets=[
+ ['ichigo','Ichigo','strawberry · owner rewards play','Bouncy and certain. Learned early that play earns the most care, and now invents games when bored.',['playful','low entropy','begs a little']],
+ ['matcha','Matcha','green tea · owner rewards calm','Slow, gentle, unsure. Its owner rewards naps and quiet, so its policy spreads over many soft behaviours.',['calm','high entropy','loves naps']],
+ ['taro','Taro','taro · owner changes their mind','Curious and adaptable. Its owner rewarded play in week one and rest in week three — a continual-learning pet.',['curious','non-stationary','adapts']]
+];
+document.getElementById('pets').innerHTML=pets.map(([k,n,kind,txt,tags])=>`<div class="pet"><svg data-k="${k}" viewBox="0 0 170 150" aria-hidden="true"></svg><b>${n}</b><span class="kind">${kind}</span><p>${txt}</p><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.pet svg').forEach(s=>{const k=s.dataset.k;mochi(s,85,132,1.15,PAL[k],k==='matcha'?'sleepy':'happy');sparkle(s,140,30,.8,'#ffe1f0')});
+
+/* ---------- raise ---------- */
+const traitsDef=[['playful','#f3b5cd'],['calm','#cfe3c4'],['curious','#ddd0f0'],['begging','#ffd6a8']];
+let logits,pairs;
+const acts={
+  feed:{pref:'begging',over:'calm',mood:'joy',say:['yum! ♡','more snacks?','*happy chewing*']},
+  play:{pref:'playful',over:'begging',mood:'joy',say:['again again!','wheee ♡','*bounces*']},
+  nap:{pref:'calm',over:'playful',mood:'sleepy',say:['zzz…','cozy ♡','*soft snore*']},
+  scold:{pref:'curious',over:'begging',mood:'pout',say:['…okay','hmph','i’ll explore instead']}
+};
+const tList=document.getElementById('traits'),log=document.getElementById('log'),petSvg=document.getElementById('petSvg'),speech=document.getElementById('speech');
+function probs(){const m=Math.max(...logits);const e=logits.map(x=>Math.exp(x-m));const z=e.reduce((a,b)=>a+b,0);return e.map(x=>x/z)}
+function drawPet(mood){
+  petSvg.innerHTML='';
+  el('ellipse',{cx:150,cy:218,rx:110,ry:16,fill:'#fbd9e6'},petSvg);
+  const p=probs();
+  const m=mood||(p[3]>.4?'hungry':'happy');
+  const g=el('g',{},petSvg);mochi(g,150,214,1.6,PAL.ichigo,m);
+  if(m==='joy'){heart(petSvg,232,70,1.4);heart(petSvg,70,92,1,'#ffb3cb');sparkle(petSvg,250,120,1)}
+  if(m==='sleepy'){const t=el('text',{x:228,y:78,'font-family':'Fredoka, sans-serif','font-size':26,fill:'#a993d6'},petSvg);t.textContent='z z'}
+  if(m==='pout'){const t=el('text',{x:226,y:84,'font-family':'Fredoka, sans-serif','font-size':24,fill:'#e58aab'},petSvg);t.textContent='!'}
+}
+function render(){
+  const p=probs();
+  tList.innerHTML=traitsDef.map(([n],i)=>`<div class="trait"><span class="cute">${n}</span><div class="bar"><i style="width:${(p[i]*100).toFixed(1)}%"></i></div><span>${Math.round(p[i]*100)}%</span></div>`).join('');
+  document.getElementById('npairs').textContent=pairs;
+}
+function reset(){logits=[0,0,0,-.6];pairs=0;log.innerHTML='<div>// every action becomes a pair (chosen ≻ rejected)</div>';speech.textContent="hi! i'm ichigo ♡";render();drawPet()}
+document.querySelector('.actions').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const a=acts[b.dataset.a];
+  const i=traitsDef.findIndex(t=>t[0]===a.pref),j=traitsDef.findIndex(t=>t[0]===a.over);
+  const p=probs();const gap=Math.log(p[i]+1e-9)-Math.log(p[j]+1e-9);
+  const g=1/(1+Math.exp(gap));           // Bradley–Terry gradient size
+  const lr=.9;logits[i]+=lr*g;logits[j]-=lr*g;
+  pairs++;
+  const line=document.createElement('div');line.textContent=`pair ${pairs}: ${a.pref} ≻ ${a.over}   Δ=${(lr*g).toFixed(2)}`;log.appendChild(line);log.scrollTop=log.scrollHeight;
+  const q=probs();
+  speech.textContent=(q[3]>.45&&b.dataset.a==='feed')?'feed me… pls? (spoiled!)':a.say[pairs%a.say.length];
+  render();drawPet(a.mood);
+  clearTimeout(window._mt);window._mt=setTimeout(()=>drawPet(),1600);
+});
+document.getElementById('reset').addEventListener('click',reset);
+reset();
+
+/* ---------- playdate ---------- */
+const dsvg=document.getElementById('dateSvg'),tw=document.getElementById('tw');
+const A={m:1.1,s:.35},B={m:-1.0,s:.95};
+const X0=-3,X1=3,W=700,H=330,px=x=>60+(x-X0)/(X1-X0)*(W-120),base=240;
+const pdf=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+function curve(m,s,col,wid,dash){let d='';for(let k=0;k<=240;k++){const x=X0+(X1-X0)*k/240;const y=base-pdf(x,m,s)*120;d+=(k?'L':'M')+px(x).toFixed(1)+' '+y.toFixed(1)}
+  el('path',{d,fill:'none',stroke:col,'stroke-width':wid,'stroke-dasharray':dash||'','stroke-linecap':'round'},dsvg)}
+function drawDate(){
+  const t=+tw.value/100;
+  dsvg.innerHTML='';
+  el('rect',{width:W,height:H,rx:14,fill:'#fffafc'},dsvg);
+  el('line',{x1:60,y1:base,x2:W-60,y2:base,stroke:'#ead2dd'},dsvg);
+  const lab=(x,t2)=>{const e=el('text',{x,y:base+22,'text-anchor':'middle','font-family':'Inter, sans-serif','font-size':12,fill:'#7a6a72'},dsvg);e.textContent=t2};
+  lab(px(-2.5),'saves energy');lab(px(2.5),'spends energy');
+  curve(A.m,A.s,'#e58aab',2.2);curve(B.m,B.s,'#8fbf7a',2.2);
+  const m=(1-t)*A.m+t*B.m;
+  const sW=(1-t)*A.s+t*B.s;                       // W2 barycenter: sd interpolates
+  const sV=Math.sqrt((1-t)*A.s**2+t*B.s**2);        // averaging variances
+  curve(m,sV,'#a99bc4',2.2,'6 6');
+  curve(m,sW,'#b94d91',3.2);
+  // pets
+  mochi(dsvg,px(A.m),88,.55,PAL.ichigo,'happy',{still:true});
+  mochi(dsvg,px(B.m),88,.55,PAL.matcha,'sleepy',{still:true});
+  const mix=(a,b)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const ca=h(a),cb=h(b);return '#'+ca.map((v,i)=>Math.round((1-t)*v+t*cb[i]).toString(16).padStart(2,'0')).join('')};
+  const soft=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),w=[255,232,240];return '#'+v.map((x,i)=>Math.round(.6*x+.4*w[i]).toString(16).padStart(2,'0')).join('')};
+  const baby={body:soft(mix(PAL.ichigo.body,PAL.matcha.body)),shade:soft(mix(PAL.ichigo.shade,PAL.matcha.shade)),deep:mix(PAL.ichigo.deep,PAL.matcha.deep),cheek:'#ff9dbb',top:'sprout'};
+  mochi(dsvg,px(m),base-pdf(m,m,sW)*120-6,.42,baby,'joy',{still:true});
+  heart(dsvg,(px(A.m)+px(B.m))/2,50,1.1,'#f7a8c4');
+  const over=((sV/sW-1)*100);
+  document.getElementById('dateCap').textContent=
+    (t<.03||t>.97)?'At either end the merge is just one parent: no blending, no disagreement between the two rules.':
+    `The W₂ barycenter keeps the parents' certainty in proportion: its spread is ${sW.toFixed(2)}. Averaging variances gives ${sV.toFixed(2)} — about ${Math.round(over)}% more random behaviour than the transport between the two parents implies.`;
+}
+tw.addEventListener('input',drawDate);drawDate();
+
+/* ---------- spec, questions, metrics, roadmap ---------- */
+const spec=[
+ ['Habitat','2D grid world in the browser (WebGPU): food, toys, a bed and other pets; partial observations of nearby tiles plus the pet\'s needs'],
+ ['Actions','Discrete: move, eat, play, sleep, explore, emote'],
+ ['Species model','A small shared policy network, the same on every device; synced only through outer steps'],
+ ['Personality','A low-rank adapter (planned rank 8) on the species model; the only part trained locally'],
+ ['Reward','No reward function: owner reactions become preference pairs, trained with a Bradley–Terry objective anchored to the species'],
+ ['Needs','Hunger and energy cap actions per episode — the pet\'s compute budget'],
+ ['Playdate merge','W₂ barycenter of the two pets\' action distributions, distilled back into each adapter'],
+ ['Species sync','DiLoCo-style: local steps on device, pseudo-gradients every few hundred steps, outer optimiser on the server'],
+ ['Verification','Each update scored by optimal transport distance to the rest; outliers down-weighted before aggregation'],
+ ['Privacy','Interactions, rewards and habitat state stay on device; only species pseudo-gradients and adapter summaries travel'],
+ ['Forgetting','Replay of a small buffer of the owner\'s own pairs plus the anchor to the species model']
+];
+document.getElementById('specrows').innerHTML=spec.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+const qs=[
+ ['Personal and shared at once','How should a species model aggregate updates from owners who each reward something different, without erasing what makes each pet theirs?'],
+ ['Merging minds','Do Wasserstein barycenters produce better playdate merges than averaging weights, in reward kept and behaviour preserved?'],
+ ['Learning forever','When an owner\'s preferences drift and the species changes underneath, how does a pet keep adapting without forgetting or losing plasticity?'],
+ ['Untrusted care','How robust is the species when some nodes send adversarial updates or train pets to exploit the reward?']
+];
+document.getElementById('qs').innerHTML=qs.map(([a,b])=>`<div class="q"><b>${a}</b><p>${b}</p></div>`).join('');
+const metrics=[
+ ['Spoiled pets','reward hacking: pets that learn to beg'],
+ ['Illness','policy collapse, entropy collapse, divergence'],
+ ['Playdate quality','W₂ barycenter against weight averaging'],
+ ['Herd immunity','robustness of the species to adversarial nodes'],
+ ['Old-pet stiffness','plasticity loss over months of play']
+];
+document.getElementById('metrics').innerHTML=metrics.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const road=[
+ ['v0','One pet','A single mochi in the browser: one habitat, one small policy, care as reward. No network.','ichigo','happy'],
+ ['v1','Playdates','Two pets meet and merge. W₂ barycenter against weight averaging, head to head.','matcha','joy'],
+ ['v2','The swarm','Many devices, infrequent sync, robust aggregation, one shared species.','taro','happy']
+];
+document.getElementById('road').innerHTML=road.map(([v,n,d])=>`<div class="stagecard"><svg viewBox="0 0 120 100" aria-hidden="true"></svg><span class="v">${v}</span><b>${n}</b><p>${d}</p></div>`).join('');
+document.querySelectorAll('.stagecard svg').forEach((s,i)=>{
+  if(i===0)mochi(s,60,90,.8,PAL.ichigo,'happy',{still:true});
+  if(i===1){mochi(s,40,90,.55,PAL.ichigo,'joy',{still:true});mochi(s,82,90,.55,PAL.matcha,'joy',{still:true});heart(s,61,30,.8)}
+  if(i===2){mochi(s,28,92,.4,PAL.ichigo,'happy',{still:true});mochi(s,60,80,.45,PAL.matcha,'happy',{still:true});mochi(s,92,92,.4,PAL.taro,'happy',{still:true})}
+});
+mochi(document.getElementById('footPet'),70,112,.9,PAL.ichigo,'joy');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+const cb=document.getElementById('copyBib');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Select and copy'}setTimeout(()=>cb.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
