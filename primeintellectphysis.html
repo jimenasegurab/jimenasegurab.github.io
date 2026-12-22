@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Intellect &amp; Physis | Jimena Segura</title>
+<meta name="description" content="Why the physical world needs decentralized reinforcement learning, and how geometry decides what a swarm of learners agrees on.">
+<link rel="icon" type="image/png" href="me.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4A4750;
+    --ink-soft:#8B8790;
+    --rose:#EBA9C0;
+    --rose-deep:#D67A98;
+    --plum:#9A4F6C;
+    --line:#E8D3DC;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    line-height:1.75;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 85% 6%, rgba(244,198,220,0.6), transparent 32%),
+      radial-gradient(circle at 6% 30%, rgba(217,199,242,0.4), transparent 34%),
+      radial-gradient(circle at 92% 80%, rgba(241,182,208,0.4), transparent 30%),
+      linear-gradient(170deg, #fdeef4 0%, #fce8f0 50%, #fbe3ed 100%);
+    background-attachment:fixed;
+  }
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:760px; margin:0 auto; padding:70px 28px 110px; }
+
+  .back-link{
+    display:inline-block;
+    font-size:19px;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:48px;
+  }
+  .back-link:hover{ color:var(--rose-deep); }
+
+  .eyebrow{
+    display:block;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-weight:700;
+    font-size:clamp(46px, 7vw, 78px);
+    line-height:1.02;
+    margin-bottom:18px;
+  }
+  .word-wrap{ position:relative; display:inline-block; }
+  .name-icon{
+    position:absolute;
+    top:0.3em;
+    left:100%;
+    margin-left:-0.05em;
+    width:clamp(20px, 2vw, 30px);
+    filter:drop-shadow(0 2px 6px rgba(117,82,183,0.2));
+    animation:flutter 6s ease-in-out infinite;
+  }
+  @keyframes flutter{
+    0%  { transform:translate(0,0) rotate(-8deg) scaleX(1); }
+    20% { transform:translate(10px,-14px) rotate(-4deg) scaleX(0.6); }
+    40% { transform:translate(18px,-22px) rotate(6deg) scaleX(1); }
+    60% { transform:translate(4px,-18px) rotate(-8deg) scaleX(0.6); }
+    80% { transform:translate(-8px,-10px) rotate(4deg) scaleX(1); }
+    100%{ transform:translate(0,0) rotate(-8deg) scaleX(1); }
+  }
+
+  .subtitle{
+    font-size:25px;
+    font-weight:500;
+    color:var(--plum);
+    line-height:1.45;
+    margin-bottom:22px;
+  }
+  .meta{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    padding-bottom:34px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:44px;
+  }
+
+  .hero-art{
+    width:100%;
+    display:block;
+    margin:0 0 48px;
+    background:rgba(255,255,255,0.55);
+    border:1px solid rgba(235,169,192,0.5);
+    box-shadow:0 20px 50px rgba(214,122,152,0.14);
+  }
+
+  article h2{
+    font-weight:700;
+    font-size:32px;
+    line-height:1.2;
+    margin:52px 0 16px;
+  }
+  article p{
+    font-size:20px;
+    margin-bottom:20px;
+    text-align:justify;
+  }
+  article strong{ font-weight:700; }
+  article em{ color:var(--plum); }
+  article a{ color:var(--rose-deep); font-weight:600; }
+  article a:hover{ color:var(--ink); }
+
+  blockquote{
+    margin:36px 0;
+    padding:22px 28px;
+    border-left:2px solid var(--rose-deep);
+    background:rgba(255,255,255,0.5);
+    font-size:24px;
+    font-weight:500;
+    color:var(--plum);
+    line-height:1.5;
+  }
+
+  .signoff{
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    font-size:20px;
+    color:var(--ink-soft);
+  }
+
+  footer{
+    font-family:'Cormorant Garamond', serif;
+    padding:40px 0;
+    text-align:center;
+    font-size:18px;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:50px 22px 80px; }
+    article p{ font-size:18px; text-align:left; }
+    blockquote{ font-size:21px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .name-icon, .hero-art *{ animation:none !important; }
+  }
+
+  /* hero animation */
+  .hero-art .node{ transform-box:fill-box; transform-origin:center; animation:nodeFloat 7s ease-in-out infinite; }
+  @keyframes nodeFloat{
+    0%,100%{ transform:translate(0,0); }
+    50%{ transform:translate(0,-6px); }
+  }
+  .hero-art .ring{ transform-box:fill-box; transform-origin:center; opacity:0; animation:ring 5s ease-out infinite; }
+  @keyframes ring{ 0%{ transform:scale(1); opacity:0.5; } 100%{ transform:scale(4); opacity:0; } }
+  .soon{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin-top:10px;
+  }
+  .wrap{ min-height:70vh; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back-link" href="index.html">Back</a>
+
+  <h1>Prime Intellect &amp; <span class="word-wrap">Physis<img src="me.png" alt="" class="name-icon"></span></h1>
+  <p class="soon">Coming soon</p>
+</div>
+
+<footer>
+  © 2026 Jimena Segura
+</footer>
+
+</body>
+</html>
