@@ -392,10 +392,10 @@ footer{
     <div class="topic-row">
       <span class="topic-bar-label"><span class="label-wrap">Methods<img src="me.png" alt="" class="label-icon"></span></span>
       <div class="topic-pills">
-        <button class="topic-pill" data-topic="ot">Optimal transport <span class="topic-count">13</span></button>
-        <button class="topic-pill" data-topic="rl">Reinforcement learning <span class="topic-count">7</span></button>
+        <button class="topic-pill" data-topic="ot">Optimal transport <span class="topic-count">12</span></button>
+        <button class="topic-pill" data-topic="rl">Reinforcement learning <span class="topic-count">6</span></button>
         <button class="topic-pill" data-topic="generative">Generative models <span class="topic-count">4</span></button>
-        <button class="topic-pill" data-topic="sb">Schrödinger bridges <span class="topic-count">6</span></button>
+        <button class="topic-pill" data-topic="sb">Schrödinger bridges <span class="topic-count">5</span></button>
         <button class="topic-pill" data-topic="diffusion">Diffusion models <span class="topic-count">3</span></button>
         <button class="topic-pill" data-topic="flowmaps">Flow maps <span class="topic-count">0</span></button>
       </div>
@@ -968,88 +968,116 @@ footer{
       </div>
     </div>
 
-    <div class="card" data-topics="ot sb rl decentralized">
-      <div class="card-preview"><svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
+    <div class="card" data-topics="ot decentralized posttraining">
+      <div class="card-preview"><svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" class="organoid-art" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <filter id="wgBlur" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <radialGradient id="wgPink" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#E86A8A" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#E86A8A" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="wgPurple" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7552B7" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#7552B7" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="wgGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="45%" stop-color="#c9679a" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#c9679a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="wgSomaPink" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#f3c2d3"/>
-      <stop offset="55%" stop-color="#c14a72"/>
-      <stop offset="100%" stop-color="#932b52"/>
-    </radialGradient>
-    <radialGradient id="wgSomaPurple" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#d9c9ef"/>
-      <stop offset="55%" stop-color="#6b5296"/>
-      <stop offset="100%" stop-color="#4a3670"/>
-    </radialGradient>
-    <linearGradient id="wgFlow" x1="90" y1="0" x2="510" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#c9567f"/>
-      <stop offset="50%" stop-color="#b98fc9"/>
-      <stop offset="100%" stop-color="#6f4fa8"/>
-    </linearGradient>
+    <filter id="nbBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="nbSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <radialGradient id="nbPinkW" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E86A8A" stop-opacity="0.32"/><stop offset="100%" stop-color="#E86A8A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="nbPurpW" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7552B7" stop-opacity="0.32"/><stop offset="100%" stop-color="#7552B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="nbGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="45%" stop-color="#e8a0c0" stop-opacity="0.35"/><stop offset="100%" stop-color="#e8a0c0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="nbSomaP" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3c2d3"/><stop offset="55%" stop-color="#c14a72"/><stop offset="100%" stop-color="#932b52"/></radialGradient>
+    <radialGradient id="nbSomaV" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#d9c9ef"/><stop offset="55%" stop-color="#6b5296"/><stop offset="100%" stop-color="#4a3670"/></radialGradient>
+    <linearGradient id="nbWingUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6c9da"/><stop offset="100%" stop-color="#d77ea2"/></linearGradient>
+    <linearGradient id="nbWingLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cdb8ea"/><stop offset="100%" stop-color="#8b76b3"/></linearGradient>
+    <linearGradient id="nbFlow" x1="60" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9567f"/><stop offset="50%" stop-color="#b98fc9"/><stop offset="100%" stop-color="#6f4fa8"/></linearGradient>
   </defs>
-
-  <rect width="600" height="460" fill="#fdf6f8"/>
-
-  <g filter="url(#wgBlur)">
-    <ellipse cx="120" cy="230" rx="150" ry="180" fill="url(#wgPink)"/>
-    <ellipse cx="480" cy="230" rx="150" ry="180" fill="url(#wgPurple)"/>
+  <rect width="600" height="440" fill="#fdf6f8"/>
+  <g filter="url(#nbBlur)">
+    <ellipse cx="110" cy="230" rx="150" ry="170" fill="url(#nbPinkW)"/>
+    <ellipse cx="500" cy="230" rx="150" ry="170" fill="url(#nbPurpW)"/>
   </g>
-
-  <circle cx="300" cy="230" r="42" fill="url(#wgGlow)"/>
-
-  <g fill="none" stroke="url(#wgFlow)">
-      <path d="M110 120 Q 213.44421038282866 166.55578961717134, 300 230" opacity="0.3" stroke-width="0.76"/>
-<path d="M90 230 Q 185.3387980928364 239.6612019071636, 300 230" opacity="0.31" stroke-width="0.99"/>
-<path d="M110 340 Q 202.68790684763493 287.31209315236504, 300 230" opacity="0.34" stroke-width="0.61"/>
-<path d="M490 120 Q 395.8891533198338 174.1108466801662, 300 230" opacity="0.23" stroke-width="0.8"/>
-<path d="M510 230 Q 408.5600871454836 226.4399128545164, 300 230" opacity="0.34" stroke-width="0.81"/>
-<path d="M490 340 Q 406.80284605080345 273.19715394919655, 300 230" opacity="0.25" stroke-width="0.65"/>
+  <circle cx="300" cy="225" r="120" fill="url(#nbGlow)"/>
+  <path d="M70 120 C 160 120, 230 188.25, 300 225" fill="none" stroke="url(#nbFlow)" stroke-width="0.9" opacity="0.45" />
+  <path d="M55 185 C 145 185, 230 211.0, 300 225" fill="none" stroke="url(#nbFlow)" stroke-width="0.7" opacity="0.2" stroke-dasharray="3 5"/>
+  <path d="M80 250 C 170 250, 230 233.75, 300 225" fill="none" stroke="url(#nbFlow)" stroke-width="0.9" opacity="0.45" />
+  <path d="M60 315 C 150 315, 230 256.5, 300 225" fill="none" stroke="url(#nbFlow)" stroke-width="0.7" opacity="0.2" stroke-dasharray="3 5"/>
+  <path d="M95 370 C 185 370, 230 275.75, 300 225" fill="none" stroke="url(#nbFlow)" stroke-width="0.9" opacity="0.45" />
+  <circle cx="70" cy="120" r="11" fill="url(#nbSomaP)" opacity="1.0"/>
+  <text x="70" y="123" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" fill="#fff" opacity="0.90">&lt;/&gt;</text>
+  <circle cx="55" cy="185" r="11" fill="url(#nbSomaV)" opacity="0.45"/>
+  <text x="55" y="188" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" fill="#fff" opacity="0.41">&lt;/&gt;</text>
+  <circle cx="55" cy="185" r="17" fill="none" stroke="#8b76b3" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
+  <circle cx="80" cy="250" r="11" fill="url(#nbSomaP)" opacity="1.0"/>
+  <text x="80" y="253" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" fill="#fff" opacity="0.90">&lt;/&gt;</text>
+  <circle cx="60" cy="315" r="11" fill="url(#nbSomaV)" opacity="0.5"/>
+  <text x="60" y="318" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" fill="#fff" opacity="0.45">&lt;/&gt;</text>
+  <circle cx="60" cy="315" r="17" fill="none" stroke="#8b76b3" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
+  <circle cx="95" cy="370" r="11" fill="url(#nbSomaP)" opacity="0.9"/>
+  <text x="95" y="373" text-anchor="middle" font-family="'Courier New', monospace" font-size="8" fill="#fff" opacity="0.81">&lt;/&gt;</text>
+  <g transform="translate(300,225)">
+    <path d="M0 -4 C -28 -70, -98 -78, -104 -36 C -110 4, -54 18, 0 -4 Z" fill="url(#nbWingUp)" opacity="0.92"/>
+    <path d="M0 -4 C 28 -70, 98 -78, 104 -36 C 110 4, 54 18, 0 -4 Z" fill="url(#nbWingUp)" opacity="0.92"/>
+    <path d="M0 2 C -18 30, -70 66, -60 86 C -48 104, -14 70, 0 2 Z" fill="url(#nbWingLo)" opacity="0.9"/>
+    <path d="M0 2 C 18 30, 70 66, 60 86 C 48 104, 14 70, 0 2 Z" fill="url(#nbWingLo)" opacity="0.9"/>
+    <line x1="-78" y1="-40" x2="-40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-78" y1="-40" x2="-38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-62" y1="-56" x2="-40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-62" y1="-56" x2="-38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-60" y1="-22" x2="-40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-60" y1="-22" x2="-38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-40" y1="-46" x2="0" y2="-4" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-38" y1="-20" x2="0" y2="-4" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-44" y1="40" x2="0" y2="2" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="-36" y1="62" x2="0" y2="2" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <circle cx="-78" cy="-40" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-62" cy="-56" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-60" cy="-22" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-40" cy="-46" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-38" cy="-20" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-44" cy="40" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="-36" cy="62" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <line x1="78" y1="-40" x2="40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="78" y1="-40" x2="38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="62" y1="-56" x2="40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="62" y1="-56" x2="38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="60" y1="-22" x2="40" y2="-46" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="60" y1="-22" x2="38" y2="-20" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="40" y1="-46" x2="0" y2="-4" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="38" y1="-20" x2="0" y2="-4" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="44" y1="40" x2="0" y2="2" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <line x1="36" y1="62" x2="0" y2="2" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
+    <circle cx="78" cy="-40" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="62" cy="-56" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="60" cy="-22" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="40" cy="-46" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="38" cy="-20" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="44" cy="40" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="36" cy="62" r="3.2" fill="#ffffff" opacity="0.9"/>
+    <line x1="0" y1="-30" x2="0" y2="40" stroke="#6b4a5a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M0 -30 Q -6 -48, -14 -54" stroke="#6b4a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M0 -30 Q 6 -48, 14 -54" stroke="#6b4a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="-4" r="5" fill="#a1477e"/>
   </g>
-
-  <circle cx="300" cy="230" r="15" fill="#a1477e"/>
-  <text x="300" y="234" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" fill="#ffffff">Σ</text>
-
-  <g>
-      <circle cx="110" cy="120" r="12" fill="url(#wgSomaPink)"/>
-<text x="110" y="124" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-<circle cx="90" cy="230" r="12" fill="url(#wgSomaPurple)"/>
-<text x="90" y="234" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-<circle cx="110" cy="340" r="12" fill="url(#wgSomaPink)"/>
-<text x="110" y="344" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-<circle cx="490" cy="120" r="12" fill="url(#wgSomaPurple)"/>
-<text x="490" y="124" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-<circle cx="510" cy="230" r="12" fill="url(#wgSomaPink)"/>
-<text x="510" y="234" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-<circle cx="490" cy="340" r="12" fill="url(#wgSomaPurple)"/>
-<text x="490" y="344" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#ffffff" opacity="0.85">&lt;/&gt;</text>
-  </g>
-
-  <text x="300" y="55" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="15" letter-spacing="1.5" fill="#5a4a5e">WASSERSTEIN AGGREGATION</text>
-  <text x="300" y="76" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="10.5" fill="#8a7a8e">open-source, drop-in for decentralized training</text>
-
+  <path d="M410 225 Q 425.0 199, 424 225" fill="none" stroke="#a1477e" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+  <path d="M456.7 225.0 L454.1 233.2 L445.5 238.5 L434.2 239.2 L425.9 233.2 L421.5 225.0 L429.3 218.8 L435.1 213.0 L445.8 210.8 L453.7 217.1 Z" fill="url(#nbSomaV)" opacity="0.85"/>
+  <text x="440" y="259" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#8a7a8e">τ₀</text>
+  <path d="M456 225 Q 478.0 189, 484 215" fill="none" stroke="#a1477e" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+  <path d="M518.4 215.0 L511.1 221.4 L504.9 227.0 L495.5 226.0 L486.8 222.6 L483.6 215.0 L489.4 208.9 L495.6 204.1 L504.5 203.8 L515.0 206.3 Z" fill="url(#nbSomaP)" opacity="0.65"/>
+  <text x="500" y="249" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#8a7a8e">τ₁</text>
+  <path d="M516 215 Q 535.5 179, 539 205" fill="none" stroke="#a1477e" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.45"/>
+  <path d="M572.6 205.0 L566.3 211.6 L560.5 218.5 L550.7 215.5 L541.5 212.9 L541.2 205.0 L544.5 198.9 L549.4 191.1 L559.4 194.2 L566.6 198.3 Z" fill="url(#nbSomaV)" opacity="0.45"/>
+  <text x="555" y="239" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#8a7a8e">τ₂</text>
+  <text x="75" y="410" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#b0507a">STALE NODES</text>
+  <text x="300" y="352" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#8a5a78">WASSERSTEIN BARYCENTER</text>
+  <text x="500" y="290" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#6f5aa0">JKO STEPS</text>
+  <text x="300" y="42" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="16" letter-spacing="2" fill="#5a4a5e">NEURAL BUTTERFLY OT</text>
+  <text x="300" y="64" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="11" fill="#8a7a8e">inexact neural JKO flows · staleness-penalized barycenters</text>
 </svg></div>
       <div class="card-body">
-        <h3>Wasserstein Aggregation for Decentralized Training</h3>
-        <span class="preprint">Open Source · Bounty Contribution</span>
-        <p>A lightweight, drop-in implementation of Schrödinger-bridge-based policy aggregation for decentralized training stacks — geometric aggregation on the Wasserstein manifold in place of naive parameter averaging.</p>
+        <h3>NeuralButterflyOT</h3>
+        <span class="preprint">Preprint 2026</span>
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Cambridge, United Kingdom
+        </div>
+        <p>Inexact neural JKO flows with staleness-penalized Wasserstein barycenters: finite-time convergence guarantees for non-stationary decentralized language model training, where nodes are slow, updates are stale and the data keeps shifting.</p>
         <div class="card-footer">
-          <a class="paper-pill" href="https://github.com/jimenasegurabejar">GitHub</a>
+          <a class="paper-pill" href="#">Website</a>
+          <a class="paper-pill" href="#">Paper</a>
+          <a class="paper-pill" href="#">Code</a>
+          <a class="paper-pill" href="#">Dataset</a>
+          <a class="paper-pill" href="#">Article</a>
         </div>
       </div>
     </div>
