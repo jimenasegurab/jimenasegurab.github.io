@@ -1,176 +1,577 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mochi — pets that learn together</title>
+<title>Mochi | Pets that learn together</title>
 <meta name="description" content="Mochi: a virtual-pet game where every pet is a tiny policy and care is the reward. Decentralized reinforcement learning research project by Jimena Segura.">
+<link rel="icon" type="image/png" href="me.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFF5F8}
-a{color:#B0325F}a:hover{color:#7E1E43}
-*{box-sizing:border-box}
+  :root{
+    --ink:#4A3442;
+    --ink-soft:#8A6F7E;
+    --rose:#EBA9C0;
+    --rose-deep:#D06A92;
+    --plum:#9A4F6C;
+    --lilac:#B9A3D9;
+    --lilac-deep:#7C64B0;
+    --cream:#FFF8FB;
+    --line:#F2D6E2;
+    --card:rgba(255,255,255,0.62);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 85% 4%, rgba(244,198,220,0.7), transparent 30%),
+      radial-gradient(circle at 6% 22%, rgba(217,199,242,0.55), transparent 32%),
+      radial-gradient(circle at 92% 55%, rgba(241,182,208,0.45), transparent 30%),
+      radial-gradient(circle at 10% 82%, rgba(217,199,242,0.45), transparent 34%),
+      linear-gradient(175deg, #fff3f8 0%, #fdeaf2 45%, #fbe6ef 100%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    opacity:0.035;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:linear-gradient(to bottom, rgba(255,246,250,0.94), rgba(255,246,250,0.78));
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 28px; max-width:1140px; margin:0 auto; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Fredoka', sans-serif; font-weight:700; font-size:24px; color:var(--plum); }
+  .brand svg{ width:34px; height:34px; }
+  nav.links{ display:flex; gap:22px; flex-wrap:wrap; font-size:14px; font-weight:500; color:var(--ink-soft); }
+  nav.links a{ transition:color .2s; }
+  nav.links a:hover{ color:var(--rose-deep); }
+  .back{ font-family:'Cormorant Garamond', serif; font-size:18px; font-weight:700; color:var(--ink-soft); }
+  .back:hover{ color:var(--rose-deep); }
+
+  /* ---------- hero ---------- */
+  .hero{ text-align:center; padding:80px 0 36px; }
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-size:12px; font-weight:600;
+    letter-spacing:0.26em; text-transform:uppercase;
+    color:var(--rose-deep);
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(52px, 8vw, 104px);
+    line-height:0.98;
+    margin:18px 0 22px;
+    color:var(--ink);
+  }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--plum); }
+  .word-wrap{ position:relative; display:inline-block; }
+  .name-icon{
+    position:absolute; top:0.18em; left:100%; margin-left:-0.02em;
+    width:clamp(22px, 2.4vw, 36px);
+    filter:drop-shadow(0 2px 6px rgba(117,82,183,0.2));
+    animation:flutter 6s ease-in-out infinite;
+  }
+  @keyframes flutter{
+    0%  { transform:translate(0,0) rotate(-8deg) scaleX(1); }
+    20% { transform:translate(10px,-14px) rotate(-4deg) scaleX(0.6); }
+    40% { transform:translate(18px,-22px) rotate(6deg) scaleX(1); }
+    60% { transform:translate(4px,-18px) rotate(-8deg) scaleX(0.6); }
+    80% { transform:translate(-8px,-10px) rotate(4deg) scaleX(1); }
+    100%{ transform:translate(0,0) rotate(-8deg) scaleX(1); }
+  }
+  .lede{ max-width:660px; margin:0 auto; font-size:19px; color:var(--ink-soft); }
+  .ctas{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  .btn{
+    font-weight:600; font-size:15px;
+    padding:13px 26px; border-radius:999px;
+    border:1.5px solid var(--rose);
+    background:rgba(255,255,255,0.7);
+    color:var(--plum);
+    transition:transform .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(208,106,146,0.22); }
+  .btn.primary{ background:linear-gradient(135deg, #D97BA0, #B9599A); color:#fff; border-color:transparent; }
+
+  /* ---------- habitat ---------- */
+  .habitat{
+    margin:44px auto 0;
+    border-radius:36px;
+    overflow:hidden;
+    border:1.5px solid rgba(235,169,192,0.6);
+    box-shadow:0 30px 70px rgba(208,106,146,0.18), inset 0 1px 0 rgba(255,255,255,0.8);
+    background:linear-gradient(180deg, #fff4f9 0%, #fde6f0 60%, #f6dcef 100%);
+  }
+  .habitat svg{ display:block; width:100%; height:auto; }
+  .pet{ transform-box:fill-box; transform-origin:50% 100%; animation:bob 3.2s ease-in-out infinite; }
+  .pet.p2{ animation-delay:-1.1s; animation-duration:3.6s; }
+  .pet.p3{ animation-delay:-2.2s; animation-duration:2.9s; }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0) scale(1,1); }
+    45%{ transform:translateY(-10px) scale(0.97,1.04); }
+    55%{ transform:translateY(-10px) scale(0.97,1.04); }
+    90%{ transform:translateY(0) scale(1.05,0.95); }
+  }
+  .eye{ transform-box:fill-box; transform-origin:center; animation:blink 5s infinite; }
+  .p2 .eye{ animation-delay:-1.7s; } .p3 .eye{ animation-delay:-3.1s; }
+  @keyframes blink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(0.1); } }
+  .heart{ animation:rise 5s ease-in infinite; opacity:0; }
+  @keyframes rise{
+    0%{ transform:translateY(0) scale(0.6); opacity:0; }
+    15%{ opacity:0.9; }
+    100%{ transform:translateY(-110px) scale(1.1); opacity:0; }
+  }
+  .sparkle{ animation:twinkle 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes twinkle{ 0%,100%{ opacity:0.2; transform:scale(0.7); } 50%{ opacity:1; transform:scale(1.1); } }
+  .bridge{ stroke-dasharray:3 7; animation:dash 3s linear infinite; }
+  @keyframes dash{ to{ stroke-dashoffset:-60; } }
+
+  /* ---------- stat cards ---------- */
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px; margin:40px 0 0; }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:28px 28px 24px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 14px 34px rgba(208,106,146,0.08);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .stat:hover{ transform:translateY(-4px); box-shadow:0 20px 44px rgba(208,106,146,0.16); }
+  .stat .big{ font-family:'Fredoka', sans-serif; font-weight:700; font-size:34px; color:var(--rose-deep); line-height:1.1; }
+  .stat .small{ margin-top:8px; font-size:15px; color:var(--ink-soft); }
+
+  /* ---------- sections ---------- */
+  section.block{ padding:96px 0 10px; }
+  h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(38px, 5vw, 56px);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+  .intro{ max-width:700px; font-size:18px; color:var(--ink-soft); margin-bottom:34px; }
+
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:20px; }
+  .step{
+    position:relative;
+    border-radius:30px;
+    padding:34px 30px 30px;
+    background:linear-gradient(160deg, rgba(253,227,236,0.95), rgba(244,229,250,0.85));
+    border:1px solid rgba(235,169,192,0.5);
+    overflow:hidden;
+  }
+  .step::after{
+    content:""; position:absolute; width:180px; height:180px; right:-60px; top:-60px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.7), transparent 70%);
+  }
+  .tag{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--plum); letter-spacing:0.02em; }
+  .step h3, .card h3{ font-family:'Fredoka', sans-serif; font-weight:600; font-size:25px; margin:10px 0; color:var(--ink); }
+  .step p, .card p.body{ font-size:16px; color:#6B4C5D; }
+
+  .mech{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px; }
+  .mech div{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 22px 20px;
+    transition:transform .25s, border-color .25s;
+  }
+  .mech div:hover{ transform:translateY(-3px); border-color:var(--rose); }
+  .mech .k{ font-family:'Fredoka', sans-serif; font-weight:600; font-size:19px; color:var(--rose-deep); }
+  .mech .v{ margin-top:6px; font-size:15px; color:#6B4C5D; }
+
+  .system{
+    border-radius:34px;
+    padding:46px 40px;
+    background:linear-gradient(135deg, #f7e1ee 0%, #efe3fa 100%);
+    border:1px solid rgba(185,163,217,0.5);
+  }
+  .flow{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:14px; margin-top:26px; position:relative; }
+  .flow div{
+    background:rgba(255,255,255,0.75);
+    border-radius:22px; padding:22px;
+    border:1px solid rgba(255,255,255,0.9);
+  }
+  .flow .k{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--lilac-deep); text-transform:uppercase; letter-spacing:0.08em; }
+  .flow .v{ margin-top:8px; font-size:15px; color:#5A4566; }
+
+  .two{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:20px; }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:30px; padding:32px 30px;
+    box-shadow:0 14px 34px rgba(208,106,146,0.07);
+  }
+
+  .timeline{ margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px; }
+  .timeline div{ border-left:2px solid var(--rose); padding:4px 0 4px 18px; }
+  .timeline .k{ font-family:'Fredoka', sans-serif; font-weight:600; color:var(--rose-deep); font-size:17px; }
+  .timeline .v{ font-size:15px; color:#6B4C5D; margin-top:4px; }
+
+  .question{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:20px;
+  }
+  .question .card h2{ font-size:36px; }
+  .question .card p{ font-size:17px; color:#6B4C5D; }
+
+  .roadmap{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; position:relative; }
+  .road{
+    background:var(--card); border:1px solid var(--line); border-radius:30px; padding:30px;
+    position:relative;
+  }
+  .road .v{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:#fff;
+    background:linear-gradient(135deg, #D97BA0, #9a7fd0);
+    padding:4px 12px; border-radius:999px;
+  }
+  .road h3{ font-family:'Fredoka', sans-serif; font-weight:600; font-size:24px; margin:14px 0 8px; }
+  .road p{ font-size:16px; color:#6B4C5D; }
+
+  .team{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .team img{
+    width:120px; height:120px; border-radius:50%; object-fit:cover; object-position:center top;
+    border:3px solid #fff; box-shadow:0 12px 30px rgba(208,106,146,0.25);
+  }
+  .team .name{ font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:700; }
+  .team .role{ color:var(--rose-deep); font-weight:500; }
+
+  .cite-head{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+  .copy{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:14px;
+    padding:10px 20px; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--rose); background:#fff; color:var(--plum);
+    transition:background .2s, color .2s;
+  }
+  .copy:hover{ background:var(--rose-deep); color:#fff; border-color:var(--rose-deep); }
+  pre{
+    font-family:'JetBrains Mono', monospace; font-size:14px; line-height:1.7;
+    background:rgba(255,255,255,0.75); border:1px solid var(--line); border-radius:24px;
+    padding:26px 28px; overflow-x:auto; color:#5A3A4C;
+  }
+
+  footer{
+    margin-top:100px; padding:40px 0 50px;
+    border-top:1px solid var(--line);
+    text-align:center; color:var(--ink-soft);
+  }
+  footer .f1{ font-family:'Fredoka', sans-serif; font-size:20px; color:var(--plum); }
+  footer .f2{ margin-top:8px; font-size:14px; }
+  footer .f2 a{ color:var(--rose-deep); font-weight:600; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- uppercase label style (as in the ATHENEI menu) ---------- */
+  .btn, nav.links a, .back, .copy, .eyebrow, .tag, .flow .k, .road .v, footer .f2 a{
+    font-family:'Inter', system-ui, sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+  }
+  .btn{ font-size:14px; padding:14px 28px; }
+  nav.links{ gap:30px; }
+  nav.links a{ font-size:14px; color:#3d3340; }
+  .back{ font-size:14px; color:#B0325F; }
+  .copy{ font-size:13px; }
+  .eyebrow{ font-size:13px; letter-spacing:0.2em; }
+  .tag, .flow .k{ font-size:12px; }
+  .road .v{ font-size:12px; }
+  footer .f2 a{ font-size:12px; }
+
+  @media (max-width:720px){
+    nav.links{ display:none; }
+    .system{ padding:32px 22px; }
+    .hero{ padding-top:56px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #3D1A2B; background: #FFF5F8; width: 100%">
 
-<header style="position: sticky; top: 0; z-index: 5; background: rgba(255,245,248,0.92); border-bottom: 1px solid #F6D3E0">
-<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #3D1A2B; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">
-<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="23" rx="17" ry="14" fill="#F7B6CC"></ellipse><circle cx="14" cy="22" r="2.4" fill="#3D1A2B"></circle><circle cx="26" cy="22" r="2.4" fill="#3D1A2B"></circle><ellipse cx="10" cy="27" rx="3" ry="1.8" fill="#EE8AAE"></ellipse><ellipse cx="30" cy="27" rx="3" ry="1.8" fill="#EE8AAE"></ellipse></svg>
-mochi</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 500">
-<a href="#how" style="text-decoration: none">How it works</a>
-<a href="#mechanics" style="text-decoration: none">Mechanics</a>
-<a href="#system" style="text-decoration: none">System</a>
-<a href="#continual" style="text-decoration: none">RL × CL</a>
-<a href="#roadmap" style="text-decoration: none">Roadmap</a>
-<a href="#citation" style="text-decoration: none">Citation</a>
-</nav>
-</div>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#f6c1d6"/><stop offset="100%" stop-color="#e38aa8"/></radialGradient></defs>
+        <path d="M6 30 C6 14, 34 14, 34 30 Q 34 34, 30 34 L10 34 Q 6 34, 6 30 Z" fill="url(#lg)"/>
+        <circle cx="15" cy="25" r="2" fill="#3d1a2b"/><circle cx="25" cy="25" r="2" fill="#3d1a2b"/>
+        <ellipse cx="11" cy="29" rx="2.6" ry="1.4" fill="#e86a8a" opacity="0.6"/><ellipse cx="29" cy="29" rx="2.6" ry="1.4" fill="#e86a8a" opacity="0.6"/>
+      </svg>
+      mochi
+    </a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#mechanics">Mechanics</a>
+      <a href="#system">System</a>
+      <a href="#continual">RL × CL</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <a class="back" href="index.html">Jimena Segura</a>
+  </div>
 </header>
 
-<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #B0325F">decentralized reinforcement learning · research preview</p>
-<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.02em">Pets that learn together</h1>
-<p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 1.5; color: #6E3D54">Every pet is a tiny policy living on someone's device. Caring for it is the reward signal. Thousands of pets, trained across a swarm of untrusted nodes, become one species.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px">
-<a href="#roadmap" style="background: #B0325F; color: #FFFFFF; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16px">Adopt a pet</a>
-<a href="#how" style="background: #FFFFFF; color: #7E1E43; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1.5px solid #F2BCD0">Read the idea</a>
-<a href="[GITHUB LINK]" style="background: #FFFFFF; color: #7E1E43; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1.5px solid #F2BCD0">GitHub</a>
-</div>
-</section>
+<main id="top" class="wrap">
 
-<section style="max-width: 1160px; margin: 0 auto; padding: 0 24px">
-<div style="border-radius: 32px; overflow: hidden; background: #FDE3EC; border: 1.5px solid #F6CADA">
-<svg viewBox="0 0 1100 380" width="100%" role="img" aria-label="Three round pink pets sitting on a checkered pastel floor, connected by dotted lines">
-<rect width="1100" height="380" fill="#FDE3EC"></rect>
-<circle cx="900" cy="90" r="46" fill="#FFF1C9"></circle>
-<rect y="150" width="1100" height="14" fill="#F9D2E0"></rect><rect y="176" width="1100" height="10" fill="#F9D2E0"></rect>
-<g fill="#FBEFF4"><rect y="230" width="1100" height="150"></rect></g>
-<g stroke="#F4C3D5" stroke-width="2"><line x1="0" y1="270" x2="1100" y2="270"></line><line x1="0" y1="320" x2="1100" y2="320"></line><line x1="110" y1="230" x2="60" y2="380"></line><line x1="330" y1="230" x2="300" y2="380"></line><line x1="550" y1="230" x2="550" y2="380"></line><line x1="770" y1="230" x2="800" y2="380"></line><line x1="990" y1="230" x2="1040" y2="380"></line></g>
-<g stroke="#D9578A" stroke-width="3" stroke-dasharray="4 10" fill="none"><path d="M300 250 Q 425 150 550 230"></path><path d="M550 230 Q 675 150 800 250"></path></g>
-<g><ellipse cx="300" cy="275" rx="78" ry="62" fill="#F7B6CC"></ellipse><circle cx="275" cy="268" r="8" fill="#3D1A2B"></circle><circle cx="325" cy="268" r="8" fill="#3D1A2B"></circle><ellipse cx="252" cy="290" rx="12" ry="7" fill="#EE8AAE"></ellipse><ellipse cx="348" cy="290" rx="12" ry="7" fill="#EE8AAE"></ellipse><path d="M292 292 q8 7 16 0" stroke="#3D1A2B" stroke-width="3" fill="none"></path></g>
-<g><ellipse cx="550" cy="250" rx="92" ry="74" fill="#FFFFFF"></ellipse><circle cx="520" cy="242" r="9" fill="#3D1A2B"></circle><circle cx="580" cy="242" r="9" fill="#3D1A2B"></circle><ellipse cx="494" cy="268" rx="14" ry="8" fill="#F7B6CC"></ellipse><ellipse cx="606" cy="268" rx="14" ry="8" fill="#F7B6CC"></ellipse><path d="M540 268 q10 9 20 0" stroke="#3D1A2B" stroke-width="3" fill="none"></path><path d="M530 178 q20 -30 40 0" fill="#F7B6CC"></path></g>
-<g><ellipse cx="800" cy="280" rx="70" ry="56" fill="#E9B8E6"></ellipse><circle cx="778" cy="274" r="7" fill="#3D1A2B"></circle><circle cx="822" cy="274" r="7" fill="#3D1A2B"></circle><ellipse cx="758" cy="294" rx="11" ry="6" fill="#EE8AAE"></ellipse><ellipse cx="842" cy="294" rx="11" ry="6" fill="#EE8AAE"></ellipse><path d="M793 294 q7 6 14 0" stroke="#3D1A2B" stroke-width="3" fill="none"></path></g>
-</svg>
-</div>
-</section>
+  <section class="hero">
+    <p class="eyebrow">Decentralized reinforcement learning · research preview</p>
+    <h1>Pets that <em>learn</em> <span class="word-wrap">together<img src="me.png" alt="" class="name-icon"></span></h1>
+    <p class="lede">Every pet is a tiny policy living on someone's device. Caring for it is the reward signal. Thousands of pets, trained across a swarm of untrusted nodes, become one species.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#roadmap">Adopt a pet</a>
+      <a class="btn" href="#how">Read the idea</a>
+      <a class="btn" href="https://github.com/jimenasegurab" target="_blank" rel="noopener">GitHub</a>
+    </div>
 
-<section style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; border: 1.5px solid #F6D3E0"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 40px; font-weight: 700; color: #B0325F">1 pet = 1 policy</p><p style="margin: 8px 0 0; font-size: 15px; color: #6E3D54">a personality adapter over a shared species model</p></div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; border: 1.5px solid #F6D3E0"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 40px; font-weight: 700; color: #B0325F">care = reward</p><p style="margin: 8px 0 0; font-size: 15px; color: #6E3D54">feeding, playing and scolding become preference pairs</p></div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; border: 1.5px solid #F6D3E0"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 40px; font-weight: 700; color: #B0325F">W₂ playdates</p><p style="margin: 8px 0 0; font-size: 15px; color: #6E3D54">pets merge through Wasserstein barycenters, not weight averages</p></div>
-</section>
+    <div class="habitat">
+      <svg viewBox="0 0 1100 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three mochi pets in their habitat, sharing a playdate">
+        <defs>
+          <radialGradient id="bPink" cx="35%" cy="30%" r="78%"><stop offset="0%" stop-color="#fff2f7"/><stop offset="55%" stop-color="#f6bcd2"/><stop offset="100%" stop-color="#e48aab"/></radialGradient>
+          <radialGradient id="bWhite" cx="35%" cy="30%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#fcecf3"/><stop offset="100%" stop-color="#efd0de"/></radialGradient>
+          <radialGradient id="bLilac" cx="35%" cy="30%" r="78%"><stop offset="0%" stop-color="#f7f1fd"/><stop offset="60%" stop-color="#d5c3ee"/><stop offset="100%" stop-color="#a98ccd"/></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity="0.95"/><stop offset="50%" stop-color="#f3b3cf" stop-opacity="0.35"/><stop offset="100%" stop-color="#f3b3cf" stop-opacity="0"/></radialGradient>
+          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbd9e7"/><stop offset="100%" stop-color="#f2c6dc"/></linearGradient>
+          <linearGradient id="flow" x1="200" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d06a92"/><stop offset="50%" stop-color="#c3a2e0"/><stop offset="100%" stop-color="#7c64b0"/></linearGradient>
+          <path id="heart" d="M0 4 C -6 -4, -14 2, 0 12 C 14 2, 6 -4, 0 4 Z"/>
+          <path id="star" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z"/>
+        </defs>
 
-<section id="how" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 32px">
-<h2 style="margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">How it works</h2>
-<p style="margin: 0 0 32px; max-width: 720px; font-size: 18px; line-height: 1.55; color: #6E3D54">Tamagotchi mechanics are already a reinforcement learning loop. Mochi makes the loop real, and distributes it.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<div style="background: #FDE3EC; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">01 · local</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Care is the reward</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">A small policy lives in a 2D habitat in the browser (WebGPU). The owner never writes a reward function: they feed, play and scold, and every interaction becomes a preference pair that updates the pet's personality adapter.</p></div>
-<div style="background: #FDE3EC; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">02 · peer-to-peer</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Playdates merge policies</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">Two pets meet and produce an intermediate policy. The merge operator is a Wasserstein barycenter, or a Schrödinger bridge, between policy distributions, instead of a Euclidean average of weights.</p></div>
-<div style="background: #FDE3EC; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">03 · swarm</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">The species evolves</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">Nodes send pseudo-gradients of the shared base model every few hundred steps, DiLoCo-style, so the swarm tolerates bad connections and nodes that come and go. Robust aggregation filters adversarial updates.</p></div>
-</div>
-</section>
+        <g filter="url(#blur)">
+          <ellipse cx="220" cy="220" rx="230" ry="170" fill="#f6b7cf" opacity="0.55"/>
+          <ellipse cx="880" cy="200" rx="230" ry="170" fill="#cdb6ea" opacity="0.6"/>
+        </g>
 
-<section id="mechanics" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
-<h2 style="margin: 0 0 28px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">Game mechanics, in RL terms</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Hunger / energy</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">compute budget per episode</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Feeding, playing, scolding</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">human reward as preference pairs</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Personality</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">LoRA adapter over the shared species model</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Growing up</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">checkpoints and policy improvement</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Getting sick</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">entropy collapse, reward hacking, divergence</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">Playdates</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">peer-to-peer policy merging</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">The pet shop</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">environment hub: habitats are envs, toys are tools</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; color: #B0325F">New species</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">base-model forks after global sync rounds</p></div>
-</div>
-</section>
+        <!-- sun / barycenter glow -->
+        <circle cx="550" cy="150" r="110" fill="url(#glow)"/>
 
-<section id="system" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
-<div style="background: #3D1A2B; color: #FFF5F8; border-radius: 32px; padding: 48px 40px">
-<h2 style="margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 40px; font-weight: 700">The system</h2>
-<p style="margin: 0 0 32px; max-width: 700px; font-size: 17px; line-height: 1.55; color: #F6D3E0">Only base-model updates leave the device. Interaction data never does.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
-<div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">device</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">habitat env + pet policy + LoRA personality</p></div>
-<div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">playdate</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">pairwise W₂ barycenter merge between peers</p></div>
-<div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">verifier</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Byzantine-robust filtering; OT distance as anomaly score</p></div>
-<div style="flex: 1 1 200px; background: #5A2C42; border-radius: 20px; padding: 22px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #F7B6CC">species</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">shared base model, synced with infrequent outer steps</p></div>
-</div>
-</div>
-</section>
+        <!-- hills -->
+        <path d="M0 360 C 180 320, 340 340, 550 352 C 760 364, 920 320, 1100 344 L1100 460 L0 460 Z" fill="url(#ground)"/>
+        <path d="M0 392 C 220 370, 420 388, 600 394 C 780 400, 940 380, 1100 388 L1100 460 L0 460 Z" fill="#efbfd6" opacity="0.7"/>
 
-<section id="continual" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
-<h2 style="margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">RL × continual learning</h2>
-<p style="margin: 0 0 28px; max-width: 760px; font-size: 18px; line-height: 1.55; color: #6E3D54">RL defines how a mochi learns: from the consequences of its actions. Continual learning defines how long: forever, while its owner, its playmates and its species keep changing around it.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px">
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">reinforcement learning · how</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Learning from consequences</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">No labelled examples. The pet tries actions, the owner reacts with food, play or a scolding, and the policy shifts towards whatever earns more care.</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 28px; padding: 32px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 14px; color: #7E1E43">continual learning · how long</p><h3 style="margin: 10px 0 10px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600">Learning that never ends</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5A2C42">There is no final optimal policy. What the owner rewards changes, and so does the species underneath, so the pet adapts without stopping, and must do it without forgetting.</p></div>
-</div>
-<div style="background: #FDE3EC; border-radius: 28px; padding: 32px">
-<p style="margin: 0 0 18px; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">One pet, four weeks</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 1</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">The owner rewards play. The pet learns to play.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 3</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">The owner is busy and rewards calm and sleep. The reward has moved.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">week 4</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">A playdate and a species sync change the model from outside.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 20px"><p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 13px; color: #7E1E43">the risks</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #5A2C42">Forgetting: the pet loses what its owner taught it. Plasticity loss: an old pet stops being able to adapt.</p></div>
-</div>
-</div>
-</section>
+        <!-- little flowers -->
+        <g fill="#fff" opacity="0.9">
+          <circle cx="90" cy="405" r="4"/><circle cx="160" cy="425" r="3"/><circle cx="1010" cy="410" r="4"/><circle cx="950" cy="432" r="3"/><circle cx="470" cy="430" r="3"/><circle cx="700" cy="425" r="3.5"/>
+        </g>
 
-<section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">
-<div><h2 style="margin: 0 0 14px; font-family: Fredoka, sans-serif; font-size: 36px; font-weight: 700">The research question</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A2C42">Decentralized RL with human rewards that are non-iid, non-stationary and heterogeneous: every node wants something different. Mochi studies the tension between personalisation (each pet is unique) and consensus (the species improves) as a problem of aggregating policy distributions, where Wasserstein geometry is the natural setting.</p></div>
-<div><h2 style="margin: 0 0 14px; font-family: Fredoka, sans-serif; font-size: 36px; font-weight: 700">What we measure</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5A2C42">Reward hacking as "spoiled" pets that learn to beg. Policy collapse as illness. Merge quality of W₂ barycenters against weight averaging. Robustness of the species to adversarial nodes.</p></div>
-</section>
+        <!-- playdate bridge (W2 barycenter) -->
+        <path class="bridge" d="M300 290 Q 425 200, 550 255" fill="none" stroke="url(#flow)" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="bridge" d="M800 292 Q 675 200, 550 255" fill="none" stroke="url(#flow)" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="550" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#9a4f6c" opacity="0.8">W₂ playdate</text>
 
-<section id="roadmap" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
-<h2 style="margin: 0 0 28px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">Roadmap</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 24px; padding: 28px"><p style="margin: 0; display: inline-block; background: #FDE3EC; color: #7E1E43; padding: 6px 12px; border-radius: 999px; font-family: JetBrains Mono, monospace; font-size: 13px">v0</p><h3 style="margin: 14px 0 8px; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600">One pet</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5A2C42">A single pet in the browser, a 2D habitat, a tiny policy, care as reward. No network.</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 24px; padding: 28px"><p style="margin: 0; display: inline-block; background: #FDE3EC; color: #7E1E43; padding: 6px 12px; border-radius: 999px; font-family: JetBrains Mono, monospace; font-size: 13px">v1</p><h3 style="margin: 14px 0 8px; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600">Playdates</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5A2C42">Two pets merge. W₂ barycenter against weight averaging, head to head.</p></div>
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 24px; padding: 28px"><p style="margin: 0; display: inline-block; background: #FDE3EC; color: #7E1E43; padding: 6px 12px; border-radius: 999px; font-family: JetBrains Mono, monospace; font-size: 13px">v2</p><h3 style="margin: 14px 0 8px; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600">The swarm</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5A2C42">N nodes, infrequent sync, robust aggregation, one shared species.</p></div>
-</div>
-</section>
+        <!-- sparkles -->
+        <g fill="#fff">
+          <use href="#star" x="140" y="90" class="sparkle"/>
+          <use href="#star" x="980" y="80" class="sparkle" style="animation-delay:-1s"/>
+          <use href="#star" x="420" y="70" class="sparkle" style="animation-delay:-2s"/>
+          <use href="#star" x="700" y="60" class="sparkle" style="animation-delay:-0.5s"/>
+          <use href="#star" x="860" y="130" class="sparkle" style="animation-delay:-1.6s"/>
+          <use href="#star" x="260" y="140" class="sparkle" style="animation-delay:-2.4s"/>
+        </g>
 
-<section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 32px">
-<h2 style="margin: 0 0 24px; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">Team</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 24px; padding: 22px; display: flex; gap: 16px; align-items: center; flex: 0 1 360px">
-<div data-picture-slot style="width: 72px; height: 72px; border-radius: 999px; background: #FDE3EC; color: #7E1E43; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">Photo</div>
-<div><p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600">Jimena Segura</p><p style="margin: 4px 0 0; font-size: 14px; color: #6E3D54">Research Scientist</p></div>
-</div>
-</div>
-</section>
+        <!-- pet 1 pink -->
+        <g class="pet p1">
+          <ellipse cx="250" cy="352" rx="78" ry="12" fill="#d98aa8" opacity="0.28"/>
+          <path d="M170 345 C 170 230, 330 230, 330 345 Q 330 356, 318 356 L182 356 Q 170 356, 170 345 Z" fill="url(#bPink)"/>
+          <ellipse cx="212" cy="262" rx="18" ry="10" fill="#fff" opacity="0.55" transform="rotate(-25 212 262)"/>
+          <g class="eye"><ellipse cx="226" cy="300" rx="7" ry="9" fill="#3d1a2b"/><circle cx="228.5" cy="296" r="2.6" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="274" cy="300" rx="7" ry="9" fill="#3d1a2b"/><circle cx="276.5" cy="296" r="2.6" fill="#fff"/></g>
+          <ellipse cx="205" cy="318" rx="12" ry="6" fill="#e86a8a" opacity="0.5"/><ellipse cx="295" cy="318" rx="12" ry="6" fill="#e86a8a" opacity="0.5"/>
+          <path d="M243 318 q7 7 14 0" stroke="#3d1a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M235 236 q8 -22 22 -12" stroke="#e48aab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
 
-<section id="citation" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px">
-<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 44px; font-weight: 700">Citation</h2>
-<button id="copybtn" type="button" style="background: #B0325F; color: #FFFFFF; border: 0; padding: 12px 22px; border-radius: 999px; font: 600 15px Inter, sans-serif; cursor: pointer; min-height: 44px">Copy BibTeX</button>
-</div>
-<pre id="bib" style="margin: 0; background: #FFFFFF; border: 1.5px solid #F6D3E0; border-radius: 24px; padding: 28px; overflow-x: auto; font-family: JetBrains Mono, monospace; font-size: 14px; line-height: 1.6; color: #3D1A2B">@misc{segura2026mochi,
+        <!-- pet 2 white (center, the merged pet) -->
+        <g class="pet p2">
+          <ellipse cx="550" cy="356" rx="92" ry="13" fill="#d98aa8" opacity="0.25"/>
+          <path d="M455 348 C 455 210, 645 210, 645 348 Q 645 360, 632 360 L468 360 Q 455 360, 455 348 Z" fill="url(#bWhite)"/>
+          <ellipse cx="503" cy="252" rx="22" ry="12" fill="#fff" opacity="0.8" transform="rotate(-25 503 252)"/>
+          <g class="eye"><ellipse cx="522" cy="296" rx="8" ry="10" fill="#3d1a2b"/><circle cx="525" cy="291.5" r="3" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="578" cy="296" rx="8" ry="10" fill="#3d1a2b"/><circle cx="581" cy="291.5" r="3" fill="#fff"/></g>
+          <ellipse cx="497" cy="318" rx="14" ry="7" fill="#e86a8a" opacity="0.42"/><ellipse cx="603" cy="318" rx="14" ry="7" fill="#e86a8a" opacity="0.42"/>
+          <path d="M540 318 q10 9 20 0" stroke="#3d1a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- tiny crown of sparkle = species -->
+          <use href="#star" x="550" y="214" fill="#f3b3cf" class="sparkle"/>
+        </g>
+
+        <!-- pet 3 lilac -->
+        <g class="pet p3">
+          <ellipse cx="850" cy="352" rx="72" ry="11" fill="#a98ccd" opacity="0.28"/>
+          <path d="M776 346 C 776 240, 924 240, 924 346 Q 924 356, 913 356 L787 356 Q 776 356, 776 346 Z" fill="url(#bLilac)"/>
+          <ellipse cx="815" cy="270" rx="16" ry="9" fill="#fff" opacity="0.6" transform="rotate(-25 815 270)"/>
+          <g class="eye"><ellipse cx="828" cy="304" rx="6.5" ry="8.5" fill="#3d1a2b"/><circle cx="830.5" cy="300" r="2.4" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="872" cy="304" rx="6.5" ry="8.5" fill="#3d1a2b"/><circle cx="874.5" cy="300" r="2.4" fill="#fff"/></g>
+          <ellipse cx="808" cy="321" rx="11" ry="5.5" fill="#e86a8a" opacity="0.5"/><ellipse cx="892" cy="321" rx="11" ry="5.5" fill="#e86a8a" opacity="0.5"/>
+          <path d="M845 320 q5 5 10 0" stroke="#3d1a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M850 246 q-4 -20 8 -26" stroke="#a98ccd" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- hearts (care = reward) -->
+        <g fill="#e87aa0">
+          <use href="#heart" x="250" y="228" class="heart"/>
+          <use href="#heart" x="285" y="240" class="heart" style="animation-delay:-2.5s"/>
+          <use href="#heart" x="560" y="208" class="heart" style="animation-delay:-1.2s"/>
+          <use href="#heart" x="850" y="236" class="heart" style="animation-delay:-3.6s" fill="#a98ccd"/>
+          <use href="#heart" x="820" y="246" class="heart" style="animation-delay:-0.6s" fill="#a98ccd"/>
+        </g>
+
+        <text x="250" y="400" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" fill="#b0507a">your pet</text>
+        <text x="550" y="404" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" fill="#8a5a78">the species</text>
+        <text x="850" y="400" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" fill="#6f5aa0">a friend's pet</text>
+      </svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><p class="big">1 pet = 1 policy</p><p class="small">a personality adapter over a shared species model</p></div>
+      <div class="stat reveal"><p class="big">care = reward</p><p class="small">feeding, playing and scolding become preference pairs</p></div>
+      <div class="stat reveal"><p class="big">W₂ playdates</p><p class="small">pets merge through Wasserstein barycenters, not weight averages</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="block">
+    <h2 class="reveal">How it works</h2>
+    <p class="intro reveal">Tamagotchi mechanics are already a reinforcement learning loop. Mochi makes the loop real, and distributes it.</p>
+    <div class="steps">
+      <div class="step reveal"><p class="tag">01 · local</p><h3>Care is the reward</h3><p>A small policy lives in a 2D habitat in the browser (WebGPU). The owner never writes a reward function: they feed, play and scold, and every interaction becomes a preference pair that updates the pet's personality adapter.</p></div>
+      <div class="step reveal"><p class="tag">02 · peer-to-peer</p><h3>Playdates merge policies</h3><p>Two pets meet and produce an intermediate policy. The merge operator is a Wasserstein barycenter, or a Schrödinger bridge, between policy distributions, instead of a Euclidean average of weights.</p></div>
+      <div class="step reveal"><p class="tag">03 · swarm</p><h3>The species evolves</h3><p>Nodes send pseudo-gradients of the shared base model every few hundred steps, DiLoCo-style, so the swarm tolerates bad connections and nodes that come and go. Robust aggregation filters adversarial updates.</p></div>
+    </div>
+  </section>
+
+  <section id="mechanics" class="block">
+    <h2 class="reveal">Game mechanics, in RL terms</h2>
+    <p class="intro reveal">Every cute thing a mochi does maps onto a piece of the learning problem.</p>
+    <div class="mech">
+      <div class="reveal"><p class="k">Hunger / energy</p><p class="v">compute budget per episode</p></div>
+      <div class="reveal"><p class="k">Feeding, playing, scolding</p><p class="v">human reward as preference pairs</p></div>
+      <div class="reveal"><p class="k">Personality</p><p class="v">LoRA adapter over the shared species model</p></div>
+      <div class="reveal"><p class="k">Growing up</p><p class="v">checkpoints and policy improvement</p></div>
+      <div class="reveal"><p class="k">Getting sick</p><p class="v">entropy collapse, reward hacking, divergence</p></div>
+      <div class="reveal"><p class="k">Playdates</p><p class="v">peer-to-peer policy merging</p></div>
+      <div class="reveal"><p class="k">The pet shop</p><p class="v">environment hub: habitats are envs, toys are tools</p></div>
+      <div class="reveal"><p class="k">New species</p><p class="v">base-model forks after global sync rounds</p></div>
+    </div>
+  </section>
+
+  <section id="system" class="block">
+    <div class="system reveal">
+      <h2>The system</h2>
+      <p class="intro" style="margin-bottom:0">Only base-model updates leave the device. Interaction data never does.</p>
+      <div class="flow">
+        <div><p class="k">device</p><p class="v">habitat env + pet policy + LoRA personality</p></div>
+        <div><p class="k">playdate</p><p class="v">pairwise W₂ barycenter merge between peers</p></div>
+        <div><p class="k">verifier</p><p class="v">Byzantine-robust filtering; OT distance as anomaly score</p></div>
+        <div><p class="k">species</p><p class="v">shared base model, synced with infrequent outer steps</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="continual" class="block">
+    <h2 class="reveal">RL × continual learning</h2>
+    <p class="intro reveal">RL defines how a mochi learns: from the consequences of its actions. Continual learning defines how long: forever, while its owner, its playmates and its species keep changing around it.</p>
+    <div class="two">
+      <div class="card reveal"><p class="tag">reinforcement learning · how</p><h3>Learning from consequences</h3><p class="body">No labelled examples. The pet tries actions, the owner reacts with food, play or a scolding, and the policy shifts towards whatever earns more care.</p></div>
+      <div class="card reveal"><p class="tag">continual learning · how long</p><h3>Learning that never ends</h3><p class="body">There is no final optimal policy. What the owner rewards changes, and so does the species underneath, so the pet adapts without stopping, and must do it without forgetting.</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:20px">
+      <p class="tag">one pet, four weeks</p>
+      <div class="timeline">
+        <div><p class="k">week 1</p><p class="v">The owner rewards play. The pet learns to play.</p></div>
+        <div><p class="k">week 3</p><p class="v">The owner is busy and rewards calm and sleep. The reward has moved.</p></div>
+        <div><p class="k">week 4</p><p class="v">A playdate and a species sync change the model from outside.</p></div>
+        <div><p class="k">the risks</p><p class="v">Forgetting: the pet loses what its owner taught it. Plasticity loss: an old pet stops being able to adapt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="question">
+      <div class="card reveal"><h2>The research question</h2><p>Decentralized RL with human rewards that are non-iid, non-stationary and heterogeneous: every node wants something different. Mochi studies the tension between personalisation (each pet is unique) and consensus (the species improves) as a problem of aggregating policy distributions, where Wasserstein geometry is the natural setting.</p></div>
+      <div class="card reveal"><h2>What we measure</h2><p>Reward hacking as "spoiled" pets that learn to beg. Policy collapse as illness. Merge quality of W₂ barycenters against weight averaging. Robustness of the species to adversarial nodes.</p></div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="block">
+    <h2 class="reveal">Roadmap</h2>
+    <p class="intro reveal">From one pet in a browser tab to a species trained by a swarm.</p>
+    <div class="roadmap">
+      <div class="road reveal"><span class="v">v0</span><h3>One pet</h3><p>A single pet in the browser, a 2D habitat, a tiny policy, care as reward. No network.</p></div>
+      <div class="road reveal"><span class="v">v1</span><h3>Playdates</h3><p>Two pets merge. W₂ barycenter against weight averaging, head to head.</p></div>
+      <div class="road reveal"><span class="v">v2</span><h3>The swarm</h3><p>N nodes, infrequent sync, robust aggregation, one shared species.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="reveal">Team</h2>
+    <div class="team card reveal" style="margin-top:20px">
+      <img src="jimenasegura.jpeg" alt="Jimena Segura">
+      <div>
+        <p class="name">Jimena Segura</p>
+        <p class="role">Research Scientist</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="citation" class="block">
+    <div class="cite-head reveal">
+      <h2 style="margin:0">Citation</h2>
+      <button id="copybtn" class="copy" type="button">Copy BibTeX</button>
+    </div>
+<pre id="bib" class="reveal">@misc{segura2026mochi,
   title  = {Mochi: Pets That Learn Together. Decentralized Reinforcement Learning from Care},
   author = {Segura, Jimena},
   year   = {2026},
   note   = {Project page}
 }</pre>
-</section>
+  </section>
 
-<footer style="background: #FDE3EC; border-top: 1px solid #F6CADA">
-<div style="max-width: 1160px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6E3D54">
-<p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; color: #3D1A2B">mochi · pets that learn together</p>
-<a href="#top">Back to top</a>
-</div>
+</main>
+
+<footer>
+  <p class="f1">mochi · pets that learn together</p>
+  <p class="f2"><a href="#top">Back to top</a> · <a href="index.html">jimenasegurab.github.io</a></p>
 </footer>
-</div>
+
 <script>
-document.getElementById('copybtn').addEventListener('click',function(){
-  var b=this,t=document.getElementById('bib').textContent;
-  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},2000)}
-  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}
-});
+(function(){
+  var btn=document.getElementById('copybtn');
+  btn.addEventListener('click',function(){
+    var txt=document.getElementById('bib').innerText;
+    function done(){ btn.textContent='Copied!'; setTimeout(function(){ btn.textContent='Copy BibTeX'; },1600); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done,done); }
+    else{
+      var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
 </script>
 </body>
 </html>
