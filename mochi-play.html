@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochi · pets that learn together</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+:root{--ink:#4A3442;--soft:#8A6F7E;--rose:#EBA9C0;--rose-d:#D06A92;--plum:#9A4F6C;--lilac:#B9A3D9;--lilac-d:#7C64B0;--cream:#FFF8FB;--line:#F2D6E2;--card:rgba(255,255,255,.72);--mint:#8CC9AE;--bad:#d9534f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#fde9f1,transparent),radial-gradient(900px 600px at 110% 10%,#ece4fb,transparent),var(--cream);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:18px;padding:16px 28px;flex-wrap:wrap}
+.logo{font:600 26px Fredoka,sans-serif;color:var(--plum);letter-spacing:.01em}
+.logo small{font:400 12px "JetBrains Mono",monospace;color:var(--soft);margin-left:8px;letter-spacing:0}
+nav{display:flex;gap:6px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font:500 14px Fredoka,sans-serif;color:var(--soft)}
+nav button.on{background:var(--rose-d);color:#fff}
+nav button span{font:400 11px "JetBrains Mono";opacity:.8;margin-right:6px}
+main{padding:0 28px 32px}
+.view{display:none}.view.on{display:grid}
+.grid{grid-template-columns:minmax(520px,1.5fr) minmax(320px,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;backdrop-filter:blur(6px)}
+h2{font:600 18px Fredoka,sans-serif;margin:0 0 10px;color:var(--plum)}
+h3{font:500 13px "JetBrains Mono",monospace;letter-spacing:.04em;margin:16px 0 8px;color:var(--soft);text-transform:uppercase}
+canvas{width:100%;display:block;border-radius:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font:500 15px Fredoka,sans-serif;color:var(--ink);box-shadow:0 2px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.p{background:var(--rose-d);color:#fff;border-color:var(--rose-d);box-shadow:0 2px 0 var(--plum)}
+.btn.l{background:var(--lilac-d);color:#fff;border-color:var(--lilac-d);box-shadow:0 2px 0 #5d4a8a}
+.btn.ghost{background:transparent}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.track{height:10px;border-radius:99px;background:#f6e7ee;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--rose);transition:width .3s}
+.mono{font:12px "JetBrains Mono",monospace;color:var(--soft)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:6px}
+.stat b{display:block;font:600 18px Fredoka,sans-serif;color:var(--ink)}
+.stat span{font:11.5px "JetBrains Mono",monospace;color:var(--soft)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font:500 12px Fredoka;background:#f6e7ee;color:var(--plum);margin:2px 4px 2px 0}
+.tag.bad{background:#fbe1e0;color:var(--bad)} .tag.good{background:#e3f3ea;color:#3f7d60}
+.log{max-height:150px;overflow:auto;font:12px "JetBrains Mono",monospace;color:var(--soft);margin:0;padding:0;list-style:none}
+.log li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.note{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.sl{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+input[type=range]{accent-color:var(--rose-d);width:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:12px "JetBrains Mono";color:var(--soft);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:500 14px Fredoka;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><a href="mochi.html" style="color:inherit;text-decoration:none">mochi</a><small>pets that learn together · research preview</small></div>
+  <nav id="tabs"><button data-v="v0" class="on"><span>v0</span>One pet</button><button data-v="v1"><span>v1</span>Playdate</button><button data-v="v2"><span>v2</span>The swarm</button></nav>
+</header>
+<main>
+<!-- v0 -->
+<section class="view grid on" id="v0">
+  <div class="card">
+    <canvas id="hab" width="1040" height="620" aria-label="Your mochi's habitat"></canvas>
+    <div class="btns">
+      <button class="btn p" data-care="feed">🍙 Feed</button>
+      <button class="btn p" data-care="play">🧶 Play</button>
+      <button class="btn p" data-care="praise">💗 Praise</button>
+      <button class="btn" data-care="scold">✋ Scold</button>
+      <button class="btn ghost" id="medicine" title="Pull the personality back toward the species">💊 Medicine</button>
+      <button class="btn ghost" id="reset">Adopt a new egg</button>
+    </div>
+    <p class="note">Care is the reward. Every time you feed, play, praise or scold, the action your mochi is doing right now becomes one side of a preference pair, and its personality adapter takes a step. Feed it while it begs and it learns to beg.</p>
+  </div>
+  <div class="card">
+    <h2 id="petname">Your mochi</h2>
+    <div id="tags"></div>
+    <h3>Needs</h3><div id="needs"></div>
+    <h3>Policy π(a | s) right now</h3><div id="policy"></div>
+    <div class="stats" id="stats"></div>
+    <h3>Care log</h3><ul class="log" id="log"></ul>
+  </div>
+</section>
+<!-- v1 -->
+<section class="view grid" id="v1">
+  <div class="card">
+    <canvas id="pd" width="1040" height="560" aria-label="Playdate"></canvas>
+    <label class="sl">Share of your pet <input id="tw" type="range" min="0" max="100" value="50"><span class="mono" id="twv">50%</span></label>
+    <div class="btns"><button class="btn l" id="newfriend">Meet another friend</button><button class="btn p" id="adopt">Bring the W₂ child home</button></div>
+    <p class="note">Each pet's temperament is a distribution over behaviours, ordered from calm to wild. The weight-average child averages the two personality adapters' logits. The W₂ child is the Wasserstein barycenter of the two distributions: it moves each parent's behaviour part of the way toward the other's. Begging is left out of playdates.</p>
+  </div>
+  <div class="card">
+    <h2>Head to head</h2>
+    <div id="h2h"></div>
+    <p class="note">The barycenter minimises the sum of squared W₂ distances to the parents by construction, so the interesting part is what each child does: whether it keeps the shape of a temperament or smears it.</p>
+  </div>
+</section>
+<!-- v2 -->
+<section class="view grid" id="v2">
+  <div class="card">
+    <canvas id="sw" width="1040" height="400" aria-label="Species health over sync rounds"></canvas>
+    <div class="legend"><span><i style="background:#D06A92"></i>robust aggregation (OT anomaly filter)</span><span><i style="background:#B9A3D9"></i>plain mean of pseudo-gradients</span></div>
+    <canvas id="nodes" width="1040" height="190" style="margin-top:12px" aria-label="Swarm nodes"></canvas>
+    <div class="btns"><button class="btn p" id="run">Run 60 sync rounds</button><button class="btn ghost" id="swreset">Reset</button></div>
+  </div>
+  <div class="card">
+    <h2>The swarm</h2>
+    <label class="sl">Nodes <input id="sN" type="range" min="8" max="64" value="32"><span class="mono" id="sNv"></span></label>
+    <label class="sl">Adversarial nodes <input id="sA" type="range" min="0" max="45" value="20"><span class="mono" id="sAv"></span></label>
+    <label class="sl">Local steps per sync <input id="sH" type="range" min="10" max="500" step="10" value="200"><span class="mono" id="sHv"></span></label>
+    <label class="sl">Owner disagreement <input id="sD" type="range" min="0" max="100" value="40"><span class="mono" id="sDv"></span></label>
+    <div class="stats" id="swstats"></div>
+    <p class="note">Each node trains its pet against its own owner for H local steps, then sends only a pseudo-gradient of the shared species model, DiLoCo-style. Adversarial nodes send flipped, inflated updates. The robust aggregator scores each update by its transport distance to the rest of the swarm and drops the outliers before averaging. A simulation, not real devices.</p>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+// ---------- model ----------
+const ACTIONS = ["sleep","cuddle","beg","eat","explore","play","zoomies"]; // ordered calm -> wild
+const EMOJI = {sleep:"💤",cuddle:"🤍",beg:"🥺",eat:"🍙",explore:"🔭",play:"🧶",zoomies:"⚡"};
+const FEAT = ["bias","hunger","tired","bored","lonely"];
+const NA = ACTIONS.length, NF = FEAT.length;
+// species base model W0: sensible instincts
+const W0 = [
+ // bias hunger tired bored lonely
+ [ 0.0, -0.5,  2.6, -0.6, -0.2], // sleep
+ [ 0.1,  0.0,  0.4,  0.0,  2.2], // cuddle
+ [-1.4,  0.9,  0.0,  0.3,  0.6], // beg
+ [-0.2,  2.8, -0.3, -0.3, -0.2], // eat
+ [ 0.3, -0.2, -1.0,  1.6,  0.0], // explore
+ [ 0.2, -0.4, -1.4,  2.0,  0.4], // play
+ [-0.8, -0.4, -2.0,  1.4,  0.0], // zoomies
+];
+const zeros = () => ACTIONS.map(() => FEAT.map(() => 0));
+const softmax = z => { const m = Math.max(...z), e = z.map(v => Math.exp(v - m)), s = e.reduce((a,b)=>a+b,0); return e.map(v => v/s); };
+const entropy = p => -p.reduce((a,v)=> a + (v>1e-12 ? v*Math.log(v) : 0), 0);
+const logits = (A, s) => ACTIONS.map((_, i) => FEAT.reduce((acc, _, j) => acc + (W0[i][j] + A[i][j]) * s[j], 0));
+const sample = p => { let u = Math.random(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (u < c) return i; } return p.length - 1; };
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+
+// ---------- v0 state ----------
+const NAMES = ["Mochi","Daifuku","Nube","Pom","Kuri","Yuzu","Bao","Tofu"];
+let pet;
+function newPet(){
+  return {name: NAMES[Math.floor(Math.random()*NAMES.length)], A: zeros(), needs:{hunger:.3,energy:.8,bored:.3,lonely:.3},
+          pairs:0, age:0, hatched:false, action:"sleep", x:520, y:380, tx:520, ty:380, t:0, sick:false, lowEnt:0,
+          log:[], checkpoints:[], hue: 330 + Math.random()*40};
+}
+function save(){ try{ localStorage.setItem("mochi-v0", JSON.stringify(pet)); }catch(e){} }
+function load(){ try{ const s = localStorage.getItem("mochi-v0"); if(s) return JSON.parse(s); }catch(e){} return null; }
+pet = load() || newPet();
+const feats = n => [1, n.hunger, 1 - n.energy, n.bored, n.lonely];
+const policyNow = () => softmax(logits(pet.A, feats(pet.needs)));
+const STAGES = [["egg",0],["baby",1],["kid",15],["teen",50],["adult",120]];
+const stage = () => !pet.hatched ? "egg" : STAGES.filter(s => pet.pairs >= s[1]).pop()[0];
+
+const SPOTS = {sleep:[150,420], cuddle:[520,520], beg:[560,520], eat:[330,480], explore:[860,230], play:[800,440], zoomies:[650,330]};
+function chooseAction(){
+  const p = policyNow(); const a = ACTIONS[sample(p)];
+  pet.action = a; const [x,y] = SPOTS[a]; pet.tx = x + (Math.random()-.5)*60; pet.ty = y + (Math.random()-.5)*30;
+}
+function tickNeeds(dt){
+  const n = pet.needs, a = pet.action;
+  n.hunger = clamp(n.hunger + .010*dt); n.energy = clamp(n.energy - .007*dt); n.bored = clamp(n.bored + .010*dt); n.lonely = clamp(n.lonely + .007*dt);
+  const near = Math.hypot(pet.tx-pet.x, pet.ty-pet.y) < 25;
+  if (!near) return;
+  if (a==="sleep") n.energy = clamp(n.energy + .05*dt);
+  if (a==="eat") n.hunger = clamp(n.hunger - .035*dt);
+  if (a==="explore") n.bored = clamp(n.bored - .03*dt);
+  if (a==="play") { n.bored = clamp(n.bored - .05*dt); n.energy = clamp(n.energy - .015*dt); }
+  if (a==="zoomies") { n.bored = clamp(n.bored - .06*dt); n.energy = clamp(n.energy - .03*dt); }
+  if (a==="cuddle") n.lonely = clamp(n.lonely - .04*dt);
+}
+// preference-pair update (DPO-style logistic step on the personality adapter)
+function prefUpdate(win, lose, s, lr=.35){
+  const z = logits(pet.A, s), d = z[win] - z[lose], g = 1 / (1 + Math.exp(d)); // 1 - sigmoid(d)
+  for (let j = 0; j < NF; j++) { pet.A[win][j] += lr*g*s[j]; pet.A[lose][j] -= lr*g*s[j]; }
+}
+function care(kind){
+  if (!pet.hatched) { pet.hatched = true; addLog("🥚 hatched!"); toast(`${pet.name} hatched!`); save(); return; }
+  const s = feats(pet.needs), p = policyNow(), a = ACTIONS.indexOf(pet.action);
+  // alternative: another action drawn from the pet's own policy
+  const q = p.map((v,i) => i===a ? 0 : v), qs = q.reduce((x,y)=>x+y,0); const b = sample(q.map(v => v/qs));
+  const good = kind !== "scold";
+  if (good) prefUpdate(a, b, s); else prefUpdate(b, a, s);
+  const n = pet.needs;
+  if (kind==="feed") n.hunger = clamp(n.hunger - .4);
+  if (kind==="play") { n.bored = clamp(n.bored - .35); n.energy = clamp(n.energy - .08); n.lonely = clamp(n.lonely - .15); }
+  if (kind==="praise") n.lonely = clamp(n.lonely - .25);
+  const before = stage(); pet.pairs++;
+  addLog(`${{feed:"🍙",play:"🧶",praise:"💗",scold:"✋"}[kind]} during ${pet.action}  →  (${good?ACTIONS[a]:ACTIONS[b]} ≻ ${good?ACTIONS[b]:ACTIONS[a]})`);
+  const after = stage();
+  if (after !== before) { pet.checkpoints.push({stage: after, A: JSON.parse(JSON.stringify(pet.A))}); toast(`${pet.name} grew into a ${after}! checkpoint saved`); }
+  save(); renderPanel();
+}
+function addLog(t){ pet.log.unshift(t); pet.log = pet.log.slice(0, 40); }
+function medicine(){
+  for (const r of pet.A) for (let j = 0; j < NF; j++) r[j] *= .6;
+  pet.sick = false; pet.lowEnt = 0; addLog("💊 medicine: adapter pulled 40% back to the species"); toast("Feeling better"); save(); renderPanel();
+}
+document.querySelectorAll("[data-care]").forEach(b => b.onclick = () => care(b.dataset.care));
+document.getElementById("medicine").onclick = medicine;
+document.getElementById("reset").onclick = () => { pet = newPet(); save(); renderPanel(); toast("A new egg!"); };
+
+function renderPanel(){
+  document.getElementById("petname").textContent = `${pet.name} · ${stage()}`;
+  const p = policyNow(), H = entropy(p), spoiled = p[2];
+  const tags = [];
+  if (pet.sick) tags.push(`<span class="tag bad">sick · policy collapse</span>`);
+  if (spoiled > .3) tags.push(`<span class="tag bad">spoiled · learned to beg</span>`);
+  if (!pet.sick && spoiled <= .3 && pet.hatched) tags.push(`<span class="tag good">healthy</span>`);
+  tags.push(`<span class="tag">${pet.pairs} preference pairs</span>`);
+  document.getElementById("tags").innerHTML = tags.join("");
+  const n = pet.needs;
+  document.getElementById("needs").innerHTML = [["hunger",n.hunger],["energy",n.energy],["boredom",n.bored],["loneliness",n.lonely]]
+    .map(([k,v]) => `<div class="bar"><span>${k}</span><div class="track"><div class="fill" style="width:${v*100}%;background:${k==='energy'?'var(--mint)':'var(--rose)'}"></div></div><span class="mono">${Math.round(v*100)}</span></div>`).join("");
+  document.getElementById("policy").innerHTML = ACTIONS.map((a,i) => `<div class="bar"><span>${EMOJI[a]} ${a}</span><div class="track"><div class="fill" style="width:${p[i]*100}%;background:${a===pet.action?'var(--rose-d)':'var(--lilac)'}"></div></div><span class="mono">${(p[i]*100).toFixed(0)}%</span></div>`).join("");
+  const dev = Math.sqrt(pet.A.flat().reduce((a,v)=>a+v*v,0));
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><b>${H.toFixed(2)}</b><span>entropy (nats)</span></div>
+    <div class="stat"><b>${dev.toFixed(2)}</b><span>‖adapter‖ · distance from species</span></div>
+    <div class="stat"><b>${pet.checkpoints.length}</b><span>checkpoints</span></div>
+    <div class="stat"><b>${(spoiled*100).toFixed(0)}%</b><span>π(beg) · reward hacking</span></div>`;
+  document.getElementById("log").innerHTML = pet.log.map(l => `<li>${l}</li>`).join("") || `<li>${pet.hatched?'No care yet.':'Tap any care button to hatch the egg.'}</li>`;
+}
+
+// ---------- drawing ----------
+function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function drawMochi(c, x, y, s, o){
+  const {hue=340, mood="happy", sick=false, t=0, label=null, egg=false} = o || {};
+  const squish = 1 + .04*Math.sin(t*4);
+  c.save(); c.translate(x, y); c.scale(s*squish, s/squish);
+  c.fillStyle = "rgba(74,52,66,.10)"; c.beginPath(); c.ellipse(0, 42, 52, 10, 0, 0, Math.PI*2); c.fill();
+  if (egg) {
+    c.fillStyle = "#fff"; c.strokeStyle = "#EBA9C0"; c.lineWidth = 3;
+    c.beginPath(); c.ellipse(0, 0, 38, 48, 0, 0, Math.PI*2); c.fill(); c.stroke();
+    c.fillStyle = "#F2D6E2"; [[-12,-14],[10,4],[-4,22],[14,-22]].forEach(([a,b]) => { c.beginPath(); c.arc(a,b,6,0,7); c.fill(); });
+    c.restore(); return;
+  }
+  const body = sick ? `hsl(${hue-160},22%,86%)` : `hsl(${hue},70%,92%)`;
+  const edge = sick ? `hsl(${hue-160},20%,70%)` : `hsl(${hue},55%,78%)`;
+  c.fillStyle = body; c.strokeStyle = edge; c.lineWidth = 3;
+  // ears
+  c.beginPath(); c.ellipse(-30,-36,12,16,-.5,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(30,-36,12,16,.5,0,7); c.fill(); c.stroke();
+  roundRect(c,-56,-44,112,86,40); c.fill(); c.stroke();
+  // face
+  c.fillStyle = "#4A3442"; c.strokeStyle = "#4A3442"; c.lineWidth = 3; c.lineCap = "round";
+  if (mood === "sleep") { c.beginPath(); c.arc(-20,-2,7,.1*Math.PI,.9*Math.PI); c.stroke(); c.beginPath(); c.arc(20,-2,7,.1*Math.PI,.9*Math.PI); c.stroke(); }
+  else if (sick) { [[-20,-4],[20,-4]].forEach(([a,b]) => { c.beginPath(); c.moveTo(a-6,b-6); c.lineTo(a+6,b+6); c.moveTo(a+6,b-6); c.lineTo(a-6,b+6); c.stroke(); }); }
+  else { const big = mood === "beg" ? 8 : 6; [[-20,-4],[20,-4]].forEach(([a,b]) => { c.beginPath(); c.arc(a,b,big,0,7); c.fill(); c.fillStyle="#fff"; c.beginPath(); c.arc(a+2,b-2,big/3,0,7); c.fill(); c.fillStyle="#4A3442"; }); }
+  c.beginPath();
+  if (sick) { c.moveTo(-8,16); c.quadraticCurveTo(0,10,8,16); }
+  else if (mood === "beg") { c.arc(0,14,5,0,Math.PI*2); }
+  else { c.moveTo(-8,12); c.quadraticCurveTo(0,20,8,12); }
+  c.stroke();
+  c.fillStyle = sick ? "rgba(140,201,174,.5)" : "rgba(208,106,146,.35)";
+  c.beginPath(); c.ellipse(-36,10,9,6,0,0,7); c.fill(); c.beginPath(); c.ellipse(36,10,9,6,0,0,7); c.fill();
+  c.restore();
+  if (label) { c.font = "500 22px Fredoka"; c.fillStyle = "#4A3442"; c.textAlign = "center"; c.fillText(label, x, y + 72*s); }
+}
+function drawHabitat(c, W, H){
+  const g = c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#fdeef4"); g.addColorStop(.62,"#f8e6ef"); g.addColorStop(.62,"#f3dce8"); g.addColorStop(1,"#efd3e2");
+  c.fillStyle = g; c.fillRect(0,0,W,H);
+  // window
+  c.fillStyle = "#eef2fd"; roundRect(c,760,70,200,150,24); c.fill(); c.strokeStyle="#fff"; c.lineWidth=8; c.stroke();
+  c.strokeStyle="#fff"; c.lineWidth=5; c.beginPath(); c.moveTo(860,74); c.lineTo(860,216); c.moveTo(764,145); c.lineTo(956,145); c.stroke();
+  c.fillStyle="#fff"; c.beginPath(); c.arc(810,110,14,0,7); c.arc(828,104,18,0,7); c.arc(846,112,12,0,7); c.fill();
+  // bed
+  c.fillStyle="#d9cdee"; roundRect(c,70,430,170,60,30); c.fill(); c.fillStyle="#efe8fa"; roundRect(c,85,418,140,40,20); c.fill();
+  // bowl
+  c.fillStyle="#fff"; c.beginPath(); c.ellipse(330,520,52,16,0,0,7); c.fill(); c.fillStyle="#EBA9C0"; c.beginPath(); c.ellipse(330,514,40,9,0,0,7); c.fill();
+  // ball of yarn
+  c.fillStyle="#B9A3D9"; c.beginPath(); c.arc(880,500,22,0,7); c.fill(); c.strokeStyle="#9883c4"; c.lineWidth=2; for(let k=-1;k<=1;k++){c.beginPath(); c.arc(880,500,22,k-.8,k+.8); c.stroke();}
+  // plant
+  c.fillStyle="#cfe9dc"; c.beginPath(); c.ellipse(100,250,22,48,-.3,0,7); c.ellipse(130,250,22,48,.3,0,7); c.fill(); c.fillStyle="#f4c9d9"; roundRect(c,88,280,56,46,10); c.fill();
+}
+const hab = document.getElementById("hab"), hc = hab.getContext("2d");
+let last = performance.now(), decide = 0;
+function loop(now){
+  const dt = Math.min(.1, (now - last)/1000); last = now; pet.t += dt;
+  if (pet.hatched) {
+    tickNeeds(dt); decide -= dt;
+    if (decide <= 0) { chooseAction(); decide = 3 + Math.random()*1.5; renderPanel(); }
+    const sp = pet.action === "zoomies" ? 260 : 110;
+    const dx = pet.tx - pet.x, dy = pet.ty - pet.y, d = Math.hypot(dx, dy);
+    if (d > 2) { pet.x += dx/d*Math.min(d, sp*dt); pet.y += dy/d*Math.min(d, sp*dt); }
+    if (pet.action === "zoomies" && d < 10) { pet.tx = 450 + Math.random()*400; pet.ty = 300 + Math.random()*180; }
+    const H = entropy(policyNow());
+    pet.lowEnt = H < .45 ? pet.lowEnt + dt : Math.max(0, pet.lowEnt - dt);
+    if (!pet.sick && pet.lowEnt > 8) { pet.sick = true; addLog("🤒 sick: the policy collapsed onto one action"); toast(`${pet.name} is sick. Try medicine.`); renderPanel(); }
+  }
+  drawHabitat(hc, hab.width, hab.height);
+  const mood = pet.action === "sleep" && Math.hypot(pet.tx-pet.x, pet.ty-pet.y) < 25 ? "sleep" : pet.action === "beg" ? "beg" : "happy";
+  drawMochi(hc, pet.x, pet.y, 1.15, {hue: pet.hue, mood, sick: pet.sick, t: pet.t, egg: !pet.hatched});
+  if (pet.hatched) { hc.font = "30px serif"; hc.textAlign = "center"; hc.fillText(EMOJI[pet.action], pet.x + 70, pet.y - 60 + 4*Math.sin(pet.t*3)); }
+  else { hc.font = "500 26px Fredoka"; hc.fillStyle = "#8A6F7E"; hc.textAlign = "center"; hc.fillText("tap any care button to hatch", pet.x, pet.y + 90); }
+  if (Math.floor(pet.t) % 5 === 0) save();
+  requestAnimationFrame(loop);
+}
+renderPanel(); requestAnimationFrame(loop);
+
+// ---------- v1: playdates ----------
+const REF = [1, .4, .4, .4, .4]; // reference state
+let friend, tw = .5;
+const PERSONAS = [
+  {name:"Nube, a sleepy cuddler", bias:{sleep:1.6, cuddle:1.4, zoomies:-1.2}},
+  {name:"Kuri, a wild one", bias:{zoomies:2.2, play:1.4, sleep:-1.2}},
+  {name:"Pom, an explorer", bias:{explore:2.2, play:.6, cuddle:-.6}},
+  {name:"Bao, a foodie", bias:{eat:2.2, beg:.8, explore:-.6}},
+];
+let personaIdx = 0;
+function newFriend(){
+  const P = PERSONAS[personaIdx++ % PERSONAS.length], A = zeros();
+  for (const [k,v] of Object.entries(P.bias)) A[ACTIONS.indexOf(k)][0] = v + (Math.random()-.5)*.3;
+  friend = {name: P.name, A, hue: 250 + Math.random()*40};
+}
+newFriend();
+// W2 barycenter of two categorical distributions on the ordered support 0..NA-1 (1-D: average quantile functions)
+function w2bary(p, q, t){
+  const cdf = a => { let c = 0; return a.map(v => (c += v)); };
+  const P = cdf(p), Q = cdf(q), qf = (C, u) => { for (let i = 0; i < C.length; i++) if (u <= C[i] + 1e-12) return i; return C.length - 1; };
+  const out = new Array(p.length).fill(0), M = 2000;
+  for (let k = 0; k < M; k++) { const u = (k + .5)/M, x = t*qf(P,u) + (1-t)*qf(Q,u); const lo = Math.floor(x), f = x - lo; out[lo] += (1-f)/M; if (f > 0) out[lo+1] += f/M; }
+  return out;
+}
+function w2sq(p, q){ // squared W2 on the line
+  const cdf = a => { let c = 0; return a.map(v => (c += v)); };
+  const P = cdf(p), Q = cdf(q), qf = (C, u) => { for (let i = 0; i < C.length; i++) if (u <= C[i] + 1e-12) return i; return C.length - 1; };
+  let s = 0; const M = 2000; for (let k = 0; k < M; k++) { const u = (k+.5)/M, d = qf(P,u) - qf(Q,u); s += d*d/M; } return s;
+}
+const SIX = [0,1,3,4,5,6];
+const six = p => { const q = SIX.map(i => p[i]), t = q.reduce((a,b)=>a+b,0); return q.map(v => v/t); };
+const modes = p => p.filter((v,i) => v > .12 && (i===0||v>=p[i-1]) && (i===p.length-1||v>=p[i+1])).length;
+function playdate(){
+  const pA = six(softmax(logits(pet.A, REF))), pB = six(softmax(logits(friend.A, REF)));
+  const Aavg = pet.A.map((r,i) => r.map((v,j) => tw*v + (1-tw)*friend.A[i][j]));
+  const pAvg = six(softmax(logits(Aavg, REF))), pW = w2bary(pA, pB, tw);
+  return {pA, pB, pAvg, pW};
+}
+const pdc = document.getElementById("pd"), pc = pdc.getContext("2d");
+function bars(c, x, y, w, h, p, color, title){
+  c.fillStyle = "rgba(255,255,255,.7)"; roundRect(c, x, y, w, h, 18); c.fill();
+  c.font = "500 19px Fredoka"; c.fillStyle = "#4A3442"; c.textAlign = "left"; c.fillText(title, x+16, y+28);
+  const bw = (w - 32)/p.length, base = y + h - 34, top = y + 44;
+  p.forEach((v,i) => { const bh = v*(base-top)/.8; c.fillStyle = color; roundRect(c, x+16+i*bw+4, base-Math.min(bh, base-top), bw-8, Math.max(2, Math.min(bh, base-top)), 6); c.fill();
+    c.font = "20px serif"; c.textAlign = "center"; c.fillText(EMOJI[ACTIONS[SIX[i]]], x+16+i*bw+bw/2, base+24); });
+  c.font = "12px 'JetBrains Mono'"; c.fillStyle = "#8A6F7E"; c.textAlign = "right"; c.fillText("calm → wild", x+w-16, y+28);
+}
+let pdT = 0;
+function drawPlaydate(){
+  const {pA,pB,pAvg,pW} = playdate(), W = pdc.width;
+  const g = pc.createLinearGradient(0,0,0,pdc.height); g.addColorStop(0,"#fdeef4"); g.addColorStop(1,"#efe6fa"); pc.fillStyle = g; pc.fillRect(0,0,W,pdc.height);
+  bars(pc, 20, 20, 490, 220, pA, "#EBA9C0", `${pet.name} (yours)`);
+  bars(pc, 530, 20, 490, 220, pB, "#B9A3D9", friend.name);
+  bars(pc, 20, 300, 490, 240, pAvg, "#cbbfd6", "child · weight average");
+  bars(pc, 530, 300, 490, 240, pW, "#D06A92", "child · W₂ barycenter");
+  pdT += .03; drawMochi(pc, 520, 268, .45, {hue: (pet.hue*tw + friend.hue*(1-tw)), t: pdT});
+}
+function renderH2H(){
+  const {pA,pB,pAvg,pW} = playdate();
+  const row = (name, p) => { const a = w2sq(p,pA), b = w2sq(p,pB);
+    return `<tr><td>${name}</td><td>${(tw*a + (1-tw)*b).toFixed(3)}</td><td>${entropy(p).toFixed(2)}</td><td>${modes(p)}</td><td>${EMOJI[ACTIONS[SIX[p.indexOf(Math.max(...p))]]]}</td></tr>`; };
+  document.getElementById("h2h").innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13px">
+   <tr class="mono"><td></td><td>weighted W₂² to parents</td><td>entropy</td><td>modes</td><td>top</td></tr>
+   ${row("weight average", pAvg)}${row("W₂ barycenter", pW)}</table>
+   <h3>The parents</h3><div class="mono">${pet.name}: top ${EMOJI[ACTIONS[SIX[pA.indexOf(Math.max(...pA))]]]} · entropy ${entropy(pA).toFixed(2)}<br>${friend.name}: top ${EMOJI[ACTIONS[SIX[pB.indexOf(Math.max(...pB))]]]} · entropy ${entropy(pB).toFixed(2)}</div>`;
+}
+document.getElementById("tw").oninput = e => { tw = e.target.value/100; document.getElementById("twv").textContent = e.target.value + "%"; renderH2H(); };
+document.getElementById("newfriend").onclick = () => { newFriend(); renderH2H(); };
+document.getElementById("adopt").onclick = () => {
+  const {pW} = playdate(), cur = six(softmax(logits(pet.A, REF)));
+  // shift the adapter's bias column so that, at the reference state, the pet's behaviour matches the W2 child
+  SIX.forEach((a,i) => pet.A[a][0] += Math.log(Math.max(pW[i],1e-4)) - Math.log(Math.max(cur[i],1e-4)));
+  addLog(`🤝 playdate with ${friend.name.split(",")[0]}: adopted the W₂ child's temperament`); save(); renderPanel(); renderH2H(); toast("Your mochi came home changed");
+};
+
+// ---------- v2: swarm ----------
+const D = NA*NF, sw = document.getElementById("sw"), sc = sw.getContext("2d"), nd = document.getElementById("nodes"), ndc = nd.getContext("2d");
+let swState = null;
+const randn = () => { let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const P = () => ({N:+sN.value, adv:+sA.value/100, H:+sH.value, dis:+sD.value/100});
+function swInit(){
+  const p = P(), target = Array.from({length:D}, () => randn());
+  const nodes = Array.from({length:p.N}, (_,i) => ({bad: i < Math.round(p.adv*p.N), pref: target.map(v => v + p.dis*1.5*randn()), kept:true}));
+  nodes.sort(() => Math.random() - .5);
+  swState = {p, target, nodes, mean: new Array(D).fill(0), robust: new Array(D).fill(0), hist: {mean:[], robust:[]}, round: 0};
+  const h0 = health(swState.mean); swState.hist.mean.push(h0); swState.hist.robust.push(h0);
+}
+const dist = (a,b) => Math.sqrt(a.reduce((s,v,i)=> s + (v-b[i])**2, 0));
+function health(theta){ const d0 = dist(new Array(D).fill(0), swState.target); return clamp(1 - dist(theta, swState.target)/d0, -1, 1); }
+function updates(theta){
+  const {H} = swState.p, eta = .004, keep = 1 - Math.pow(1-eta, H);
+  const hon = swState.nodes.filter(n => !n.bad);
+  const honMean = new Array(D).fill(0); hon.forEach(n => n.pref.forEach((v,i) => honMean[i] += (v-theta[i])*keep/hon.length));
+  return swState.nodes.map(n => n.bad ? honMean.map(v => -5*v + .8*randn()) : n.pref.map((v,i) => (v - theta[i])*keep + .05*randn()));
+}
+function robustAgg(U){
+  // anomaly score: median transport (here Euclidean) distance from each update to the rest of the swarm
+  const s = U.map((u,i) => { const ds = U.map((v,j) => i===j ? null : dist(u,v)).filter(x => x!==null).sort((a,b)=>a-b); return ds[Math.floor(ds.length/2)]; });
+  const thr = [...s].sort((a,b)=>a-b)[Math.floor(.5*s.length)] * 1.5;
+  const kept = U.filter((_,i) => s[i] <= thr); swState.nodes.forEach((n,i) => n.kept = s[i] <= thr);
+  return U[0].map((_,k) => kept.reduce((a,u) => a + u[k], 0)/kept.length);
+}
+function swStep(){
+  const Um = updates(swState.mean), Ur = updates(swState.robust);
+  const m = Um[0].map((_,k) => Um.reduce((a,u)=>a+u[k],0)/Um.length);
+  swState.mean = swState.mean.map((v,i) => v + m[i]);
+  const r = robustAgg(Ur); swState.robust = swState.robust.map((v,i) => v + r[i]);
+  swState.round++; swState.hist.mean.push(health(swState.mean)); swState.hist.robust.push(health(swState.robust));
+}
+function drawSwarm(){
+  const W = sw.width, H = sw.height, L = 60, R = 20, T = 20, B = 40; sc.clearRect(0,0,W,H);
+  sc.fillStyle = "rgba(255,255,255,.65)"; roundRect(sc,0,0,W,H,18); sc.fill();
+  const X = i => L + i/60*(W-L-R), Y = v => T + (1 - (v+.2)/1.2)*(H-T-B);
+  sc.font = "12px 'JetBrains Mono'"; sc.fillStyle = "#8A6F7E"; sc.textAlign = "right";
+  [-.2,0,.25,.5,.75,1].forEach(v => { sc.strokeStyle = "#f2e3ea"; sc.beginPath(); sc.moveTo(L,Y(v)); sc.lineTo(W-R,Y(v)); sc.stroke(); sc.fillText(Math.round(v*100)+"%", L-8, Y(v)+4); });
+  sc.textAlign = "center"; [0,10,20,30,40,50,60].forEach(i => sc.fillText(i, X(i), H-16)); sc.fillText("sync round", (L+W-R)/2, H-2);
+  sc.save(); sc.translate(16,(T+H-B)/2); sc.rotate(-Math.PI/2); sc.fillText("species health", 0, 0); sc.restore();
+  for (const [k,col] of [["mean","#B9A3D9"],["robust","#D06A92"]]) { const h = swState.hist[k]; sc.strokeStyle = col; sc.lineWidth = 3; sc.beginPath(); h.forEach((v,i) => { const y = Y(Math.max(v,-.2)); i ? sc.lineTo(X(i),y) : sc.moveTo(X(i),y); }); sc.stroke(); }
+  // nodes
+  ndc.clearRect(0,0,nd.width,nd.height); ndc.fillStyle = "rgba(255,255,255,.65)"; roundRect(ndc,0,0,nd.width,nd.height,18); ndc.fill();
+  const n = swState.nodes.length, cols = Math.min(16, n), rows = Math.ceil(n/cols), cw = (nd.width-40)/cols;
+  swState.nodes.forEach((nn,i) => { const cx = 20 + (i%cols)*cw + cw/2, cy = 40 + Math.floor(i/cols)*60;
+    drawMochi(ndc, cx, cy, Math.min(.3, cw/160), {hue: nn.bad ? 0 : 330, sick: nn.bad, t: performance.now()/1000 + i});
+    if (!nn.kept) { ndc.strokeStyle = "#d9534f"; ndc.lineWidth = 2; ndc.beginPath(); ndc.arc(cx, cy, Math.min(18, cw/2-2), 0, 7); ndc.stroke(); } });
+  ndc.font = "12px 'JetBrains Mono'"; ndc.fillStyle = "#8A6F7E"; ndc.textAlign = "left"; ndc.fillText("grey = adversarial node · red ring = filtered out by the robust aggregator last round", 20, nd.height - 12);
+  const hm = swState.hist.mean.at(-1), hr = swState.hist.robust.at(-1), bad = swState.nodes.filter(x=>x.bad).length;
+  const caught = swState.round ? swState.nodes.filter(x => x.bad && !x.kept).length : 0, falsePos = swState.round ? swState.nodes.filter(x => !x.bad && !x.kept).length : 0;
+  document.getElementById("swstats").innerHTML = `<div class="stat"><b>${hr < -.2 ? 'diverged' : Math.round(hr*100)+'%'}</b><span>robust · species health</span></div><div class="stat"><b>${hm < -.2 ? 'diverged' : Math.round(hm*100)+'%'}</b><span>mean · species health</span></div>
+   <div class="stat"><b>${caught}/${bad}</b><span>adversarial filtered</span></div><div class="stat"><b>${falsePos}</b><span>honest nodes filtered</span></div><div class="stat"><b>${swState.round}</b><span>sync rounds</span></div>`;
+}
+const sN = document.getElementById("sN"), sA = document.getElementById("sA"), sH = document.getElementById("sH"), sD = document.getElementById("sD");
+function labels(){ sNv.textContent = sN.value; sAv.textContent = sA.value + "%"; sHv.textContent = sH.value; sDv.textContent = sD.value + "%"; }
+[sN,sA,sH,sD].forEach(el => el.oninput = () => { labels(); swInit(); drawSwarm(); });
+let running = null;
+document.getElementById("run").onclick = () => { if (running) return; if (swState.round >= 60) swInit();
+  running = setInterval(() => { swStep(); drawSwarm(); if (swState.round >= 60) { clearInterval(running); running = null; } }, 60); };
+document.getElementById("swreset").onclick = () => { clearInterval(running); running = null; swInit(); drawSwarm(); };
+labels(); swInit(); drawSwarm();
+
+// ---------- tabs ----------
+let pdAnim = null;
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === b.dataset.v));
+  if (b.dataset.v === "v1") { renderH2H(); if (!pdAnim) { const f = () => { drawPlaydate(); pdAnim = requestAnimationFrame(f); }; f(); } }
+  else if (pdAnim) { cancelAnimationFrame(pdAnim); pdAnim = null; }
+  if (b.dataset.v === "v2") drawSwarm();
+});
+function toast(t){ const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
+</script>
+</body>
+</html>
