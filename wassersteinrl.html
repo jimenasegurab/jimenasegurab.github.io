@@ -17,8 +17,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
 :root{
-  --bg:#fffdfa; --paper:#fff7eb; --ink:#32251a; --ink2:#5b4a3c; --mute:#8d7c6c;
-  --line:#ece2d3; --rust:#a63f1f; --ochre:#c9853f; --sand:#d9b48a; --sage:#6f7d5c; --code:rgba(209,153,97,.07);
+  --bg:#fff7fa; --paper:#ffeef4; --ink:#4a1f33; --ink2:#7a3f5a; --mute:#b07f95;
+  --line:#f6d9e4; --rust:#d6457f; --ochre:#f29bbd; --sand:#f5bcd0; --sage:#9b5fb0; --code:rgba(240,150,185,.08);
   --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -28,23 +28,23 @@ a{color:inherit}
 /* nav */
 .nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
 .nav .group{display:flex;gap:8px}
-.pill{font:500 13px/1 var(--sans);color:#fff7ec;text-decoration:none;border:1px solid rgba(255,247,236,.45);padding:9px 14px;border-radius:999px;background:rgba(40,20,10,.18);backdrop-filter:blur(6px);white-space:nowrap}
-.pill:hover{background:rgba(255,247,236,.14)}
-.pill.solid{background:#fff7ec;color:var(--ink);border-color:#fff7ec}
-.mark{font:400 22px/1 var(--serif);color:#fff7ec;text-decoration:none;letter-spacing:-.3px}
+.pill{font:500 13px/1 var(--sans);color:#7a2348;text-decoration:none;border:1px solid rgba(122,35,72,.25);padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.75)}
+.pill.solid{background:#d6457f;color:#fff;border-color:#d6457f}
+.mark{font:400 22px/1 var(--serif);color:#7a2348;text-decoration:none;letter-spacing:-.3px}
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#5a1d0e url("assets/wassersteinrl-hero.jpg") center/cover no-repeat;color:#fff7ec;text-align:center}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,10,4,.05),rgba(30,10,4,.35))}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f7c1d3 url("assets/wassersteinrl-hero.jpg") center/cover no-repeat;color:#7a2348;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.25),rgba(255,255,255,0))}
 .hero>*{position:relative;z-index:1}
 .eyebrow{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
 .hero h1{font:400 clamp(64px,13vw,168px)/0.92 var(--serif);letter-spacing:-.05em;margin:22px 0 38px}
 .toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
-.toc a{text-decoration:none;color:rgba(255,247,236,.96)}
+.toc a{text-decoration:none;color:#7a2348}
 .toc a:hover{text-decoration:underline;text-underline-offset:3px}
 .toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.cta a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;background:#fff7ec;color:var(--ink)}
-.cta a.ghost{background:transparent;color:#fff7ec;border:1px solid rgba(255,247,236,.6)}
+.cta a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;background:#d6457f;color:#fff}
+.cta a.ghost{background:rgba(255,255,255,.5);color:#7a2348;border:1px solid rgba(122,35,72,.3)}
 /* article */
 main{background:var(--bg)}
 .col{max-width:640px;margin:0 auto;padding:0 24px}
@@ -52,7 +52,7 @@ main{background:var(--bg)}
 .lede{font:300 31px/1.3 var(--serif);letter-spacing:-.4px;margin:110px auto 48px;color:var(--ink)}
 .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:40px}
 .meta b{font-weight:500;color:var(--ink2)}
-article p{margin:0 0 18px;color:#2f2722}
+article p{margin:0 0 18px;color:#4a2a38}
 article p strong{font-weight:600;color:var(--ink)}
 h2{font:300 36px/1.12 var(--serif);letter-spacing:-.9px;margin:96px 0 22px}
 h2 .n{display:block;font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--mute);margin-bottom:14px}
@@ -61,14 +61,14 @@ sup.fn a{font-size:10.5px;color:var(--rust);text-decoration:none;margin-left:1px
 pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:22px 0 26px;color:var(--ink)}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
 pre code{background:none;padding:0}
-.c{color:#9a8471}
+.c{color:#c48aa3}
 blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:2px solid var(--ochre);font:300 21px/1.45 var(--serif);color:var(--ink2)}
 .callout{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:26px 0;font-size:14.5px}
 .callout b{font-weight:600}
 /* figures */
 figure{margin:52px auto 56px}
 figure.wide{margin:56px auto 60px}
-.figbox{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:22px 22px 14px}
+.figbox{background:#fffafc;border:1px solid var(--line);border-radius:14px;padding:22px 22px 14px}
 .figtitle{font:500 13px/1.4 var(--sans);color:var(--ink);margin:0 0 2px}
 .figsub{font-size:12.5px;color:var(--mute);margin:0 0 12px}
 figcaption{font-size:13.5px;line-height:1.55;color:var(--ink2);max-width:640px;margin:14px auto 0;padding:0 2px}
@@ -77,7 +77,7 @@ figcaption b{font-weight:600;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:var(--sans);fill:var(--mute);font-size:11px}
-.axis line,.axis path{stroke:#dccfbd}
+.axis line,.axis path{stroke:#f0c9d8}
 .controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:10px}
 .controls label{display:flex;align-items:center;gap:8px}
 input[type=range]{accent-color:var(--rust);width:150px}
@@ -93,7 +93,7 @@ button.chip:hover{border-color:var(--sand)}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-thead th{font-weight:500;color:var(--mute);font-size:12.5px;border-bottom:1px solid #d9cbb7}
+thead th{font-weight:500;color:var(--mute);font-size:12.5px;border-bottom:1px solid #efc3d4}
 tr.group td{font:400 17px var(--serif);color:var(--ink);padding-top:20px;border-bottom:none}
 td.best{font-weight:600;color:var(--rust)}
 td.bad{color:var(--mute)}
@@ -192,7 +192,7 @@ outer_optimizer.step()</code></pre>
         <p class="figtitle">Two workers, one consensus</p>
         <p class="figsub">Same mean, different confidence. Drag the sliders.</p>
         <svg id="figSpread" viewBox="0 0 560 280"></svg>
-        <div class="legend"><span><i style="background:#cdbba5"></i>workers</span><span><i style="background:var(--ochre)"></i>moment average</span><span><i style="background:var(--rust)"></i>W₂ barycenter</span></div>
+        <div class="legend"><span><i style="background:#f3bfd2"></i>workers</span><span><i style="background:var(--ochre)"></i>moment average</span><span><i style="background:var(--rust)"></i>W₂ barycenter</span></div>
       </div>
       <div>
         <div class="controls" style="flex-direction:column;align-items:flex-start;margin-top:40px">
@@ -212,7 +212,7 @@ outer_optimizer.step()</code></pre>
   <h2 id="adversaries"><span class="n">03</span>Adversaries and the W₁ barycenter</h2>
   <p>Before going further, one fact that is easy to get wrong. For point masses, the $W_2$ barycenter is the weighted mean. It is therefore exactly as fragile as the mean: a single worker that reports a huge vector drags the barycenter as far as it likes. Robustness does not come from "being Wasserstein". It comes from the cost.</p>
   <p>Replace $W_2^2$ by $W_1$. For Diracs, the barycenter objective becomes $\sum_i w_i\|z - u_i\|$, and its minimiser is the <strong>geometric median</strong> of the pseudo-gradients: the point that minimises the sum of distances rather than the sum of squared distances<sup class="fn"><a href="#r6">6</a></sup>. Squared distances reward outliers for being far away; plain distances do not. Weiszfeld's algorithm computes it with a few reweighted averages.</p>
-  <p>The figure below makes this concrete. Eight honest workers sit in a cloud. Drag the red adversary anywhere, or add more.</p>
+  <p>The figure below makes this concrete. Eight honest workers sit in a cloud. Drag the dark pink adversary anywhere, or add more.</p>
 </div>
 
 <figure class="wide">
@@ -220,9 +220,9 @@ outer_optimizer.step()</code></pre>
     <div class="grid2">
       <div>
         <p class="figtitle">Mean against median</p>
-        <p class="figsub">Drag the red points. Honest workers in sand.</p>
+        <p class="figsub">Drag the dark pink points. Honest workers in pale pink.</p>
         <svg id="figByz" viewBox="0 0 560 360" style="touch-action:none;cursor:grab"></svg>
-        <div class="legend"><span><i style="background:#c9b79f;height:8px;width:8px;border-radius:50%"></i>honest</span><span><i style="background:var(--rust);height:8px;width:8px;border-radius:50%"></i>adversarial</span><span><i style="background:#5b4a3c"></i>mean (W₂)</span><span><i style="background:var(--sage)"></i>geometric median (W₁)</span></div>
+        <div class="legend"><span><i style="background:#f0b8cc;height:8px;width:8px;border-radius:50%"></i>honest</span><span><i style="background:var(--rust);height:8px;width:8px;border-radius:50%"></i>adversarial</span><span><i style="background:#7a3f5a"></i>mean (W₂)</span><span><i style="background:var(--sage)"></i>geometric median (W₁)</span></div>
       </div>
       <div>
         <div class="controls" style="margin-top:40px">
@@ -307,7 +307,7 @@ outer_optimizer.step()   <span class="c"># unchanged</span></code></pre>
         <p class="figtitle">Final accuracy, by number of adversaries</p>
         <p class="figsub">% test accuracy after 60 rounds, mean ± std over 3 seeds</p>
         <svg id="figAcc" viewBox="0 0 520 300"></svg>
-        <div class="legend"><span><i style="background:#5b4a3c"></i>Euclidean mean</span><span><i style="background:var(--sage)"></i>W₁ barycenter</span></div>
+        <div class="legend"><span><i style="background:#7a3f5a"></i>Euclidean mean</span><span><i style="background:var(--sage)"></i>W₁ barycenter</span></div>
       </div>
       <div>
         <p class="figtitle">Test loss over training</p>
@@ -331,7 +331,7 @@ outer_optimizer.step()   <span class="c"># unchanged</span></code></pre>
     <p class="figtitle">Final accuracy with four of eight workers late</p>
     <p class="figsub">% test accuracy, mean ± std over 3 seeds</p>
     <svg id="figLate" viewBox="0 0 1000 280"></svg>
-    <div class="legend"><span><i style="background:#d9c3a5"></i>static data</span><span><i style="background:var(--rust)"></i>drifting data</span></div>
+    <div class="legend"><span><i style="background:#f7bfd3"></i>static data</span><span><i style="background:var(--rust)"></i>drifting data</span></div>
   </div>
   <figcaption><b>Figure 5.</b> Counting stale updates equally costs about six points against the staleness-weighted barycenter. Throwing them away costs about two. Both endpoints of the trade-off are worse than a λ in between, as the theorem allows.</figcaption>
 </figure>
@@ -409,7 +409,7 @@ const DATA={"curves":{"clean/mean":[1.8639,1.9398,1.8508,1.677,1.3568,1.1445,0.9
 <script>
 document.addEventListener("DOMContentLoaded",()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); });
 const NS="http://www.w3.org/2000/svg";
-const C={ink:"#32251a",ink2:"#5b4a3c",mute:"#8d7c6c",line:"#ece2d3",grid:"#efe6d8",rust:"#a63f1f",ochre:"#c9853f",sand:"#c9b79f",sage:"#6f7d5c"};
+const C={ink:"#4a1f33",ink2:"#7a3f5a",mute:"#b07f95",line:"#f6d9e4",grid:"#fbe6ee",rust:"#d6457f",ochre:"#f29bbd",sand:"#f0b8cc",sage:"#9b5fb0"};
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function txt(parent,x,y,s,attrs={}){const t=el("text",Object.assign({x,y},attrs),parent);t.textContent=s;return t}
 function clear(s){while(s.firstChild)s.removeChild(s.firstChild)}
@@ -423,10 +423,10 @@ const fmt=(x,d=2)=>Number(x).toFixed(d);
     const a=+sA.value,b=+sB.value,bar=(a+b)/2,mom=Math.sqrt((a*a+b*b)/2),v=((a-bar)**2+(b-bar)**2)/2;
     const ymax=pdf(0,Math.min(a,b,bar))*1.08, sy=y=>H-P.b-y/ymax*(H-P.t-P.b);
     clear(svg);
-    el("line",{x1:P.l,x2:W-P.r,y1:H-P.b,y2:H-P.b,stroke:"#dccfbd"},svg);
+    el("line",{x1:P.l,x2:W-P.r,y1:H-P.b,y2:H-P.b,stroke:"#f0c9d8"},svg);
     for(let k=-4;k<=4;k+=2) txt(svg,sx(k),H-P.b+16,k,{"text-anchor":"middle"});
     const path=(s,col,w,dash)=>{let d="";for(let i=0;i<=240;i++){const x=-5+10*i/240;d+=(i?"L":"M")+sx(x).toFixed(1)+","+sy(pdf(x,s)).toFixed(1)}el("path",{d,fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||""},svg)};
-    path(a,"#cdbba5",1.4,"4 4");path(b,"#cdbba5",1.4,"4 4");path(mom,C.ochre,2.2);path(bar,C.rust,2.6);
+    path(a,"#f3bfd2",1.4,"4 4");path(b,"#f3bfd2",1.4,"4 4");path(mom,C.ochre,2.2);path(bar,C.rust,2.6);
     const w2=(mom-bar)**2;
     document.getElementById("spreadOut").innerHTML=
       `<span class="k">barycenter σ</span><span class="v">${fmt(bar)}  (mean of σ's)</span>
@@ -457,9 +457,9 @@ const fmt=(x,d=2)=>Number(x).toFixed(d);
     const pts=honest.concat(adv),n=pts.length,beta=adv.length/n;
     const mean=[pts.reduce((s,p)=>s+p[0],0)/n,pts.reduce((s,p)=>s+p[1],0)/n],med=median(pts);
     if(beta<0.5){const Cb=(1-beta)/Math.sqrt(1-2*beta);el("circle",{cx:hm[0],cy:hm[1],r:Cb*r,fill:"none",stroke:C.sage,"stroke-dasharray":"4 5","stroke-width":1.2},svg)}
-    for(const p of honest)el("circle",{cx:p[0],cy:p[1],r:6,fill:"#d8c7af",stroke:"#b9a487"},svg);
-    for(const p of honest)el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#e4d6c2"},svg);
-    adv.forEach((p,i)=>{el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#e9c4b6"},svg);const c=el("circle",{cx:p[0],cy:p[1],r:9,fill:C.rust,stroke:"#fff","stroke-width":2,style:"cursor:grab"},svg);c.dataset.i=i});
+    for(const p of honest)el("circle",{cx:p[0],cy:p[1],r:6,fill:"#f7cddd",stroke:"#e79bb8"},svg);
+    for(const p of honest)el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#f8dbe6"},svg);
+    adv.forEach((p,i)=>{el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#f5b5cd"},svg);const c=el("circle",{cx:p[0],cy:p[1],r:9,fill:C.rust,stroke:"#fff","stroke-width":2,style:"cursor:grab"},svg);c.dataset.i=i});
     el("path",{d:`M${mean[0]-8},${mean[1]}L${mean[0]+8},${mean[1]}M${mean[0]},${mean[1]-8}L${mean[0]},${mean[1]+8}`,stroke:C.ink2,"stroke-width":2.6},svg);
     txt(svg,mean[0]+11,mean[1]-8,"mean",{fill:C.ink2,"font-weight":600});
     el("rect",{x:med[0]-6,y:med[1]-6,width:12,height:12,fill:C.sage,transform:`rotate(45 ${med[0]} ${med[1]})`},svg);
@@ -506,7 +506,7 @@ const fmt=(x,d=2)=>Number(x).toFixed(d);
        <span class="k">total at λ = 0 (average)</span><span class="v">${fmt(T[0],3)}</span>
        <span class="k">total at optimum</span><span class="v">${fmt(T[im],3)}</span>
        <span class="k">effective workers</span><span class="v">${fmt(neff,1)} of 8</span>`;
-    clear(sw);const bw=30;w.forEach((wi,j)=>{const h=wi/0.27*80;el("rect",{x:10+j*36,y:92-h,width:bw,height:h,rx:3,fill:s[j]?C.ochre:"#bfae95"},sw);txt(sw,10+j*36+bw/2,108,"s="+s[j],{"text-anchor":"middle","font-size":10})});
+    clear(sw);const bw=30;w.forEach((wi,j)=>{const h=wi/0.27*80;el("rect",{x:10+j*36,y:92-h,width:bw,height:h,rx:3,fill:s[j]?C.ochre:"#e9a9c1"},sw);txt(sw,10+j*36+bw/2,108,"s="+s[j],{"text-anchor":"middle","font-size":10})});
   }
   kappa.oninput=draw;draw();
 })();
@@ -549,7 +549,7 @@ const fmt=(x,d=2)=>Number(x).toFixed(d);
   for(let y=y0;y<=y1;y+=5){el("line",{x1:P.l,x2:W-P.r,y1:sy(y),y2:sy(y),stroke:C.grid},svg);txt(svg,P.l-8,sy(y)+4,y,{"text-anchor":"end"})}
   const gw=(W-P.l-P.r)/rules.length;
   rules.forEach(([k,label],i)=>{
-    [["0.0","#d9c3a5"],["0.05",C.rust]].forEach(([d,col],j)=>{
+    [["0.0","#f7bfd3"],["0.05",C.rust]].forEach(([d,col],j)=>{
       const [m,sd]=S[`${k}/drift=${d}`],x=P.l+i*gw+gw/2-62+j*66,bw=58;
       el("rect",{x,y:sy(m),width:bw,height:sy(y0)-sy(m),fill:col,rx:3},svg);
       el("line",{x1:x+bw/2,x2:x+bw/2,y1:sy(Math.min(m+sd,y1)),y2:sy(Math.max(m-sd,y0)),stroke:C.ink,"stroke-width":1.2,opacity:.55},svg);
