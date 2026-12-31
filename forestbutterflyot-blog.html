@@ -12,15 +12,15 @@
 
 <style>
   :root{
-    --bg:#FBF1F3;
-    --bg-deep:#F5E1E7;
-    --ink:#3a3a3a;
-    --ink-soft:#757575;
-    --rose:#df91bb;
-    --rose-deep:#b94d91;
-    --purple:#7552b7;
-    --purple-deep:#56358f;
-    --line:#eadcf0;
+    --bg:#fff7fa;
+    --bg-deep:#ffeef4;
+    --ink:#4a1f33;
+    --ink-soft:#8a5470;
+    --rose:#f29bbd;
+    --rose-deep:#d6457f;
+    --purple:#c2457a;
+    --purple-deep:#7a2348;
+    --line:#f6d9e4;
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -130,7 +130,7 @@
     background:#ffffff;
     border:1px solid var(--line);
     border-radius:16px;
-    box-shadow:0 10px 30px rgba(117,82,183,0.08);
+    box-shadow:0 10px 30px rgba(214,69,127,0.08);
   }
 
   .figure svg{
@@ -262,8 +262,8 @@
   /* ===================== BIBTEX ===================== */
 
   .bibtex-box{
-    background:#2b2530;
-    color:#e9dcf2;
+    background:#4a1f33;
+    color:#f8dfe9;
     border-radius:12px;
     padding:22px;
     font-family:'Courier New', monospace;
@@ -308,23 +308,87 @@
     color:var(--rose-deep);
     transform:translateY(-2px);
   }
+
+  /* ===== baby-pink release theme ===== */
+  body{background:var(--bg) !important;font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;padding:0 24px 120px}
+  p{font-size:15.5px;line-height:1.7;color:#4a2a38}
+  p.lead{font-size:17px}
+  .dek{font-family:"Newsreader",Georgia,serif;font-style:normal;font-weight:300;font-size:29px;line-height:1.3;letter-spacing:-.4px;color:var(--ink);margin:96px 0 34px}
+  .gr-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 40px;font-family:"Inter",sans-serif}
+  .gr-meta b{font-weight:500;color:var(--ink)}
+  h2{font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:35px;line-height:1.14;letter-spacing:-.8px;margin:88px 0 20px;color:var(--ink)}
+  h2 .n{display:block;font:500 11px/1 "Inter",sans-serif;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:14px}
+  h3{font-family:"Newsreader",Georgia,serif;font-weight:300;letter-spacing:-.4px}
+  .figure,.hero-fig{border-radius:14px;box-shadow:none;border:1px solid var(--line);background:#fffafc}
+  .cap{font-size:13px;color:var(--ink-soft)}
+  .pull-quote{font-family:"Newsreader",Georgia,serif;font-weight:300}
+  a{color:var(--rose-deep);border-bottom-color:var(--rose)}
+  .gr-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f7c1d3 center/cover no-repeat;color:#7a2348;text-align:center;font-family:"Inter",sans-serif}
+  .gr-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),rgba(255,255,255,0))}
+  .gr-hero>*{position:relative;z-index:1}
+  .gr-hero a{border-bottom:none}
+  .gr-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+  .gr-nav .group{display:flex;gap:8px}
+  .gr-pill{font:500 13px/1 "Inter",sans-serif;color:#7a2348 !important;text-decoration:none;border:1px solid rgba(122,35,72,.25) !important;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);white-space:nowrap}
+  .gr-pill:hover{background:rgba(255,255,255,.75)}
+  .gr-pill.solid{background:#d6457f;color:#fff !important;border-color:#d6457f !important}
+  .gr-mark{font:400 22px/1 "Newsreader",Georgia,serif;color:#7a2348 !important;letter-spacing:-.3px}
+  .gr-eyebrow{font:500 11px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .gr-hero h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.045em;margin:22px auto 38px;max-width:1100px;color:#7a2348}
+  .gr-toc{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
+  .gr-toc a{color:#7a2348 !important;text-decoration:none}
+  .gr-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+  .gr-toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+  .gr-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .gr-cta a{font:500 13.5px/1 "Inter",sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:#d6457f;color:#fff !important}
+  .gr-cta a.ghost{background:rgba(255,255,255,.5);color:#7a2348 !important;border:1px solid rgba(122,35,72,.3) !important}
+  footer{font-family:"Inter",sans-serif;font-size:13px;color:var(--ink-soft)}
+  @media (max-width:820px){.gr-toc{grid-template-columns:1fr;grid-template-rows:none !important;grid-auto-flow:row;gap:6px}.gr-nav .group.left{display:none}.dek{font-size:24px;margin-top:64px}h2{font-size:29px;margin-top:68px}}
+  @media (max-width:480px){.gr-nav{padding:16px}.gr-pill{padding:8px 11px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<header class="gr-hero" style="background-image:url('assets/blog-hero-forestbutterflyot.jpg')">
+  <nav class="gr-nav">
+    <div class="group left">
+      <a class="gr-pill" href="index.html">Research</a>
+      <a class="gr-pill" href="portfolio.html">Portfolio</a>
+      <a class="gr-pill" href="blog.html">Blog</a>
+    </div>
+    <a class="gr-mark" href="index.html">Jimena Segura</a>
+    <div class="group">
+      <a class="gr-pill solid" href="blog.html">All posts</a>
+    </div>
+  </nav>
+  <div class="gr-eyebrow">Research Notes · 2026</div>
+  <h1>The Forest Inside the Butterfly</h1>
+  <ol class="gr-toc" style="grid-template-rows:repeat(3,auto)">
+    <li><a href="#a-hierarchy-instead-of-a-matrix"><span>01</span>A hierarchy instead of a matrix</a></li>
+    <li><a href="#why-forest-and-not-just-tree"><span>02</span>Why &quot;forest&quot; and not just &quot;tree&quot;</a></li>
+    <li><a href="#toggle-dense-vs-factorised"><span>03</span>Toggle: dense vs. factorised</a></li>
+    <li><a href="#the-price-of-compression"><span>04</span>The price of compression</a></li>
+    <li><a href="#where-this-is-going"><span>05</span>Where this is going</a></li>
+    <li><a href="#further-reading"><span>06</span>Further reading</a></li>
+  </ol>
+  <div class="gr-cta">
+    <a href="#start">Start reading</a>
+    <a class="ghost" href="blog.html">All posts</a>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <a class="back-link" href="https://jimenasegurabejar.github.io/blog">← Back to Cortex Dreams</a>
-
-  <div class="meta">Cortex Dreams · Research Notes</div>
-  <h1>The Forest Inside the Butterfly</h1>
-  <p class="dek">A Wasserstein map is a dense object. Butterfly factorisation breaks it into a hierarchy of tiny, shallow trees. Drag the slider below and watch a dense coupling matrix turn into a forest.</p>
+  <p class="dek" id="start">A Wasserstein map is a dense object. Butterfly factorisation breaks it into a hierarchy of tiny, shallow trees. Drag the slider below and watch a dense coupling matrix turn into a forest.</p>
+  <div class="gr-meta"><span><b>Jimena Segura</b> · AtheneioLab</span><span>Research notes</span><span><a href="blog.html">More posts</a></span></div>
 
   <p class="lead">Start with the problem ForestButterflyOT actually solves: computing an optimal transport map between two large distributions costs you <span class="math">O(n²)</span> in the number of points, because the coupling matrix connecting source to target is, in the worst case, fully dense — every point can potentially send mass to every other point, and naively that means storing and manipulating <span class="math">n²</span> numbers to represent a single map.</p>
 
   <p>That's fine at <span class="math">n</span> = 100. It stops being fine once <span class="math">n</span> reaches the size of a real single-cell dataset — tens of thousands of cells — or a real distributed training run with hundreds of policy checkpoints exchanging updates every step. Something has to give, and the standard move in numerical linear algebra when a dense operator turns out to be unaffordable is to ask whether it has hidden structure. The claim underlying ForestButterflyOT is that Wasserstein couplings almost always do: the optimal transport plan concentrates its mass locally, and a matrix that is <em>effectively</em> sparse can be represented, manipulated, and applied far more cheaply than its dense form suggests.</p>
 
-  <h2>A hierarchy instead of a matrix</h2>
+  <h2 id="a-hierarchy-instead-of-a-matrix"><span class="n">01</span>A hierarchy instead of a matrix</h2>
 
   <p>Butterfly factorisation replaces one dense <span class="math">n × n</span> matrix with a product of <span class="math">O(log n)</span> sparse factors, each with <span class="math">O(n)</span> nonzero entries — so the total storage and application cost falls from <span class="math">O(n²)</span> to <span class="math">O(n log n)</span>. Concretely: each layer connects nearby nodes to a small number of "hub" nodes one level up, and applying the factorised map means passing information through <span class="math">log₂n</span> such layers instead of touching all <span class="math">n²</span> pairwise entries directly. The name comes from the classic FFT butterfly diagram — the same recursive structure Cooley and Tukey exploited to bring the discrete Fourier transform from <span class="math">O(n²)</span> down to <span class="math">O(n log n)</span>; connections cross in the same distinctive X pattern between layers here.</p>
 
@@ -371,7 +435,7 @@
     <p class="cap">Assuming 4-byte floats. At real single-cell dataset scale (tens of thousands of cells) or a realistic swarm of policy checkpoints, the dense matrix stops fitting in memory well before the factorised one does.</p>
   </div>
 
-  <h2>Why "forest" and not just "tree"</h2>
+  <h2 id="why-forest-and-not-just-tree"><span class="n">02</span>Why "forest" and not just "tree"</h2>
 
   <p>A single butterfly factorisation is one tree of hubs. ForestButterflyOT uses several trees in parallel, each rooted at a different anchor point in the distribution, then reconciles their overlapping coverage. Picture it the way the illustration on this project's card does: multiple small dendritic structures, each covering its own neighbourhood, with a few long-range connections stitching the whole canopy together.</p>
 
@@ -379,7 +443,7 @@
 
   <p>This matters for a very practical reason connected to the rest of my work: Wasserstein-geometric aggregation in decentralized RL (see <a href="https://jimenasegurabejar.github.io">WassersteinRL</a>) needs to compute these maps repeatedly, across asynchronous, bandwidth-constrained nodes. A dense <span class="math">O(n²)</span> map is not something you want to be shipping across a slow link every training step. A forest of shallow trees is.</p>
 
-  <h2>Toggle: dense vs. factorised</h2>
+  <h2 id="toggle-dense-vs-factorised"><span class="n">03</span>Toggle: dense vs. factorised</h2>
 
   <p>One more way to see it — same set of leaf points, two different ways of connecting them:</p>
 
@@ -392,7 +456,7 @@
     <p class="cap" id="compareCaption">Every leaf connects to every other leaf — O(n²) edges, no structure to exploit.</p>
   </div>
 
-  <h2>The price of compression</h2>
+  <h2 id="the-price-of-compression"><span class="n">04</span>The price of compression</h2>
 
   <p>None of this is free. Forcing a coupling matrix through a hierarchy of shallow trees discards whatever mass genuinely needs to travel between two points that don't share a nearby hub — a long-range transport that the true optimal plan requires but the factorised approximation can't represent efficiently. The relevant question isn't whether error exists, but how it scales with depth and with the true sparsity of the underlying plan.</p>
 
@@ -412,11 +476,11 @@
 
   <p>In practice, real Wasserstein couplings — between single-cell states, or between policy checkpoints separated by one gradient step rather than a full retraining — sit well into the high-concentration regime, which is exactly why the approximation is usable rather than merely elegant.</p>
 
-  <h2>Where this is going</h2>
+  <h2 id="where-this-is-going"><span class="n">05</span>Where this is going</h2>
 
   <p>The current ForestButterflyOT preprint establishes the factorisation and its approximation error bounds. The natural next step — and the one I'm most interested in — is using it as the communication primitive underneath WassersteinRL's aggregation step, so that geometric aggregation across distributed policy checkpoints stops paying the dense-matrix tax entirely.</p>
 
-  <h2>Further reading</h2>
+  <h2 id="further-reading"><span class="n">06</span>Further reading</h2>
 
   <p>The butterfly factorisation pattern traces back to Cooley and Tukey's 1965 fast Fourier transform, and its modern generalisation to learned, data-adaptive structured matrices was formalised by Dao et al. (2019), "Learning Fast Algorithms for Linear Transforms Using Butterfly Factorizations." ForestButterflyOT adapts that structured-matrix machinery specifically to Wasserstein couplings, where the sparsity pattern is dictated by transport geometry rather than learned from scratch.</p>
 
@@ -438,7 +502,7 @@
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
       </a>
-      <a href="https://github.com/jimenasegurabejar" class="icon-link" aria-label="GitHub">
+      <a href="https://github.com/jimenasegurab" class="icon-link" aria-label="GitHub">
         <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
           <path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.2 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.6A10.5 10.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>
         </svg>
@@ -460,7 +524,7 @@
       </a>
     </div>
 
-    <p style="margin-top:14px;">Part of <a href="https://jimenasegurabejar.github.io/blog">Cortex Dreams</a> — research notes by Jimena Segura.</p>
+    <p style="margin-top:14px;">Part of the <a href="blog.html">blog</a> — research notes by Jimena Segura.</p>
 
     <p style="margin-top:10px;">© Jimena Segura Béjar. All Rights Reserved.</p>
 
@@ -479,8 +543,8 @@
   const statSaved = document.getElementById('statSaved');
 
   const W = 700, H = 360;
-  const pinkNode = '#c14a72', purpleNode = '#6b5296';
-  const edgeColor = '#b98fc9';
+  const pinkNode = '#c14a72', purpleNode = '#b8487a';
+  const edgeColor = '#f0a3c1';
 
   function clearSvg(el){ while(el.firstChild) el.removeChild(el.firstChild); }
 
@@ -709,8 +773,8 @@
     sparsityBadge.textContent = sparsitySlider.value + '%';
 
     const plotX = 60, plotY = 30, plotW = 580, plotH = 220;
-    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
-    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
+    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
+    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
 
     const maxDepth = 8;
     const pts = [];
@@ -725,16 +789,16 @@
 
     // 5% threshold line
     const thresholdY = plotY + plotH*(1-0.05);
-    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:thresholdY, x2:plotX+plotW, y2:thresholdY, stroke:'#6b5296', 'stroke-width':1, 'stroke-dasharray':'4 4', opacity:0.5}));
-    const thLabel = makeEl('text', {x:plotX+plotW-4, y:thresholdY-6, 'text-anchor':'end', 'font-family':"'Inter', sans-serif", 'font-size':10, fill:'#6b5296'});
+    errorSvg.appendChild(makeEl('line', {x1:plotX, y1:thresholdY, x2:plotX+plotW, y2:thresholdY, stroke:'#b8487a', 'stroke-width':1, 'stroke-dasharray':'4 4', opacity:0.5}));
+    const thLabel = makeEl('text', {x:plotX+plotW-4, y:thresholdY-6, 'text-anchor':'end', 'font-family':"'Inter', sans-serif", 'font-size':10, fill:'#b8487a'});
     thLabel.textContent = '5% threshold';
     errorSvg.appendChild(thLabel);
 
     // axis labels
-    const xLabel = makeEl('text', {x:plotX+plotW/2, y:plotY+plotH+28, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e'});
+    const xLabel = makeEl('text', {x:plotX+plotW/2, y:plotY+plotH+28, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95'});
     xLabel.textContent = 'hierarchy depth';
     errorSvg.appendChild(xLabel);
-    const yLabel = makeEl('text', {x:20, y:plotY+plotH/2, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e', transform:`rotate(-90, 20, ${plotY+plotH/2})`});
+    const yLabel = makeEl('text', {x:20, y:plotY+plotH/2, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95', transform:`rotate(-90, 20, ${plotY+plotH/2})`});
     yLabel.textContent = 'approximation error';
     errorSvg.appendChild(yLabel);
 
@@ -791,14 +855,14 @@
 
     calcSvg.appendChild(makeEl('rect', {x:barX, y:barY1, width:maxBarW, height:barH, rx:6, fill:'#f2e6ee'}));
     calcSvg.appendChild(makeEl('rect', {x:barX, y:barY1, width:maxBarW*denseFrac, height:barH, rx:6, fill:'#c1567d', opacity:0.85}));
-    const l1 = makeEl('text', {x:barX, y:barY1-8, 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e'});
+    const l1 = makeEl('text', {x:barX, y:barY1-8, 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95'});
     l1.textContent = 'Dense — ' + formatBytes(denseBytes);
     calcSvg.appendChild(l1);
 
     calcSvg.appendChild(makeEl('rect', {x:barX, y:barY2, width:maxBarW, height:barH, rx:6, fill:'#f2e6ee'}));
     const sparseW = Math.max(3, maxBarW*sparseFrac);
-    calcSvg.appendChild(makeEl('rect', {x:barX, y:barY2, width:sparseW, height:barH, rx:6, fill:'#6b5aa0', opacity:0.9}));
-    const l2 = makeEl('text', {x:barX, y:barY2-8, 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e'});
+    calcSvg.appendChild(makeEl('rect', {x:barX, y:barY2, width:sparseW, height:barH, rx:6, fill:'#b8487a', opacity:0.9}));
+    const l2 = makeEl('text', {x:barX, y:barY2-8, 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95'});
     l2.textContent = 'Butterfly — ' + formatBytes(sparseBytes);
     calcSvg.appendChild(l2);
   }

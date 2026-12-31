@@ -12,15 +12,15 @@
 
 <style>
   :root{
-    --bg:#FBF1F3;
-    --bg-deep:#F5E1E7;
-    --ink:#3a3a3a;
-    --ink-soft:#757575;
-    --rose:#df91bb;
-    --rose-deep:#b94d91;
-    --purple:#7552b7;
-    --purple-deep:#56358f;
-    --line:#eadcf0;
+    --bg:#fff7fa;
+    --bg-deep:#ffeef4;
+    --ink:#4a1f33;
+    --ink-soft:#8a5470;
+    --rose:#f29bbd;
+    --rose-deep:#d6457f;
+    --purple:#c2457a;
+    --purple-deep:#7a2348;
+    --line:#f6d9e4;
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -29,7 +29,7 @@
   body{
     background:
       radial-gradient(circle at 15% 10%, rgba(223,145,187,0.10), transparent 30%),
-      radial-gradient(circle at 90% 85%, rgba(117,82,183,0.10), transparent 32%),
+      radial-gradient(circle at 90% 85%, rgba(214,69,127,0.10), transparent 32%),
       var(--bg);
     color:var(--ink);
     font-family:'Cormorant Garamond', serif;
@@ -75,8 +75,8 @@
     margin:36px 0 44px;
     border-radius:20px;
     overflow:hidden;
-    background:linear-gradient(160deg, #fdf0f5, #f4ecfb);
-    box-shadow:0 14px 36px rgba(117,82,183,0.12);
+    background:linear-gradient(160deg, #fdf0f5, #fff0f5);
+    box-shadow:0 14px 36px rgba(214,69,127,0.12);
   }
   .hero-fig svg{ width:100%; height:auto; display:block; }
 
@@ -87,7 +87,7 @@
     background:#ffffff;
     border:1px solid var(--line);
     border-radius:16px;
-    box-shadow:0 10px 30px rgba(117,82,183,0.08);
+    box-shadow:0 10px 30px rgba(214,69,127,0.08);
   }
   .figure svg{ width:100%; height:auto; display:block; touch-action:none; }
 
@@ -124,7 +124,7 @@
   }
 
   .bibtex-box{
-    background:#2b2530; color:#e9dcf2; border-radius:12px; padding:22px;
+    background:#4a1f33; color:#f8dfe9; border-radius:12px; padding:22px;
     font-family:'Courier New', monospace; font-size:13px; overflow-x:auto;
     line-height:1.6; margin-top:14px;
   }
@@ -142,17 +142,78 @@
     .wrap{ padding:50px 20px 100px; }
     .pull-quote{ font-size:20px; }
   }
+
+  /* ===== baby-pink release theme ===== */
+  body{background:var(--bg) !important;font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;padding:0 24px 120px}
+  p{font-size:15.5px;line-height:1.7;color:#4a2a38}
+  p.lead{font-size:17px}
+  .dek{font-family:"Newsreader",Georgia,serif;font-style:normal;font-weight:300;font-size:29px;line-height:1.3;letter-spacing:-.4px;color:var(--ink);margin:96px 0 34px}
+  .gr-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 40px;font-family:"Inter",sans-serif}
+  .gr-meta b{font-weight:500;color:var(--ink)}
+  h2{font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:35px;line-height:1.14;letter-spacing:-.8px;margin:88px 0 20px;color:var(--ink)}
+  h2 .n{display:block;font:500 11px/1 "Inter",sans-serif;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:14px}
+  h3{font-family:"Newsreader",Georgia,serif;font-weight:300;letter-spacing:-.4px}
+  .figure,.hero-fig{border-radius:14px;box-shadow:none;border:1px solid var(--line);background:#fffafc}
+  .cap{font-size:13px;color:var(--ink-soft)}
+  .pull-quote{font-family:"Newsreader",Georgia,serif;font-weight:300}
+  a{color:var(--rose-deep);border-bottom-color:var(--rose)}
+  .gr-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f7c1d3 center/cover no-repeat;color:#7a2348;text-align:center;font-family:"Inter",sans-serif}
+  .gr-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),rgba(255,255,255,0))}
+  .gr-hero>*{position:relative;z-index:1}
+  .gr-hero a{border-bottom:none}
+  .gr-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+  .gr-nav .group{display:flex;gap:8px}
+  .gr-pill{font:500 13px/1 "Inter",sans-serif;color:#7a2348 !important;text-decoration:none;border:1px solid rgba(122,35,72,.25) !important;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);white-space:nowrap}
+  .gr-pill:hover{background:rgba(255,255,255,.75)}
+  .gr-pill.solid{background:#d6457f;color:#fff !important;border-color:#d6457f !important}
+  .gr-mark{font:400 22px/1 "Newsreader",Georgia,serif;color:#7a2348 !important;letter-spacing:-.3px}
+  .gr-eyebrow{font:500 11px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .gr-hero h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.045em;margin:22px auto 38px;max-width:1100px;color:#7a2348}
+  .gr-toc{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
+  .gr-toc a{color:#7a2348 !important;text-decoration:none}
+  .gr-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+  .gr-toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+  .gr-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .gr-cta a{font:500 13.5px/1 "Inter",sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:#d6457f;color:#fff !important}
+  .gr-cta a.ghost{background:rgba(255,255,255,.5);color:#7a2348 !important;border:1px solid rgba(122,35,72,.3) !important}
+  footer{font-family:"Inter",sans-serif;font-size:13px;color:var(--ink-soft)}
+  @media (max-width:820px){.gr-toc{grid-template-columns:1fr;grid-template-rows:none !important;grid-auto-flow:row;gap:6px}.gr-nav .group.left{display:none}.dek{font-size:24px;margin-top:64px}h2{font-size:29px;margin-top:68px}}
+  @media (max-width:480px){.gr-nav{padding:16px}.gr-pill{padding:8px 11px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<header class="gr-hero" style="background-image:url('assets/blog-hero-monarchbutterflyot.jpg')">
+  <nav class="gr-nav">
+    <div class="group left">
+      <a class="gr-pill" href="index.html">Research</a>
+      <a class="gr-pill" href="portfolio.html">Portfolio</a>
+      <a class="gr-pill" href="blog.html">Blog</a>
+    </div>
+    <a class="gr-mark" href="index.html">Jimena Segura</a>
+    <div class="group">
+      <a class="gr-pill solid" href="blog.html">All posts</a>
+    </div>
+  </nav>
+  <div class="gr-eyebrow">Research Notes · 2026</div>
+  <h1>Why the Average Butterfly Doesn't Exist</h1>
+  <ol class="gr-toc" style="grid-template-rows:repeat(2,auto)">
+    <li><a href="#try-it-three-policies-two-ways-of-combining-them"><span>01</span>Try it: three policies, two ways of combining them</a></li>
+    <li><a href="#compare-what-each-aggregation-rule-sees"><span>02</span>Compare: what each aggregation rule &quot;sees&quot;</a></li>
+    <li><a href="#where-this-connects"><span>03</span>Where this connects</a></li>
+  </ol>
+  <div class="gr-cta">
+    <a href="#start">Start reading</a>
+    <a class="ghost" href="blog.html">All posts</a>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <a class="back-link" href="https://jimenasegurabejar.github.io/cortexdreams">← Back to Cortex Dreams</a>
-
-  <div class="meta">Cortex Dreams · Research Notes</div>
-  <h1>Why the Average Butterfly Doesn't Exist</h1>
-  <p class="dek">Monarchs migrating from a dozen different fields don't converge because someone averaged their GPS coordinates. They converge because each one is following a curved corridor to the same destination. Drag the nodes below and watch the difference between averaging and actually aggregating.</p>
+  <p class="dek" id="start">Monarchs migrating from a dozen different fields don't converge because someone averaged their GPS coordinates. They converge because each one is following a curved corridor to the same destination. Drag the nodes below and watch the difference between averaging and actually aggregating.</p>
+  <div class="gr-meta"><span><b>Jimena Segura</b> · AtheneioLab</span><span>Research notes</span><span><a href="blog.html">More posts</a></span></div>
 
   <div class="hero-fig">
     <svg id="heroSvg" viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -163,7 +224,7 @@
 
   <p>The default answer in distributed training is: average the parameters. Add up the weight vectors, divide by the number of nodes, done. That operation is only correct if the space those parameters live in is <em>flat</em> — if straight-line interpolation between two points is actually the shortest, most meaningful path between them. Policy space, under the Wasserstein metric, is not flat. It's curved, the way the migratory corridors above are curved around geography that doesn't move in a straight line either.</p>
 
-  <h2>Try it: three policies, two ways of combining them</h2>
+  <h2 id="try-it-three-policies-two-ways-of-combining-them"><span class="n">01</span>Try it: three policies, two ways of combining them</h2>
 
   <p>Below are three draggable points — think of them as three policy checkpoints returned by different training nodes. Watch two markers: the <strong>arithmetic mean</strong> (the naive coordinate average) and the <strong>Fréchet mean</strong> (the point that actually minimizes total curved distance to all three, recomputed live via gradient descent as you drag). Turn up "curvature" to make the effect obvious.</p>
 
@@ -172,7 +233,7 @@
     <svg id="meanSvg" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="legend">
       <span><span class="dot" style="background:#c14a72"></span>Policy checkpoint</span>
-      <span><span class="dot" style="background:#6b5296"></span>Arithmetic mean</span>
+      <span><span class="dot" style="background:#b8487a"></span>Arithmetic mean</span>
       <span><span class="dot" style="background:#a1477e"></span>Fréchet mean</span>
     </div>
     <div class="controls">
@@ -193,7 +254,7 @@
 
   <div class="pull-quote">Averaging assumes the space doesn't push back. Wasserstein geometry is what happens once you admit that it does.</div>
 
-  <h2>Compare: what each aggregation rule "sees"</h2>
+  <h2 id="compare-what-each-aggregation-rule-sees"><span class="n">02</span>Compare: what each aggregation rule "sees"</h2>
 
   <div class="figure">
     <div class="toggle-row">
@@ -204,7 +265,7 @@
     <p class="cap" id="compareCap">Treats every checkpoint as a point in flat Euclidean space. Fast, and wrong whenever the geometry is curved.</p>
   </div>
 
-  <h2>Where this connects</h2>
+  <h2 id="where-this-connects"><span class="n">03</span>Where this connects</h2>
 
   <p>This is the same machinery behind <a href="https://jimenasegurabejar.github.io" target="_blank">WassersteinRL</a>: once aggregation is framed as a Schrödinger bridge instead of a mean, the convergence guarantees hold under real heterogeneity — asynchronous nodes, different local data, different training speeds. MonarchButterflyOT is the geometric-aggregation half of that story, worked out on its own: Fréchet means, curved policy space, and exactly where arithmetic averaging quietly breaks.</p>
 
@@ -219,7 +280,7 @@
 }</div>
 
   <footer>
-    Part of <a href="https://jimenasegurabejar.github.io/cortexdreams">Cortex Dreams</a> — research notes by Jimena Segura.
+    Part of the <a href="blog.html">blog</a> — research notes by Jimena Segura.
   </footer>
 
 </div>
@@ -247,7 +308,7 @@
 
   const grad = el('linearGradient', {id:'heroGrad', x1:'0', y1:'0', x2:'1', y2:'0'});
   grad.appendChild(el('stop', {offset:'0%', 'stop-color':'#c9567d'}));
-  grad.appendChild(el('stop', {offset:'100%', 'stop-color':'#6f4fa8'}));
+  grad.appendChild(el('stop', {offset:'100%', 'stop-color':'#c2457a'}));
   const defs = el('defs', {});
   defs.appendChild(grad);
   heroSvg.appendChild(defs);
@@ -263,7 +324,7 @@
 
   heroSvg.appendChild(el('circle', {cx:dest.x, cy:dest.y, r:14, fill:'#a1477e', opacity:0.9}));
   heroSvg.appendChild(el('circle', {cx:dest.x, cy:dest.y, r:24, fill:'none', stroke:'#a1477e', 'stroke-width':0.7, opacity:0.4}));
-  const destLabel = el('text', {x:dest.x, y:dest.y+42, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e', 'letter-spacing':'0.06em'});
+  const destLabel = el('text', {x:dest.x, y:dest.y+42, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95', 'letter-spacing':'0.06em'});
   destLabel.textContent = 'OVERWINTERING SITE';
   heroSvg.appendChild(destLabel);
 
@@ -273,12 +334,12 @@
     g.appendChild(el('path', {d:"M0 0 C 14 -18, 30 -14, 26 2 C 22 16, 8 10, 0 0 Z", fill:c1}));
     g.appendChild(el('path', {d:"M0 0 C -8 10, -16 22, -10 30 C -4 36, 5 28, 0 0 Z", fill:c2, opacity:0.9}));
     g.appendChild(el('path', {d:"M0 0 C 8 10, 16 22, 10 30 C 4 36, -5 28, 0 0 Z", fill:c2, opacity:0.9}));
-    g.appendChild(el('line', {x1:0,y1:0,x2:0,y2:10, stroke:'#6b4a5a', 'stroke-width':1.4}));
+    g.appendChild(el('line', {x1:0,y1:0,x2:0,y2:10, stroke:'#8a3d5f', 'stroke-width':1.4}));
     return g;
   }
 
   const flyers = paths.map((p, i) => {
-    const g = butterflySVG(p.s.x, p.s.y, 0.5, 0, i%2===0 ? '#e8a9be' : '#c3b3e0', i%2===0 ? '#d17b9c' : '#8b76b3');
+    const g = butterflySVG(p.s.x, p.s.y, 0.5, 0, i%2===0 ? '#e8a9be' : '#f5bcd0', i%2===0 ? '#d17b9c' : '#e07aa3');
     heroSvg.appendChild(g);
     return {g, offset: Math.random(), speed: 0.15 + Math.random()*0.08, path: p};
   });
@@ -380,12 +441,12 @@
     const gradId = 'obsGrad';
     const defs = el('defs', {});
     const rg = el('radialGradient', {id:gradId, cx:'50%', cy:'50%', r:'50%'});
-    rg.appendChild(el('stop', {offset:'0%', 'stop-color':'#7552B7', 'stop-opacity': Math.min(0.5, curvature()*0.16)}));
-    rg.appendChild(el('stop', {offset:'100%', 'stop-color':'#7552B7', 'stop-opacity':'0'}));
+    rg.appendChild(el('stop', {offset:'0%', 'stop-color':'#d6457f', 'stop-opacity': Math.min(0.5, curvature()*0.16)}));
+    rg.appendChild(el('stop', {offset:'100%', 'stop-color':'#d6457f', 'stop-opacity':'0'}));
     defs.appendChild(rg);
     meanSvg.appendChild(defs);
     meanSvg.appendChild(el('circle', {cx:obstacle.x, cy:obstacle.y, r:130, fill:`url(#${gradId})`}));
-    meanSvg.appendChild(el('circle', {cx:obstacle.x, cy:obstacle.y, r:4, fill:'#7552B7', opacity:0.35}));
+    meanSvg.appendChild(el('circle', {cx:obstacle.x, cy:obstacle.y, r:4, fill:'#d6457f', opacity:0.35}));
 
     const aMean = arithMean();
     const fMean = frechetMean();
@@ -395,12 +456,12 @@
     points.forEach(p => {
       if (showGeo){
         meanSvg.appendChild(el('path', {d: curvedPath(p, fMean), stroke:'#a1477e', 'stroke-width':1.1, fill:'none', opacity:0.5}));
-        meanSvg.appendChild(el('line', {x1:p.x, y1:p.y, x2:aMean.x, y2:aMean.y, stroke:'#6b5296', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:0.4}));
+        meanSvg.appendChild(el('line', {x1:p.x, y1:p.y, x2:aMean.x, y2:aMean.y, stroke:'#b8487a', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:0.4}));
       }
     });
 
     // arithmetic mean marker
-    meanSvg.appendChild(el('circle', {cx:aMean.x, cy:aMean.y, r:9, fill:'#6b5296', opacity:0.9}));
+    meanSvg.appendChild(el('circle', {cx:aMean.x, cy:aMean.y, r:9, fill:'#b8487a', opacity:0.9}));
     // frechet mean marker
     meanSvg.appendChild(el('circle', {cx:fMean.x, cy:fMean.y, r:9, fill:'#a1477e', opacity:0.95}));
     meanSvg.appendChild(el('circle', {cx:fMean.x, cy:fMean.y, r:16, fill:'none', stroke:'#a1477e', 'stroke-width':0.8, opacity:0.5}));
@@ -464,8 +525,8 @@
     clear(compareSvg);
     const defs = el('defs', {});
     const rg = el('radialGradient', {id:'cObsGrad', cx:'50%', cy:'50%', r:'50%'});
-    rg.appendChild(el('stop', {offset:'0%', 'stop-color':'#7552B7', 'stop-opacity':'0.4'}));
-    rg.appendChild(el('stop', {offset:'100%', 'stop-color':'#7552B7', 'stop-opacity':'0'}));
+    rg.appendChild(el('stop', {offset:'0%', 'stop-color':'#d6457f', 'stop-opacity':'0.4'}));
+    rg.appendChild(el('stop', {offset:'100%', 'stop-color':'#d6457f', 'stop-opacity':'0'}));
     defs.appendChild(rg);
     compareSvg.appendChild(defs);
     compareSvg.appendChild(el('circle', {cx:cObstacle.x, cy:cObstacle.y, r:110, fill:'url(#cObsGrad)'}));
@@ -477,9 +538,9 @@
         y: cPoints.reduce((a,p)=>a+p.y,0)/cPoints.length
       };
       cPoints.forEach(p => {
-        compareSvg.appendChild(el('line', {x1:p.x,y1:p.y,x2:meanPt.x,y2:meanPt.y, stroke:'#6b5296', 'stroke-width':1.3, opacity:0.55}));
+        compareSvg.appendChild(el('line', {x1:p.x,y1:p.y,x2:meanPt.x,y2:meanPt.y, stroke:'#b8487a', 'stroke-width':1.3, opacity:0.55}));
       });
-      compareSvg.appendChild(el('circle', {cx:meanPt.x, cy:meanPt.y, r:11, fill:'#6b5296'}));
+      compareSvg.appendChild(el('circle', {cx:meanPt.x, cy:meanPt.y, r:11, fill:'#b8487a'}));
     } else {
       // approximate frechet by pulling mean away from obstacle
       let mx = cPoints.reduce((a,p)=>a+p.x,0)/cPoints.length;

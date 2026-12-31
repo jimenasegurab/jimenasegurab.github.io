@@ -12,8 +12,15 @@
 
 <style>
   :root{
-    --bg:#FBF1F3; --bg-deep:#F5E1E7; --ink:#3a3a3a; --ink-soft:#757575;
-    --rose:#df91bb; --rose-deep:#b94d91; --purple:#7552b7; --purple-deep:#56358f; --line:#eadcf0;
+    --bg:#fff7fa;
+    --bg-deep:#ffeef4;
+    --ink:#4a1f33;
+    --ink-soft:#8a5470;
+    --rose:#f29bbd;
+    --rose-deep:#d6457f;
+    --purple:#c2457a;
+    --purple-deep:#7a2348;
+    --line:#f6d9e4;
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
@@ -41,10 +48,10 @@
   .math{ font-style:italic; }
   .cap{ font-family:'Inter', sans-serif; font-size:13px; color:var(--ink-soft); text-align:center; margin-top:14px; line-height:1.55; }
 
-  .hero-fig{ margin:36px 0 44px; border-radius:20px; overflow:hidden; background:linear-gradient(160deg, #fdf0f5, #f4ecfb); box-shadow:0 14px 36px rgba(117,82,183,0.12); }
+  .hero-fig{ margin:36px 0 44px; border-radius:20px; overflow:hidden; background:linear-gradient(160deg, #fdf0f5, #fff0f5); box-shadow:0 14px 36px rgba(214,69,127,0.12); }
   .hero-fig svg{ width:100%; height:auto; display:block; }
 
-  .figure{ margin:40px 0; padding:26px 20px 22px; background:#ffffff; border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 30px rgba(117,82,183,0.08); }
+  .figure{ margin:40px 0; padding:26px 20px 22px; background:#ffffff; border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 30px rgba(214,69,127,0.08); }
   .figure svg{ width:100%; height:auto; display:block; }
 
   .controls{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:18px; flex-wrap:wrap; font-family:'Inter', sans-serif; }
@@ -69,7 +76,7 @@
   .stat .label{ font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); }
 
   .pull-quote{ font-size:25px; font-weight:600; font-style:italic; color:var(--purple-deep); text-align:center; line-height:1.35; margin:54px 0; padding:0 16px; }
-  .bibtex-box{ background:#2b2530; color:#e9dcf2; border-radius:12px; padding:22px; font-family:'Courier New', monospace; font-size:13px; overflow-x:auto; line-height:1.6; margin-top:14px; }
+  .bibtex-box{ background:#4a1f33; color:#f8dfe9; border-radius:12px; padding:22px; font-family:'Courier New', monospace; font-size:13px; overflow-x:auto; line-height:1.6; margin-top:14px; }
   hr.sep{ border:none; border-top:1px solid var(--line); margin:56px 0; }
   footer{ font-family:'Inter', sans-serif; font-size:13px; color:var(--ink-soft); text-align:center; margin-top:36px; }
 
@@ -93,17 +100,81 @@
     color:var(--rose-deep);
     transform:translateY(-2px);
   }
+
+  /* ===== baby-pink release theme ===== */
+  body{background:var(--bg) !important;font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;padding:0 24px 120px}
+  p{font-size:15.5px;line-height:1.7;color:#4a2a38}
+  p.lead{font-size:17px}
+  .dek{font-family:"Newsreader",Georgia,serif;font-style:normal;font-weight:300;font-size:29px;line-height:1.3;letter-spacing:-.4px;color:var(--ink);margin:96px 0 34px}
+  .gr-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 40px;font-family:"Inter",sans-serif}
+  .gr-meta b{font-weight:500;color:var(--ink)}
+  h2{font-family:"Newsreader",Georgia,serif;font-weight:300;font-size:35px;line-height:1.14;letter-spacing:-.8px;margin:88px 0 20px;color:var(--ink)}
+  h2 .n{display:block;font:500 11px/1 "Inter",sans-serif;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:14px}
+  h3{font-family:"Newsreader",Georgia,serif;font-weight:300;letter-spacing:-.4px}
+  .figure,.hero-fig{border-radius:14px;box-shadow:none;border:1px solid var(--line);background:#fffafc}
+  .cap{font-size:13px;color:var(--ink-soft)}
+  .pull-quote{font-family:"Newsreader",Georgia,serif;font-weight:300}
+  a{color:var(--rose-deep);border-bottom-color:var(--rose)}
+  .gr-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f7c1d3 center/cover no-repeat;color:#7a2348;text-align:center;font-family:"Inter",sans-serif}
+  .gr-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),rgba(255,255,255,0))}
+  .gr-hero>*{position:relative;z-index:1}
+  .gr-hero a{border-bottom:none}
+  .gr-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+  .gr-nav .group{display:flex;gap:8px}
+  .gr-pill{font:500 13px/1 "Inter",sans-serif;color:#7a2348 !important;text-decoration:none;border:1px solid rgba(122,35,72,.25) !important;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);white-space:nowrap}
+  .gr-pill:hover{background:rgba(255,255,255,.75)}
+  .gr-pill.solid{background:#d6457f;color:#fff !important;border-color:#d6457f !important}
+  .gr-mark{font:400 22px/1 "Newsreader",Georgia,serif;color:#7a2348 !important;letter-spacing:-.3px}
+  .gr-eyebrow{font:500 11px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .gr-hero h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.045em;margin:22px auto 38px;max-width:1100px;color:#7a2348}
+  .gr-toc{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
+  .gr-toc a{color:#7a2348 !important;text-decoration:none}
+  .gr-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+  .gr-toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+  .gr-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .gr-cta a{font:500 13.5px/1 "Inter",sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;background:#d6457f;color:#fff !important}
+  .gr-cta a.ghost{background:rgba(255,255,255,.5);color:#7a2348 !important;border:1px solid rgba(122,35,72,.3) !important}
+  footer{font-family:"Inter",sans-serif;font-size:13px;color:var(--ink-soft)}
+  @media (max-width:820px){.gr-toc{grid-template-columns:1fr;grid-template-rows:none !important;grid-auto-flow:row;gap:6px}.gr-nav .group.left{display:none}.dek{font-size:24px;margin-top:64px}h2{font-size:29px;margin-top:68px}}
+  @media (max-width:480px){.gr-nav{padding:16px}.gr-pill{padding:8px 11px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<header class="gr-hero" style="background-image:url('assets/blog-hero-biologicaldynamicalsystems.jpg')">
+  <nav class="gr-nav">
+    <div class="group left">
+      <a class="gr-pill" href="index.html">Research</a>
+      <a class="gr-pill" href="portfolio.html">Portfolio</a>
+      <a class="gr-pill" href="blog.html">Blog</a>
+    </div>
+    <a class="gr-mark" href="index.html">Jimena Segura</a>
+    <div class="group">
+      <a class="gr-pill solid" href="blog.html">All posts</a>
+    </div>
+  </nav>
+  <div class="gr-eyebrow">Research Notes · 2026</div>
+  <h1>The Growth Curve Has a Dark Side</h1>
+  <ol class="gr-toc" style="grid-template-rows:repeat(3,auto)">
+    <li><a href="#play-with-the-continuous-model"><span>01</span>Play with the continuous model</a></li>
+    <li><a href="#why-iteration-is-different-from-flow"><span>02</span>Why iteration is different from flow</a></li>
+    <li><a href="#the-discrete-version-breaks-differently"><span>03</span>The discrete version breaks differently</a></li>
+    <li><a href="#sensitive-dependence-made-visible"><span>04</span>Sensitive dependence, made visible</a></li>
+    <li><a href="#where-this-connects"><span>05</span>Where this connects</a></li>
+    <li><a href="#further-reading"><span>06</span>Further reading</a></li>
+  </ol>
+  <div class="gr-cta">
+    <a href="#start">Start reading</a>
+    <a class="ghost" href="blog.html">All posts</a>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <a class="back-link" href="https://jimenasegurabejar.github.io/blog">← Back to Cortex Dreams</a>
-
-  <div class="meta">Cortex Dreams · Research Notes</div>
-  <h1>The Growth Curve Has a Dark Side</h1>
-  <p class="dek">Every cellular agriculture pitch deck has the same S-curve: slow start, exponential rise, smooth plateau at capacity. That curve is real. It is also only one regime of a much richer dynamical system — and the same growth rate that makes it beautiful can make it oscillate, or worse, chaotic.</p>
+  <p class="dek" id="start">Every cellular agriculture pitch deck has the same S-curve: slow start, exponential rise, smooth plateau at capacity. That curve is real. It is also only one regime of a much richer dynamical system — and the same growth rate that makes it beautiful can make it oscillate, or worse, chaotic.</p>
+  <div class="gr-meta"><span><b>Jimena Segura</b> · AtheneioLab</span><span>Research notes</span><span><a href="blog.html">More posts</a></span></div>
 
   <div class="hero-fig">
     <svg id="heroSvg" viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -114,7 +185,7 @@
 
   <p>That last sentence is the entire reason the discrete version is worth taking seriously. Continuous time is a modeling convenience — real bioreactor operation is not continuous. Feed-batch and fed-batch protocols add nutrient and remove product on a cycle: daily, or every few generations. The natural object for a system updated once per cycle is not a flow but a map, and the qualitative behavior of maps and flows near a fixed point can differ in a way that has nothing to do with modeling error and everything to do with the mathematics of iteration itself.</p>
 
-  <h2>Play with the continuous model</h2>
+  <h2 id="play-with-the-continuous-model"><span class="n">01</span>Play with the continuous model</h2>
 
   <p>Drag the growth rate and carrying capacity below. In continuous time, this equation is extremely well-behaved: no matter where you start, the population converges smoothly to <span class="math">K</span>. The phase line on the right shows why — there's exactly one stable equilibrium, and every trajectory flows toward it.</p>
 
@@ -133,7 +204,7 @@
 
   <p>Nothing about this model predicts trouble. Trouble shows up when you stop modeling time continuously and start modeling it the way a real bioreactor actually runs: in discrete batches, feeding and harvesting on a cycle rather than continuously. That turns the same growth law into a <em>map</em> instead of a flow — and maps can do things flows can't.</p>
 
-  <h2>Why iteration is different from flow</h2>
+  <h2 id="why-iteration-is-different-from-flow"><span class="n">02</span>Why iteration is different from flow</h2>
 
   <p>The discrete-time analogue is <span class="math">x_{n+1} = f(x_n) = rx_n(1 − x_n)</span>, with <span class="math">x</span> rescaled to <span class="math">[0,1]</span> as a fraction of carrying capacity. It has the same non-trivial fixed point condition, <span class="math">x* = f(x*)</span>, giving <span class="math">x* = 1 − 1/r</span> for <span class="math">r &gt; 1</span>. But stability of a fixed point under iteration is governed by a different criterion than stability of a flow: <span class="math">x*</span> is stable if and only if <span class="math">|f'(x*)| &lt; 1</span>. Computing the derivative, <span class="math">f'(x*) = 2 − r</span>, so the stability condition becomes <span class="math">1 &lt; r &lt; 3</span>.</p>
 
@@ -141,7 +212,7 @@
 
   <div class="pull-quote">A continuous system settles down. Its discrete cousin, run too aggressively, can bifurcate its way into chaos using the exact same growth rate.</div>
 
-  <h2>The discrete version breaks differently</h2>
+  <h2 id="the-discrete-version-breaks-differently"><span class="n">03</span>The discrete version breaks differently</h2>
 
   <p>Replace the flow with the discrete logistic map, <span class="math">x_{n+1} = r · x_n(1 − x_n)</span>, and watch what happens as <span class="math">r</span> crosses a series of thresholds. Below <span class="math">r ≈ 3</span>: a stable population, cycle after cycle. Between roughly 3 and 3.57: the population starts alternating between two, then four, then eight values — period doubling. Past <span class="math">r ≈ 3.57</span>: chaos. Same equation. Same biological growth rate. Wildly different outcome.</p>
 
@@ -163,7 +234,7 @@
 
   <p>This is not a purely academic warning. A batch-fed bioreactor scaled up carelessly — too much nutrient added per cycle relative to the population's actual carrying capacity — moves its effective <span class="math">r</span> to the right along that bifurcation diagram without anyone deciding to do so. What looks like "the culture is being temperamental" is frequently a system that has quietly crossed into a periodic or chaotic regime.</p>
 
-  <h2>Sensitive dependence, made visible</h2>
+  <h2 id="sensitive-dependence-made-visible"><span class="n">04</span>Sensitive dependence, made visible</h2>
 
   <p>The formal signature of chaos is a positive Lyapunov exponent: two trajectories started arbitrarily close together separate at an exponential rate, <span class="math">|δx_n| ≈ |δx_0|e^{λn}</span>, with <span class="math">λ &gt; 0</span>. Below the chaotic threshold, by contrast, nearby trajectories converge — <span class="math">λ &lt; 0</span> — which is exactly why the stable and periodic regimes are experimentally reproducible and the chaotic one is not.</p>
 
@@ -182,11 +253,11 @@
 
   <p>For a process engineer, the practical content of a positive Lyapunov exponent is blunt: in that regime, no amount of improved initial-condition measurement will make the batch outcome predictable, because prediction error grows exponentially with the number of cycles regardless of how precisely the starting state is known. The only lever that helps is moving <span class="math">r</span> itself back below threshold.</p>
 
-  <h2>Where this connects</h2>
+  <h2 id="where-this-connects"><span class="n">05</span>Where this connects</h2>
 
   <p>This dynamical-systems view is the scaffolding underneath <a href="https://jimenasegurabejar.github.io" target="_blank">ProlifOT</a>, which frames the same proliferating populations as an unbalanced optimal transport problem — mass is created, not just moved. The dynamical systems picture here explains <em>why</em> that framing has to allow for regime changes rather than assuming a population is always cleanly converging: any transport-based model of a bioreactor population has to know which regime it's actually in before it can say anything useful about where the mass is going next.</p>
 
-  <h2>Further reading</h2>
+  <h2 id="further-reading"><span class="n">06</span>Further reading</h2>
 
   <p>The logistic equation originates with Pierre-François Verhulst (1838). The discrete map's route to chaos, and its relevance to population biology specifically, was made precise by Robert May's 1976 <em>Nature</em> paper "Simple mathematical models with very complicated dynamics" — still the standard entry point for this material, and the reason the discrete logistic map is a fixture of every dynamical systems course rather than a curiosity.</p>
 
@@ -208,7 +279,7 @@
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
       </a>
-      <a href="https://github.com/jimenasegurabejar" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
+      <a href="https://github.com/jimenasegurab" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
         <svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor">
           <path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.2 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.6A10.5 10.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>
         </svg>
@@ -230,7 +301,7 @@
       </a>
     </div>
 
-    <p style="margin-top:14px;">Part of <a href="https://jimenasegurabejar.github.io/blog">Cortex Dreams</a> — research notes by Jimena Segura.</p>
+    <p style="margin-top:14px;">Part of the <a href="blog.html">blog</a> — research notes by Jimena Segura.</p>
 
     <p style="margin-top:10px;">© Jimena Segura Béjar. All Rights Reserved.</p>
 
@@ -254,7 +325,7 @@
       r: 8 + Math.random()*6,
       phase: Math.random()*Math.PI*2,
       speed: 0.4 + Math.random()*0.5,
-      color: Math.random() > 0.5 ? '#c14a72' : '#6b5296'
+      color: Math.random() > 0.5 ? '#c14a72' : '#b8487a'
     });
   }
   const cellEls = cells.map(c => {
@@ -301,8 +372,8 @@
     const maxN = 100, maxT = 12;
 
     // axes
-    logisticSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
-    logisticSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
+    logisticSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
+    logisticSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
     logisticSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH*(1-K/maxN), x2:plotX+plotW, y2:plotY+plotH*(1-K/maxN), stroke:'#a1477e', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:0.5}));
     const kLabel = el('text', {x:plotX+plotW-4, y:plotY+plotH*(1-K/maxN)-6, 'text-anchor':'end', 'font-family':"'Inter', sans-serif", 'font-size':10, fill:'#a1477e'});
     kLabel.textContent = 'K';
@@ -319,12 +390,12 @@
         if (N < 0) N = 0;
       }
       const d = "M" + pts.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L");
-      logisticSvg.appendChild(el('path', {d, fill:'none', stroke: idx===0?'#c14a72':(idx===1?'#a1477e':'#6b5296'), 'stroke-width':2, opacity:0.85}));
+      logisticSvg.appendChild(el('path', {d, fill:'none', stroke: idx===0?'#c14a72':(idx===1?'#a1477e':'#b8487a'), 'stroke-width':2, opacity:0.85}));
     });
 
     // phase line panel
     const pX = 400, pW = 260, pY = 30, pH = 230;
-    logisticSvg.appendChild(el('line', {x1:pX, y1:pY+pH/2, x2:pX+pW, y2:pY+pH/2, stroke:'#d8c5d0', 'stroke-width':1}));
+    logisticSvg.appendChild(el('line', {x1:pX, y1:pY+pH/2, x2:pX+pW, y2:pY+pH/2, stroke:'#f3c9d9', 'stroke-width':1}));
     for (let i=0;i<=10;i++){
       const N = i*10;
       const x = pX + (N/maxN)*pW;
@@ -341,10 +412,10 @@
     }
     const eqX = pX + (K/maxN)*pW;
     logisticSvg.appendChild(el('circle', {cx:eqX, cy:pY+pH/2, r:7, fill:'#a1477e'}));
-    const eqLabel = el('text', {x:eqX, y:pY+pH/2+24, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':10, fill:'#8a7a8e'});
+    const eqLabel = el('text', {x:eqX, y:pY+pH/2+24, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':10, fill:'#b07f95'});
     eqLabel.textContent = 'stable equilibrium';
     logisticSvg.appendChild(eqLabel);
-    const phaseLabel = el('text', {x:pX+pW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e', 'letter-spacing':'0.04em'});
+    const phaseLabel = el('text', {x:pX+pW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95', 'letter-spacing':'0.04em'});
     phaseLabel.textContent = 'PHASE LINE';
     logisticSvg.appendChild(phaseLabel);
   }
@@ -380,8 +451,8 @@
 
     // left: time series of last 60 iterates
     const plotX=20, plotY=30, plotW=310, plotH=230;
-    mapSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
-    mapSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
+    mapSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
+    mapSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
 
     let x = mapX0;
     const seq = [];
@@ -393,15 +464,15 @@
     pts.forEach((p,i) => {
       if (i % 3 === 0) mapSvg.appendChild(el('circle', {cx:p.x, cy:p.y, r:2.2, fill:'#c14a72', opacity:0.7}));
     });
-    const tsLabel = el('text', {x:plotX+plotW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e', 'letter-spacing':'0.04em'});
+    const tsLabel = el('text', {x:plotX+plotW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95', 'letter-spacing':'0.04em'});
     tsLabel.textContent = 'LAST 60 BATCH CYCLES';
     mapSvg.appendChild(tsLabel);
 
     // right: bifurcation diagram (precomputed sparse, drawn as points)
     const bX = 390, bW = 290, bY = 30, bH = 230;
-    mapSvg.appendChild(el('line', {x1:bX, y1:bY, x2:bX, y2:bY+bH, stroke:'#d8c5d0', 'stroke-width':1}));
-    mapSvg.appendChild(el('line', {x1:bX, y1:bY+bH, x2:bX+bW, y2:bY+bH, stroke:'#d8c5d0', 'stroke-width':1}));
-    const bifLabel = el('text', {x:bX+bW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#8a7a8e', 'letter-spacing':'0.04em'});
+    mapSvg.appendChild(el('line', {x1:bX, y1:bY, x2:bX, y2:bY+bH, stroke:'#f3c9d9', 'stroke-width':1}));
+    mapSvg.appendChild(el('line', {x1:bX, y1:bY+bH, x2:bX+bW, y2:bY+bH, stroke:'#f3c9d9', 'stroke-width':1}));
+    const bifLabel = el('text', {x:bX+bW/2, y:20, 'text-anchor':'middle', 'font-family':"'Inter', sans-serif", 'font-size':11, fill:'#b07f95', 'letter-spacing':'0.04em'});
     bifLabel.textContent = 'BIFURCATION DIAGRAM';
     mapSvg.appendChild(bifLabel);
 
@@ -415,7 +486,7 @@
         xx = rr*xx*(1-xx);
         const px = bX + ((rr-rMin)/(rMax-rMin))*bW;
         const py = bY + bH*(1-xx);
-        dotsGroup.appendChild(el('circle', {cx:px, cy:py, r:0.8, fill:'#6b5296', opacity:0.35}));
+        dotsGroup.appendChild(el('circle', {cx:px, cy:py, r:0.8, fill:'#b8487a', opacity:0.35}));
       }
     }
     mapSvg.appendChild(dotsGroup);
@@ -438,8 +509,8 @@
     clear(lyapunovSvg);
     const r = (+mapR.value)/100;
     const plotX=30, plotY=20, plotW=640, plotH=210;
-    lyapunovSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
-    lyapunovSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#d8c5d0', 'stroke-width':1}));
+    lyapunovSvg.appendChild(el('line', {x1:plotX, y1:plotY, x2:plotX, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
+    lyapunovSvg.appendChild(el('line', {x1:plotX, y1:plotY+plotH, x2:plotX+plotW, y2:plotY+plotH, stroke:'#f3c9d9', 'stroke-width':1}));
 
     const n = 60;
     let xa = 0.3, xb = 0.3 + 0.0001;
@@ -466,12 +537,12 @@
     const dA = "M" + ptsA.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L");
     const dB = "M" + ptsB.map(p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L");
     lyapunovSvg.appendChild(el('path', {d:dA, fill:'none', stroke:'#c14a72', 'stroke-width':1.8, opacity:0.85}));
-    lyapunovSvg.appendChild(el('path', {d:dB, fill:'none', stroke:'#6b5296', 'stroke-width':1.8, opacity:0.85, 'stroke-dasharray': animated ? '0' : '3 3'}));
+    lyapunovSvg.appendChild(el('path', {d:dB, fill:'none', stroke:'#b8487a', 'stroke-width':1.8, opacity:0.85, 'stroke-dasharray': animated ? '0' : '3 3'}));
 
     const legend1 = el('text', {x:plotX+8, y:plotY+16, 'font-family':"'Inter', sans-serif", 'font-size':10.5, fill:'#c14a72'});
     legend1.textContent = 'culture A (x₀ = 0.3000)';
     lyapunovSvg.appendChild(legend1);
-    const legend2 = el('text', {x:plotX+8, y:plotY+30, 'font-family':"'Inter', sans-serif", 'font-size':10.5, fill:'#6b5296'});
+    const legend2 = el('text', {x:plotX+8, y:plotY+30, 'font-family':"'Inter', sans-serif", 'font-size':10.5, fill:'#b8487a'});
     legend2.textContent = 'culture B (x₀ = 0.3001)';
     lyapunovSvg.appendChild(legend2);
   }
