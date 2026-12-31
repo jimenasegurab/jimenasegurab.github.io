@@ -7,7 +7,7 @@
 <meta name="description" content="WassersteinRL replaces the Euclidean average in DiLoCo's outer step with Wasserstein barycenters: robust to adversarial workers, aware of late ones.">
 <meta property="og:title" content="WassersteinRL">
 <meta property="og:description" content="One line of distributed training, read as a step in Wasserstein space.">
-<meta property="og:image" content="https://jimenasegurab.github.io/assets/wassersteinrl-hero.jpg">
+<meta property="og:image" content="https://jimenasegurab.github.io/assets/wassersteinrl-hero-pink.jpg">
 <link rel="icon" type="image/png" href="me.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,23 +28,23 @@ a{color:inherit}
 /* nav */
 .nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
 .nav .group{display:flex;gap:8px}
-.pill{font:500 13px/1 var(--sans);color:#7a2348;text-decoration:none;border:1px solid rgba(122,35,72,.25);padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(6px);white-space:nowrap}
-.pill:hover{background:rgba(255,255,255,.75)}
-.pill.solid{background:#d6457f;color:#fff;border-color:#d6457f}
-.mark{font:400 22px/1 var(--serif);color:#7a2348;text-decoration:none;letter-spacing:-.3px}
+.pill{font:500 13px/1 var(--sans);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.3)}
+.pill.solid{background:#fff;color:#c2457a;border-color:#fff}
+.mark{font:400 22px/1 var(--serif);color:#fff;text-decoration:none;letter-spacing:-.3px}
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f7c1d3 url("assets/wassersteinrl-hero.jpg") center/cover no-repeat;color:#7a2348;text-align:center}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.25),rgba(255,255,255,0))}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#f0a9c4 url("assets/wassersteinrl-hero-pink.jpg") center/cover no-repeat;color:#fff;text-shadow:0 1px 18px rgba(176,52,104,.35);text-align:center}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(214,90,140,.18),rgba(214,90,140,0))}
 .hero>*{position:relative;z-index:1}
 .eyebrow{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
 .hero h1{font:400 clamp(64px,13vw,168px)/0.92 var(--serif);letter-spacing:-.05em;margin:22px 0 38px}
 .toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
-.toc a{text-decoration:none;color:#7a2348}
+.toc a{text-decoration:none;color:#fff}
 .toc a:hover{text-decoration:underline;text-underline-offset:3px}
 .toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.cta a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;background:#d6457f;color:#fff}
-.cta a.ghost{background:rgba(255,255,255,.5);color:#7a2348;border:1px solid rgba(122,35,72,.3)}
+.cta a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;background:#fff;color:#c2457a;text-shadow:none}
+.cta a.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.75)}
 /* article */
 main{background:var(--bg)}
 .col{max-width:640px;margin:0 auto;padding:0 24px}
