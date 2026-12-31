@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WassersteinRL — Jimena Segura</title>
+<meta name="description" content="WassersteinRL replaces the Euclidean average in DiLoCo's outer step with Wasserstein barycenters: robust to adversarial workers, aware of late ones.">
+<meta property="og:title" content="WassersteinRL">
+<meta property="og:description" content="One line of distributed training, read as a step in Wasserstein space.">
+<meta property="og:image" content="https://jimenasegurab.github.io/assets/wassersteinrl-hero.jpg">
+<link rel="icon" type="image/png" href="me.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fffdfa; --paper:#fff7eb; --ink:#32251a; --ink2:#5b4a3c; --mute:#8d7c6c;
+  --line:#ece2d3; --rust:#a63f1f; --ochre:#c9853f; --sand:#d9b48a; --sage:#6f7d5c; --code:rgba(209,153,97,.07);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.nav .group{display:flex;gap:8px}
+.pill{font:500 13px/1 var(--sans);color:#fff7ec;text-decoration:none;border:1px solid rgba(255,247,236,.45);padding:9px 14px;border-radius:999px;background:rgba(40,20,10,.18);backdrop-filter:blur(6px);white-space:nowrap}
+.pill:hover{background:rgba(255,247,236,.14)}
+.pill.solid{background:#fff7ec;color:var(--ink);border-color:#fff7ec}
+.mark{font:400 22px/1 var(--serif);color:#fff7ec;text-decoration:none;letter-spacing:-.3px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;background:#5a1d0e url("assets/wassersteinrl-hero.jpg") center/cover no-repeat;color:#fff7ec;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,10,4,.05),rgba(30,10,4,.35))}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font:400 clamp(64px,13vw,168px)/0.92 var(--serif);letter-spacing:-.05em;margin:22px 0 38px}
+.toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 56px;text-align:left;font-size:14.5px;margin:0 0 46px;padding:0;list-style:none}
+.toc a{text-decoration:none;color:rgba(255,247,236,.96)}
+.toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.toc span{display:inline-block;width:28px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;background:#fff7ec;color:var(--ink)}
+.cta a.ghost{background:transparent;color:#fff7ec;border:1px solid rgba(255,247,236,.6)}
+/* article */
+main{background:var(--bg)}
+.col{max-width:640px;margin:0 auto;padding:0 24px}
+.wide{max-width:1040px;margin:0 auto;padding:0 24px}
+.lede{font:300 31px/1.3 var(--serif);letter-spacing:-.4px;margin:110px auto 48px;color:var(--ink)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:40px}
+.meta b{font-weight:500;color:var(--ink2)}
+article p{margin:0 0 18px;color:#2f2722}
+article p strong{font-weight:600;color:var(--ink)}
+h2{font:300 36px/1.12 var(--serif);letter-spacing:-.9px;margin:96px 0 22px}
+h2 .n{display:block;font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--mute);margin-bottom:14px}
+h3{font:300 24px/1.3 var(--serif);letter-spacing:-.5px;margin:48px 0 14px}
+sup.fn a{font-size:10.5px;color:var(--rust);text-decoration:none;margin-left:1px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:22px 0 26px;color:var(--ink)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.c{color:#9a8471}
+blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:2px solid var(--ochre);font:300 21px/1.45 var(--serif);color:var(--ink2)}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:26px 0;font-size:14.5px}
+.callout b{font-weight:600}
+/* figures */
+figure{margin:52px auto 56px}
+figure.wide{margin:56px auto 60px}
+.figbox{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:22px 22px 14px}
+.figtitle{font:500 13px/1.4 var(--sans);color:var(--ink);margin:0 0 2px}
+.figsub{font-size:12.5px;color:var(--mute);margin:0 0 12px}
+figcaption{font-size:13.5px;line-height:1.55;color:var(--ink2);max-width:640px;margin:14px auto 0;padding:0 2px}
+figcaption b{font-weight:600;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--mute);font-size:11px}
+.axis line,.axis path{stroke:#dccfbd}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.controls label{display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--rust);width:150px}
+button.chip{font:500 12px/1 var(--sans);border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+button.chip:hover{border-color:var(--sand)}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin-top:8px}
+.readout .k{color:var(--mute)}
+.readout .v{font-variant-numeric:tabular-nums;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin:4px 0 6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* table */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--mute);font-size:12.5px;border-bottom:1px solid #d9cbb7}
+tr.group td{font:400 17px var(--serif);color:var(--ink);padding-top:20px;border-bottom:none}
+td.best{font-weight:600;color:var(--rust)}
+td.bad{color:var(--mute)}
+/* refs */
+.cite pre{font-size:12.5px}
+ol.refs{padding-left:22px;font-size:13.5px;color:var(--ink2)}
+ol.refs li{margin-bottom:8px}
+ol.refs a{color:var(--rust);text-decoration:none}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 24px 60px}
+footer .wide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+footer a{text-decoration:none;margin-left:18px}
+footer .word{font:400 26px var(--serif);color:var(--ink);letter-spacing:-.4px}
+@media (max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .toc{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:6px}
+  .nav .group.left{display:none}
+  .lede{font-size:25px;margin-top:72px}
+  h2{font-size:30px;margin-top:72px}
+}
+@media (max-width:480px){.nav{padding:16px}.pill{padding:8px 11px}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="group left">
+    <a class="pill" href="index.html">Research</a>
+    <a class="pill" href="portfolio.html">Portfolio</a>
+    <a class="pill" href="blog.html">Blog</a>
+  </div>
+  <a class="mark" href="index.html">Jimena Segura</a>
+  <div class="group">
+    <a class="pill" href="assets/wassersteinrl-preprint.pdf" target="_blank" rel="noopener">Preprint</a>
+    <a class="pill solid" href="https://github.com/jimenasegurab/wassersteinrl" target="_blank" rel="noopener">Code ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">December 2026</div>
+  <h1>WassersteinRL</h1>
+  <ol class="toc">
+    <li><a href="#intro"><span>01</span>Introduction</a></li>
+    <li><a href="#line"><span>02</span>One line of DiLoCo</a></li>
+    <li><a href="#adversaries"><span>03</span>Adversaries and the W₁ barycenter</a></li>
+    <li><a href="#late"><span>04</span>Late workers and staleness weights</a></li>
+    <li><a href="#results"><span>05</span>Results</a></li>
+    <li><a href="#roadmap"><span>06</span>Roadmap</a></li>
+    <li><a href="#geometry"><span>07</span>Why geometry</a></li>
+  </ol>
+  <div class="cta">
+    <a href="https://github.com/jimenasegurab/wassersteinrl" target="_blank" rel="noopener">Read the code</a>
+    <a class="ghost" href="assets/wassersteinrl-preprint.pdf" target="_blank" rel="noopener">Preprint</a>
+  </div>
+</header>
+
+<main>
+<article>
+<div class="col">
+  <p class="lede">WassersteinRL treats the moment distributed workers agree on a model as a step in Wasserstein space. Read that way, one line of DiLoCo becomes three separate choices, and each has a better answer than the average: robust to workers that lie, and aware of workers that are late.</p>
+  <div class="meta"><span><b>Jimena Segura</b> · AtheneioLab</span><span>~16 min read</span><span>Code: <a href="https://github.com/jimenasegurab/wassersteinrl">jimenasegurab/wassersteinrl</a></span></div>
+
+  <h2 id="intro"><span class="n">01</span>Introduction</h2>
+  <p>The largest models are trained in a single building, on machines that are identical, connected by fast cables and owned by one organisation. That arrangement is a choice, not a law. A growing body of work, from DiLoCo<sup class="fn"><a href="#r1">1</a></sup> to OpenDiLoCo<sup class="fn"><a href="#r2">2</a></sup> and the INTELLECT models<sup class="fn"><a href="#r3">3</a></sup>, shows that you can train across continents if workers talk rarely: each one takes hundreds of optimiser steps on its own, then everyone meets to agree on a new shared model.</p>
+  <p>The meeting is where the interesting things happen. In a data centre the workers are honest, on time and similar. On the open internet none of that holds. A machine can be faulty, or an operator can be adversarial. A slow node can send an update computed from a model that is several rounds out of date. The data each worker sees can drift while training runs. Every one of these problems enters the model through the same door: the rule that turns many updates into one.</p>
+  <p>In OpenDiLoCo that rule is the Euclidean average. This post explains why the average is a particular point in a larger geometric space of rules, what that space looks like, and what you gain by moving to other points in it. The short version:</p>
+  <div class="callout">
+    <b>The outer step of DiLoCo is a JKO step</b>, the basic move of a gradient flow in Wasserstein space. The all-reduce average is the W₂ barycenter of the workers' updates. Changing the transport cost to W₁ gives the geometric median, which survives any minority of adversarial workers; one sign-flipped worker out of eight makes the average diverge in every seed we ran, while the median loses under two points of accuracy. Changing the weights to decay with staleness gives a W₂ barycenter that beats both counting late workers equally and throwing them away.
+  </div>
+  <p>Everything below is backed by a small library you can drop into OpenDiLoCo, a preprint with full proofs, and a simulation that runs on a laptop in about five minutes. The simulation is deliberately small; the last sections are explicit about what it does and does not show.</p>
+
+  <h2 id="line"><span class="n">02</span>One line of DiLoCo</h2>
+  <p>A DiLoCo round has two loops. In the inner loop, each of $n$ workers starts from the shared model $\theta_t$ and runs $H$ steps of AdamW on its own data, arriving at $\theta_i^{(H)}$. It then reports the difference $u_i = \theta_t - \theta_i^{(H)}$, called a <strong>pseudo-gradient</strong>: the direction this worker would like the model to move. In the outer loop the pseudo-gradients are combined into one vector $g_t$ and handed to an outer optimiser, Nesterov SGD in practice.</p>
+  <p>In OpenDiLoCo the combination is a single call:</p>
+<pre><code><span class="c"># OpenDiLoCo, Algorithm 1, line 15</span>
+for param in model.parameters():
+    dist.all_reduce(param.grad, op=ReduceOp.AVG)
+outer_optimizer.step()</code></pre>
+  <p>That call is the subject of this post.</p>
+
+  <h3>The outer step lives in Wasserstein space</h3>
+  <p>Identify a model $\theta \in \mathbb{R}^d$ with the probability measure that puts all its mass on $\theta$, the Dirac $\delta_\theta$. The 2-Wasserstein distance between two such measures is just the Euclidean distance between their locations, $W_2(\delta_a,\delta_b) = \|a-b\|$. Now recall the JKO scheme of Jordan, Kinderlehrer and Otto<sup class="fn"><a href="#r4">4</a></sup>, which builds gradient flows in the space of probability measures one implicit step at a time:</p>
+  <p>$$\rho_{t+1} \in \arg\min_{\rho}\; \mathcal{F}(\rho) + \frac{1}{2\eta} W_2^2(\rho,\rho_t).$$</p>
+  <p>Take $\mathcal{F}(\rho) = \int \langle g, x\rangle\, d\rho(x)$ and restrict to Diracs. The objective becomes $\langle g,\theta\rangle + \|\theta-\theta_t\|^2/2\eta$, minimised at $\theta_t - \eta g$. That is the outer SGD step. Nothing about this is deep on its own; its value is that it gives the aggregation a home. The vector $g$ has to be built from $n$ workers, each of which hands back a measure. Combining measures in Wasserstein space has a name, the barycenter problem of Agueh and Carlier<sup class="fn"><a href="#r5">5</a></sup>:</p>
+  <p>$$\nu^\star \in \arg\min_{\nu}\; \sum_{i=1}^n w_i\, W_p^p(\nu, \mu_i).$$</p>
+  <p>For Diracs with $p=2$, the barycenter is $\delta_{\bar u}$ with $\bar u = \sum_i w_i u_i$. With uniform weights, that is exactly <code>all_reduce(AVG)</code>. So the line above is a specific answer to three questions at once: what each worker hands back (a point), which transport cost combines them ($W_2$), and how much each worker counts (equally). Each answer can be changed on its own, and each change has a precise consequence.</p>
+
+  <h3>What the average gets wrong about spread</h3>
+  <p>Suppose workers report not just a direction but how sure they are: a Gaussian $\mathcal N(m_i, s_i^2)$ per coordinate. Two natural ways to combine them disagree. The first averages the moments, which is what you get if you pool everyone's samples and refit a Gaussian. The second takes the $W_2$ barycenter, which averages the means and, coordinate by coordinate, the standard deviations. The two give the same centre but different spreads, and the gap has a closed form: averaging second moments gives a variance of $\bar s^2 + \operatorname{Var}(s)$, while the barycenter gives $\bar s^2$. Pooling makes the consensus more uncertain than the workers whenever the workers disagree about their scale.</p>
+</div>
+
+<figure class="wide">
+  <div class="figbox">
+    <div class="grid2">
+      <div>
+        <p class="figtitle">Two workers, one consensus</p>
+        <p class="figsub">Same mean, different confidence. Drag the sliders.</p>
+        <svg id="figSpread" viewBox="0 0 560 280"></svg>
+        <div class="legend"><span><i style="background:#cdbba5"></i>workers</span><span><i style="background:var(--ochre)"></i>moment average</span><span><i style="background:var(--rust)"></i>W₂ barycenter</span></div>
+      </div>
+      <div>
+        <div class="controls" style="flex-direction:column;align-items:flex-start;margin-top:40px">
+          <label>worker A, σ <input id="sA" type="range" min="0.2" max="2" step="0.01" value="0.4"></label>
+          <label>worker B, σ <input id="sB" type="range" min="0.2" max="2" step="0.01" value="1.6"></label>
+        </div>
+        <div class="readout" id="spreadOut"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 1.</b> Averaging second moments inflates the variance by exactly the variance of the workers' standard deviations. The W₂ barycenter does not. With equal scales the two rules coincide; they separate as the workers disagree. This identity is part (b) of the preprint's first theorem and is checked in the test suite against the closed-form W₂ distance between Gaussians.</figcaption>
+</figure>
+
+<div class="col">
+  <p>For point masses there is an analogous statement. If you treat the workers as a mixture, $\bar\mu = \tfrac1n\sum_i\delta_{u_i}$, the mixture sits at squared $W_2$ distance $\sigma^2 = \tfrac1n\sum_i\|u_i-\bar u\|^2$ from the barycenter: the bias of linear averaging is the dispersion of the workers. It is small when workers agree and large exactly when it matters, when data are non-IID or drifting. These are the first two pieces of the theory. The next two are about what happens when workers misbehave.</p>
+
+  <h2 id="adversaries"><span class="n">03</span>Adversaries and the W₁ barycenter</h2>
+  <p>Before going further, one fact that is easy to get wrong. For point masses, the $W_2$ barycenter is the weighted mean. It is therefore exactly as fragile as the mean: a single worker that reports a huge vector drags the barycenter as far as it likes. Robustness does not come from "being Wasserstein". It comes from the cost.</p>
+  <p>Replace $W_2^2$ by $W_1$. For Diracs, the barycenter objective becomes $\sum_i w_i\|z - u_i\|$, and its minimiser is the <strong>geometric median</strong> of the pseudo-gradients: the point that minimises the sum of distances rather than the sum of squared distances<sup class="fn"><a href="#r6">6</a></sup>. Squared distances reward outliers for being far away; plain distances do not. Weiszfeld's algorithm computes it with a few reweighted averages.</p>
+  <p>The figure below makes this concrete. Eight honest workers sit in a cloud. Drag the red adversary anywhere, or add more.</p>
+</div>
+
+<figure class="wide">
+  <div class="figbox">
+    <div class="grid2">
+      <div>
+        <p class="figtitle">Mean against median</p>
+        <p class="figsub">Drag the red points. Honest workers in sand.</p>
+        <svg id="figByz" viewBox="0 0 560 360" style="touch-action:none;cursor:grab"></svg>
+        <div class="legend"><span><i style="background:#c9b79f;height:8px;width:8px;border-radius:50%"></i>honest</span><span><i style="background:var(--rust);height:8px;width:8px;border-radius:50%"></i>adversarial</span><span><i style="background:#5b4a3c"></i>mean (W₂)</span><span><i style="background:var(--sage)"></i>geometric median (W₁)</span></div>
+      </div>
+      <div>
+        <div class="controls" style="margin-top:40px">
+          <button class="chip" id="addAdv">Add adversary</button>
+          <button class="chip" id="rmAdv">Remove</button>
+          <button class="chip" id="farAdv">Send them far</button>
+        </div>
+        <div class="readout" id="byzOut"></div>
+        <p style="font-size:13px;color:var(--ink2);margin-top:16px">The dashed circle is the guarantee from the theorem: with a fraction $\beta$ of adversaries, the median stays within $C_\beta\, r$ of the honest centre, where $r$ is the honest spread.</p>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 2.</b> The mean moves by $1/n$ of whatever the adversary sends, without limit. The geometric median moves only while the adversary is close; once it is far, pushing further does nothing. With four adversaries out of twelve points, the median still stays inside the dashed circle. At half or more, no rule can tell honest from dishonest.</figcaption>
+</figure>
+
+<div class="col">
+  <p>The guarantee behind the dashed circle is clean enough to state in one line. Suppose a fraction $\beta < 1/2$ of the workers is adversarial and every honest update lies within distance $r$ of some point $y$. Then, whatever the adversaries send, the geometric median $z^\star$ satisfies</p>
+  <p>$$\|z^\star - y\| \le \frac{1-\beta}{\sqrt{1-2\beta}}\; r.$$</p>
+  <p>The proof fits in a paragraph. If $z^\star$ were farther than that from $y$, then from $z^\star$ every honest point would lie inside a narrow cone pointing toward $y$. Moving $z^\star$ a little toward $y$ would shorten each honest distance at a rate close to one, while each adversary could lengthen its distance at a rate of at most one. With more honest workers than adversaries, the total would go down, contradicting optimality. Working out the cone angle gives the constant. The result is a version of Minsker's lemma<sup class="fn"><a href="#r7">7</a></sup> and sits at the core of geometric-median aggregation in Byzantine-robust learning<sup class="fn"><a href="#r8">8</a></sup><sup class="fn"><a href="#r9">9</a></sup>.</p>
+  <p>Two properties matter for training large models. First, the constant does not depend on the dimension $d$. That is the difference between a rule you can use on a model with billions of parameters and one you cannot; coordinate-wise rules such as the coordinate median pay a price that grows with $d$. Second, the price is set by the honest disagreement $r$, not by the adversary's magnitude. The median pays for how much the honest workers disagree. The mean pays for how loud the liar is.</p>
+  <p>The breakdown point follows directly. The geometric median tolerates up to $\lfloor (n-1)/2\rfloor$ adversaries out of $n$; the mean tolerates none. For eight workers, that is three against zero.</p>
+
+  <h2 id="late"><span class="n">04</span>Late workers and staleness weights</h2>
+  <p>The second failure is quieter. In a heterogeneous network, some workers finish their inner loop late. By the time a slow worker reports, the shared model has moved on, and its pseudo-gradient was computed from a model that is $s_i$ rounds old. There are two obvious policies. Count everyone equally, which is what the average does, or wait for nobody and drop late updates. Both are wrong, in opposite directions.</p>
+  <p>Inside the barycenter, the natural knob is the weights. WassersteinRL uses</p>
+  <p>$$w_i(\lambda) = \frac{e^{-\lambda s_i}}{\sum_k e^{-\lambda s_k}},$$</p>
+  <p>so $\lambda = 0$ is the average and $\lambda\to\infty$ keeps only the freshest workers. The preprint proves that the error of the aggregate splits into two terms that move in opposite directions as $\lambda$ grows. The <strong>bias</strong> comes from the gap between an old model and the current one, and is bounded by a constant times $\bar s(\lambda)^2$, the squared weighted staleness; it can only go down as $\lambda$ increases. The <strong>variance</strong> comes from the noise in each worker's update, and scales with $\sum_i w_i^2$, the inverse of the effective number of workers; it can only go up. The monotonicity is a two-line calculation: the derivative of $\bar s$ is minus the weighted variance of the staleness, and the derivative of $\sum_i w_i^2$ is a covariance between two oppositely ordered quantities, which Chebyshev's sum inequality makes non-negative.</p>
+  <p>So the best $\lambda$ is generally in the middle. Where exactly depends on how stale the stragglers are relative to how noisy the updates are. The figure lets you set that ratio.</p>
+</div>
+
+<figure class="wide">
+  <div class="figbox">
+    <div class="grid2">
+      <div>
+        <p class="figtitle">The bias–variance trade-off of staleness weights</p>
+        <p class="figsub">Eight workers with staleness 0, 0, 0, 0, 1, 2, 3, 5 rounds (the setting of the experiments).</p>
+        <svg id="figStale" viewBox="0 0 560 300"></svg>
+        <div class="legend"><span><i style="background:var(--ochre)"></i>bias²</span><span><i style="background:var(--sage)"></i>variance</span><span><i style="background:var(--rust)"></i>total</span></div>
+      </div>
+      <div>
+        <div class="controls" style="margin-top:40px">
+          <label>staleness cost / noise <input id="kappa" type="range" min="-2" max="1.5" step="0.01" value="-0.6"></label>
+        </div>
+        <div class="readout" id="staleOut"></div>
+        <p class="figsub" style="margin-top:16px">Weights at the optimal λ</p>
+        <svg id="figW" viewBox="0 0 300 120"></svg>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 3.</b> The bound of the staleness theorem as a function of λ. Uniform averaging (λ = 0) minimises variance and pays the full staleness bias; dropping late workers (λ large) removes the bias but throws away half the information. When noise dominates, the optimum moves toward the average; when models move fast between rounds, it moves toward dropping. This plots the bound, not a measurement; the measured results are in Section 05.</figcaption>
+</figure>
+
+<div class="col">
+  <p>Under a smoothness assumption, the bound turns into a convergence statement for the outer loop through the standard analysis of SGD with biased gradients<sup class="fn"><a href="#r10">10</a></sup>: an optimisation term that shrinks as rounds accumulate, a variance term proportional to $\sum_i w_i^2$, and a bias floor proportional to $\bar s(\lambda)^2$ that does not shrink. That floor is the formal version of a familiar experience. Stale updates do not just slow training down; past a point they stop it from getting better.</p>
+
+  <h3>The implementation</h3>
+  <p>All of this has to fit into an existing training loop without changing anything else. The library exposes one function, a drop-in replacement for the all-reduce:</p>
+<pre><code>from wassersteinrl import outer_reduce_, GeometricMedian, WassersteinBarycenter
+
+<span class="c"># Byzantine-robust: W1 barycenter of the pseudo-gradients</span>
+outer_reduce_(model.parameters(), GeometricMedian())
+
+<span class="c"># straggler-aware: W2 barycenter with weights exp(-lam * staleness)</span>
+outer_reduce_(model.parameters(), WassersteinBarycenter(lam=0.5),
+              staleness=rounds_since_my_start_model)
+
+outer_optimizer.step()   <span class="c"># unchanged</span></code></pre>
+  <p>For the mean, <code>outer_reduce_</code> calls <code>all_reduce(AVG)</code> directly, and a four-process test checks that the result is identical to OpenDiLoCo's. For other rules, it all-gathers the flattened pseudo-gradients, runs the same deterministic aggregation on every rank, and writes the result back into <code>param.grad</code>, so the outer optimiser never knows anything changed. The test also checks that the median is bit-identical across ranks, which matters: if two ranks disagree about the consensus, the replicas drift apart.</p>
+  <p>The cost is honest to state. An all-gather moves $n$ times more data than an all-reduce. DiLoCo synchronises once every several hundred inner steps, which is the regime where that overhead is tolerable, but at large $n$ it is the main engineering problem, and Section 06 is mostly about it.</p>
+
+  <h2 id="results"><span class="n">05</span>Results</h2>
+  <p>We test each prediction in a simulation of DiLoCo built to isolate it. Eight workers train a classifier on a 10-class problem with non-IID shards: each worker sees mostly three classes, so the workers genuinely disagree. Each round, every worker takes 20 AdamW steps, then the outer Nesterov optimiser (learning rate 0.7, momentum 0.9) applies the aggregate. We run 60 rounds and three seeds, and report test accuracy after the last round. The whole study takes about five minutes on a CPU, and the script that produced every number here is in the repository.</p>
+
+  <h3>Adversarial workers</h3>
+  <p>Adversaries send their honest update with the sign flipped and multiplied by five, a crude but standard attack that pushes the model away from where the honest workers want to go.</p>
+</div>
+
+<figure class="wide">
+  <div class="figbox">
+    <div class="grid2">
+      <div>
+        <p class="figtitle">Final accuracy, by number of adversaries</p>
+        <p class="figsub">% test accuracy after 60 rounds, mean ± std over 3 seeds</p>
+        <svg id="figAcc" viewBox="0 0 520 300"></svg>
+        <div class="legend"><span><i style="background:#5b4a3c"></i>Euclidean mean</span><span><i style="background:var(--sage)"></i>W₁ barycenter</span></div>
+      </div>
+      <div>
+        <p class="figtitle">Test loss over training</p>
+        <p class="figsub">log scale; one panel per number of adversaries</p>
+        <div id="lossPanels" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 4.</b> With every worker honest, the robust rule costs 0.1 points. One adversary out of eight is enough to make the average diverge in all three seeds; its loss climbs by orders of magnitude. The W₁ barycenter loses 1.9 points at one adversary and degrades gradually to three, the most the theory allows for eight workers.</figcaption>
+</figure>
+
+<div class="col">
+  <p>The shape of these curves is what the theory predicts. The average has a breakdown point of zero, so one adversary is not a small perturbation but a total failure. The median's degradation tracks the growth of the constant $C_\beta$, which goes from about 1.01 at one adversary in eight to 1.25 at three. It never diverged in any seed.</p>
+
+  <h3>Late workers</h3>
+  <p>Four of the eight workers now start each round from a model that is 1, 2, 3 and 5 rounds old, and their pseudo-gradients are applied to the current model. We also run a drifting version in which the class means rotate slowly over time. Rotation moves the data without making the problem easier or harder, so any change in accuracy is due to the drift and not to a change in difficulty.</p>
+</div>
+
+<figure class="wide">
+  <div class="figbox">
+    <p class="figtitle">Final accuracy with four of eight workers late</p>
+    <p class="figsub">% test accuracy, mean ± std over 3 seeds</p>
+    <svg id="figLate" viewBox="0 0 1000 280"></svg>
+    <div class="legend"><span><i style="background:#d9c3a5"></i>static data</span><span><i style="background:var(--rust)"></i>drifting data</span></div>
+  </div>
+  <figcaption><b>Figure 5.</b> Counting stale updates equally costs about six points against the staleness-weighted barycenter. Throwing them away costs about two. Both endpoints of the trade-off are worse than a λ in between, as the theorem allows.</figcaption>
+</figure>
+
+<div class="col">
+  <p>The table collects every number. One caution about reading it: with three seeds, the seed-to-seed standard deviation is three to four points, so the two-point gap between λ = 0.5 and dropping late workers is a consistent trend across settings, not a statistically established difference. The six-point gap to the average, and the divergence of the average under attack, are well outside the noise.</p>
+</div>
+
+<figure class="wide">
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead><tr><th>Setting</th><th>Euclidean mean</th><th>W₁ barycenter</th><th>Drop late</th><th>W₂ bary., λ = 0.5</th><th>W₂ bary., λ = 1</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <figcaption><b>Table 1.</b> Test accuracy (%) after 60 rounds, mean ± std over 3 seeds. Dashes mark rules not run in a setting. "Diverged" means the test loss exceeded 100 at the end of training.</figcaption>
+</figure>
+
+<div class="col">
+  <h2 id="roadmap"><span class="n">06</span>Roadmap</h2>
+  <p>The simulation answers the question it was built for: do the predictions of the theory show up when you actually train? They do. It does not answer whether they survive at scale, and that is what comes next.</p>
+  <p><strong>A real model inside a real loop.</strong> The next experiment runs <code>outer_reduce_</code> inside OpenDiLoCo and prime-rl on a language model, with workers on separate machines. The aim is to measure two things the simulation cannot: the wall-clock overhead of the all-gather, and whether staleness-weighted barycenters still help when the inner loop is a transformer.</p>
+  <p><strong>Cheaper robust aggregation.</strong> The all-gather is the price of the median. Two routes look promising: computing the median over compressed pseudo-gradients, which DiLoCo-style training already tolerates well, and computing it over shards of the parameter vector with a final consistency step. Either would bring the communication back toward an all-reduce.</p>
+  <p><strong>Stronger adversaries.</strong> A sign flip is easy to catch. An adversary that knows the aggregation rule can try to sit just inside the honest cloud and push consistently in one direction. The theory bounds how far that can move the model per round; the experiments should measure how much it accumulates over many.</p>
+  <p><strong>Both failures at once.</strong> In practice, adversaries and stragglers coexist. The natural rule is a weighted geometric median, a W₁ barycenter with staleness weights, which the library already supports. Its theory, combining the cone argument with the bias–variance split, is the first extension of the preprint.</p>
+  <p><strong>Spread and Schrödinger bridges.</strong> Figure 1 showed that if workers report uncertainty, the W₂ barycenter combines it correctly where averaging does not. With entropic regularisation, each outer step between measures with spread becomes a Schrödinger bridge step<sup class="fn"><a href="#r11">11</a></sup>, computable with Sinkhorn iterations<sup class="fn"><a href="#r12">12</a></sup>. The preprint uses this as a framework rather than a theorem. Proving a convergence rate for entropic outer steps with asynchronous, stale marginals is the main open problem it leaves, and the companion project <a href="neuralbutterflyot-blog.html">NeuralButterflyOT</a> attacks a neighbouring version of it, with inexact neural JKO steps and non-stationary data.</p>
+
+  <h2 id="geometry"><span class="n">07</span>Why geometry</h2>
+  <p>It is tempting to read this work as a bag of robust-statistics tricks applied to distributed training, and the tricks themselves are old: the geometric median is from 1937, the barycenter problem from 2011. The point of the geometric framing is different. It says that the moment workers agree is a step of a gradient flow on a space of probability measures, and that every aggregation rule is a choice of how to take that step. Once you see it that way, you stop asking "is the average good enough?" and start asking which geometry your training actually lives in.</p>
+  <p>That question gets more important as training leaves the data centre. A training run spread across thousands of machines owned by different people will always have some that are wrong, some that are slow, and some whose data look nothing like the rest. Under those conditions the Euclidean average is not a neutral default. It is a decision to trust every worker equally and completely. Wasserstein geometry gives a principled set of alternatives, each with a guarantee attached, and a single place in the training loop to plug them in.</p>
+  <p>I came to optimal transport through biology, by trying to describe how populations of cells move through state space, long before I knew the formal literature. The same mathematics that tells you how a population of cells flows from one day to the next tells you how a population of workers should agree on a model. That this is one theory and not two is, to me, the most interesting thing about it.</p>
+</div>
+
+<div class="col cite">
+  <h2><span class="n">Citation</span>Cite this work</h2>
+<pre><code>@misc{segura2026wassersteinrl,
+  title  = {WassersteinRL: A Geometric Theory of Distributed
+            Policy Optimisation via Schr\"odinger Bridges},
+  author = {Segura, Jimena},
+  year   = {2026},
+  month  = {December},
+  note   = {Preprint},
+  url    = {https://github.com/jimenasegurab/wassersteinrl}
+}</code></pre>
+
+  <h2><span class="n">References</span>References</h2>
+  <ol class="refs">
+    <li id="r1">Douillard, A. et al. (2023). DiLoCo: Distributed low-communication training of language models. <a href="https://arxiv.org/abs/2311.08105">arXiv:2311.08105</a>.</li>
+    <li id="r2">Jaghouar, S., Ong, J. M. and Hagemann, J. (2024). OpenDiLoCo: An open-source framework for globally distributed low-communication training. <a href="https://arxiv.org/abs/2407.07852">arXiv:2407.07852</a>.</li>
+    <li id="r3">Jaghouar, S. et al. (2024). INTELLECT-1 technical report. <a href="https://arxiv.org/abs/2412.01152">arXiv:2412.01152</a>.</li>
+    <li id="r4">Jordan, R., Kinderlehrer, D. and Otto, F. (1998). The variational formulation of the Fokker–Planck equation. <i>SIAM Journal on Mathematical Analysis</i>, 29(1), 1–17.</li>
+    <li id="r5">Agueh, M. and Carlier, G. (2011). Barycenters in the Wasserstein space. <i>SIAM Journal on Mathematical Analysis</i>, 43(2), 904–924.</li>
+    <li id="r6">Weiszfeld, E. (1937). Sur le point pour lequel la somme des distances de n points donnés est minimum. <i>Tôhoku Mathematical Journal</i>, 43, 355–386.</li>
+    <li id="r7">Minsker, S. (2015). Geometric median and robust estimation in Banach spaces. <i>Bernoulli</i>, 21(4), 2308–2335.</li>
+    <li id="r8">Chen, Y., Su, L. and Xu, J. (2017). Distributed statistical machine learning in adversarial settings: Byzantine gradient descent. <i>Proc. ACM Meas. Anal. Comput. Syst.</i>, 1(2).</li>
+    <li id="r9">Pillutla, K., Kakade, S. M. and Harchaoui, Z. (2022). Robust aggregation for federated learning. <i>IEEE Transactions on Signal Processing</i>, 70, 1142–1154.</li>
+    <li id="r10">Ajalloeian, A. and Stich, S. U. (2020). On the convergence of SGD with biased gradients. <a href="https://arxiv.org/abs/2008.00051">arXiv:2008.00051</a>.</li>
+    <li id="r11">Léonard, C. (2014). A survey of the Schrödinger problem and some of its connections with optimal transport. <i>Discrete and Continuous Dynamical Systems – A</i>, 34(4), 1533–1574.</li>
+    <li id="r12">Cuturi, M. (2013). Sinkhorn distances: Lightspeed computation of optimal transport. <i>NeurIPS</i>.</li>
+  </ol>
+</div>
+</article>
+</main>
+
+<footer>
+  <div class="wide">
+    <span class="word">Jimena Segura</span>
+    <span>© 2026 · <a href="index.html">Research</a><a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="https://github.com/jimenasegurab">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+const DATA={"curves":{"clean/mean":[1.8639,1.9398,1.8508,1.677,1.3568,1.1445,0.9583,0.7501,0.6432,0.6926,0.6041,0.6308,0.5923,0.5559,0.5723,0.5761,0.6252,0.6114,0.596,0.6635,0.5819,0.6221,0.6101,0.5531,0.581,0.5684,0.5741,0.5576,0.6166,0.5977,0.5593,0.5491,0.519,0.5552,0.5112,0.6425,0.5615,0.5173,0.5267,0.5432,0.5592,0.6004,0.5265,0.5609,0.5664,0.5391,0.6201,0.6343,0.6002,0.567,0.5792,0.577,0.579,0.5701,0.563,0.5328,0.5816,0.5376,0.5737,0.5337],"clean/w1_median":[1.8931,2.0901,1.9685,1.7473,1.3951,1.1648,0.9975,0.7996,0.6754,0.7225,0.625,0.6482,0.5946,0.5617,0.5746,0.5796,0.6335,0.6135,0.6012,0.6811,0.5908,0.6291,0.6246,0.5664,0.597,0.5814,0.5805,0.5651,0.6253,0.5954,0.5527,0.5487,0.5278,0.5607,0.5192,0.6445,0.572,0.5255,0.5288,0.5526,0.5585,0.6034,0.5249,0.5696,0.585,0.5573,0.6275,0.6384,0.5982,0.573,0.5916,0.5804,0.5767,0.5648,0.5646,0.5348,0.5877,0.5424,0.577,0.5388],"byzantine/mean/f=1":[2.2011,2.756,3.555,5.1045,7.1758,9.4443,12.5223,16.372,19.7475,23.9967,31.4331,37.3725,44.0387,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0],"byzantine/w1_median/f=1":[1.9492,2.1907,2.2206,2.0627,1.6642,1.3697,1.2016,1.0068,0.8209,0.8853,0.7899,0.8287,0.709,0.6993,0.675,0.6235,0.6768,0.6594,0.6578,0.7598,0.6546,0.6987,0.6976,0.652,0.7281,0.6997,0.6886,0.6556,0.7125,0.6874,0.6543,0.6243,0.6232,0.6287,0.5615,0.6622,0.6088,0.5917,0.5975,0.6154,0.6397,0.6378,0.5688,0.6161,0.6378,0.6204,0.6601,0.6839,0.6251,0.6137,0.6668,0.7105,0.6749,0.6118,0.5893,0.5956,0.654,0.6179,0.6719,0.6277],"byzantine/mean/f=2":[2.6195,3.4424,5.8858,10.9364,22.0735,39.1649,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0],"byzantine/w1_median/f=2":[1.9908,2.3597,2.5925,2.3577,1.9074,1.5377,1.3776,1.2046,1.0196,1.059,0.9712,0.986,0.8964,0.8574,0.8026,0.7174,0.7867,0.7401,0.7703,0.8687,0.6959,0.7341,0.7631,0.6788,0.7958,0.7819,0.8075,0.7722,0.8392,0.8133,0.7452,0.6902,0.7213,0.7244,0.643,0.799,0.7688,0.7429,0.7278,0.752,0.7434,0.7257,0.647,0.7221,0.7285,0.7485,0.7658,0.8191,0.7536,0.6976,0.7506,0.7467,0.7715,0.7404,0.6691,0.6668,0.754,0.7674,0.8133,0.7578],"byzantine/mean/f=3":[3.0213,5.7232,15.0281,35.6635,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0,50.0],"byzantine/w1_median/f=3":[2.13,2.3141,2.6815,2.9391,2.823,2.5992,2.3965,2.1604,1.853,1.7595,1.6787,1.6675,1.4734,1.4936,1.3701,1.2926,1.3324,1.2894,1.3521,1.4291,1.2822,1.4217,1.5468,1.5145,1.5757,1.631,1.5341,1.4158,1.6161,1.5575,1.4636,1.3753,1.4439,1.3483,1.1955,1.2993,1.2137,1.2085,1.2771,1.3072,1.4289,1.378,1.3324,1.381,1.4863,1.4564,1.6039,1.6955,1.5706,1.5285,1.5312,1.4883,1.5694,1.6453,1.6704,1.8235,1.9675,1.9733,1.7777,1.662],"stale/mean/drift=0.0":[1.8639,2.1224,2.6919,3.2978,3.3765,3.2373,3.2323,3.0025,2.6993,2.552,1.9867,1.72,1.6259,1.6291,1.939,1.874,1.8571,1.69,1.6393,1.5927,1.4475,1.5548,1.6134,1.4918,1.6439,1.7699,1.7445,1.7195,1.6093,1.4366,1.3378,1.1416,0.9811,0.9572,0.9409,1.2256,1.4342,1.4352,1.3388,1.2362,1.1195,1.0548,1.0707,1.1989,1.2124,1.0091,0.8413,0.7966,0.8939,1.1671,1.4926,1.5756,1.3322,1.1069,0.8732,0.8363,0.9209,1.0158,1.0693,0.9452],"stale/drop_late/drift=0.0":[1.8639,2.3747,2.3913,2.086,1.6455,1.3958,1.1815,0.9686,0.816,0.873,0.8152,0.7937,0.7568,0.7088,0.7029,0.7285,0.7786,0.7346,0.771,0.8793,0.7503,0.7848,0.8043,0.7043,0.76,0.7265,0.7742,0.7297,0.8137,0.7827,0.6846,0.6614,0.679,0.6905,0.606,0.7851,0.7041,0.6917,0.6233,0.6831,0.7159,0.7287,0.6552,0.6624,0.6673,0.723,0.7572,0.8495,0.749,0.6727,0.707,0.6991,0.7035,0.7161,0.7311,0.6547,0.7551,0.6832,0.7168,0.6524],"stale/w2_barycenter λ=0.5/drift=0.0":[1.8639,2.1778,2.5166,2.5705,2.2034,1.8816,1.642,1.3195,1.0599,1.0499,0.9685,0.9467,0.8458,0.7643,0.7469,0.7065,0.7584,0.725,0.7703,0.8604,0.7398,0.7487,0.7266,0.677,0.7275,0.7102,0.695,0.6602,0.7268,0.7273,0.6777,0.6424,0.6068,0.6464,0.6012,0.7355,0.6762,0.6453,0.604,0.6228,0.6393,0.6718,0.6095,0.6263,0.6514,0.6515,0.6892,0.7454,0.6867,0.6682,0.6962,0.6726,0.6486,0.6175,0.6215,0.5869,0.6811,0.6188,0.6338,0.6024],"stale/w2_barycenter λ=1/drift=0.0":[1.8639,2.2305,2.417,2.2546,1.8326,1.5433,1.3092,1.0447,0.8647,0.9072,0.8456,0.8077,0.739,0.6857,0.6829,0.692,0.7406,0.7014,0.73,0.8245,0.7103,0.7335,0.7399,0.6678,0.7093,0.6904,0.6987,0.6741,0.7548,0.7429,0.658,0.6216,0.6209,0.6563,0.5794,0.7391,0.6793,0.6372,0.5948,0.6335,0.6826,0.7197,0.6252,0.6253,0.6427,0.6746,0.7091,0.7855,0.7153,0.6836,0.7025,0.6802,0.6719,0.6596,0.6947,0.6314,0.714,0.6735,0.6948,0.6209],"stale/mean/drift=0.05":[1.8649,2.1303,2.7194,3.3648,3.4456,3.3553,3.3523,3.1452,2.8042,2.694,2.2745,2.0208,1.9386,1.8837,2.1525,2.0126,1.9633,1.7958,1.7073,1.6875,1.623,1.6786,1.7305,1.6567,1.8788,1.9739,1.9494,1.6902,1.5312,1.3909,1.1425,1.1142,1.1831,1.2809,1.2909,1.4717,1.4371,1.473,1.5156,1.4706,1.3146,1.1785,0.9565,0.8957,0.9252,1.1445,1.3279,1.5042,1.3512,1.2675,1.2212,1.2228,1.2111,0.9993,0.957,0.8798,0.8438,1.0243,1.3109,1.3878],"stale/drop_late/drift=0.05":[1.8649,2.3819,2.4111,2.1242,1.6699,1.4158,1.2101,1.0164,0.8281,0.8865,0.8979,0.8689,0.8107,0.7845,0.787,0.793,0.8281,0.8175,0.8098,0.9467,0.8777,0.8925,0.8796,0.794,0.781,0.7566,0.8059,0.7684,0.7799,0.7878,0.7303,0.6497,0.7169,0.6811,0.7731,0.7684,0.7257,0.6778,0.7069,0.714,0.6852,0.7875,0.7315,0.754,0.6793,0.7038,0.7215,0.8651,0.7813,0.7109,0.7015,0.6841,0.7902,0.7142,0.8296,0.8673,0.8881,0.8516,0.793,0.756],"stale/w2_barycenter λ=0.5/drift=0.05":[1.8649,2.1854,2.5392,2.6197,2.2435,1.9299,1.691,1.3817,1.1012,1.1116,1.0812,1.0409,0.9339,0.8492,0.871,0.8347,0.8419,0.8335,0.8458,0.9368,0.845,0.8596,0.8289,0.7701,0.7316,0.6958,0.7455,0.6936,0.7471,0.7366,0.6631,0.6227,0.6798,0.6588,0.6837,0.7051,0.6743,0.6346,0.6453,0.6292,0.6057,0.7062,0.652,0.6941,0.6704,0.669,0.6798,0.7587,0.6959,0.669,0.6421,0.6189,0.6943,0.6205,0.6988,0.758,0.7756,0.6867,0.676,0.5903],"stale/w2_barycenter λ=1/drift=0.05":[1.8649,2.2379,2.4368,2.2952,1.8628,1.5738,1.3466,1.1016,0.8919,0.9364,0.9289,0.8888,0.8061,0.764,0.7783,0.7791,0.7891,0.7922,0.7884,0.9009,0.8215,0.8521,0.8273,0.7452,0.7132,0.6987,0.757,0.713,0.7505,0.7354,0.6693,0.6088,0.6759,0.6632,0.7014,0.7226,0.6691,0.6392,0.6636,0.6457,0.6149,0.7126,0.6762,0.7283,0.6686,0.6859,0.6853,0.7981,0.7196,0.6711,0.6601,0.6316,0.7098,0.6369,0.7319,0.7734,0.7738,0.6969,0.677,0.6028]},"acc":{"clean":{"mean":[86.4,3.0,0],"w1_median":[86.3,3.0,0]},"byzantine":{"mean/f=1":[49.3,6.3,3],"w1_median/f=1":[84.5,3.5,0],"mean/f=2":[23.4,8.9,3],"w1_median/f=2":[80.0,4.6,0],"mean/f=3":[14.4,3.2,3],"w1_median/f=3":[75.7,2.1,0]},"stale":{"mean/drift=0.0":[78.3,4.1,0],"drop_late/drift=0.0":[82.5,3.8,0],"w2_barycenter λ=0.5/drift=0.0":[84.2,3.9,0],"w2_barycenter λ=1/drift=0.0":[83.5,4.1,0],"mean/drift=0.05":[77.4,4.2,0],"drop_late/drift=0.05":[82.4,3.5,0],"w2_barycenter λ=0.5/drift=0.05":[84.7,3.2,0],"w2_barycenter λ=1/drift=0.05":[84.1,3.2,0]}}};
+</script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); });
+const NS="http://www.w3.org/2000/svg";
+const C={ink:"#32251a",ink2:"#5b4a3c",mute:"#8d7c6c",line:"#ece2d3",grid:"#efe6d8",rust:"#a63f1f",ochre:"#c9853f",sand:"#c9b79f",sage:"#6f7d5c"};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs={}){const t=el("text",Object.assign({x,y},attrs),parent);t.textContent=s;return t}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild)}
+const fmt=(x,d=2)=>Number(x).toFixed(d);
+
+/* ---------- Figure 1: spread ---------- */
+(function(){
+  const svg=document.getElementById("figSpread"),W=560,H=280,P={l:20,r:20,t:14,b:30};
+  const sx=x=>P.l+(x+5)/10*(W-P.l-P.r), pdf=(x,s)=>Math.exp(-x*x/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+  function draw(){
+    const a=+sA.value,b=+sB.value,bar=(a+b)/2,mom=Math.sqrt((a*a+b*b)/2),v=((a-bar)**2+(b-bar)**2)/2;
+    const ymax=pdf(0,Math.min(a,b,bar))*1.08, sy=y=>H-P.b-y/ymax*(H-P.t-P.b);
+    clear(svg);
+    el("line",{x1:P.l,x2:W-P.r,y1:H-P.b,y2:H-P.b,stroke:"#dccfbd"},svg);
+    for(let k=-4;k<=4;k+=2) txt(svg,sx(k),H-P.b+16,k,{"text-anchor":"middle"});
+    const path=(s,col,w,dash)=>{let d="";for(let i=0;i<=240;i++){const x=-5+10*i/240;d+=(i?"L":"M")+sx(x).toFixed(1)+","+sy(pdf(x,s)).toFixed(1)}el("path",{d,fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||""},svg)};
+    path(a,"#cdbba5",1.4,"4 4");path(b,"#cdbba5",1.4,"4 4");path(mom,C.ochre,2.2);path(bar,C.rust,2.6);
+    const w2=(mom-bar)**2;
+    document.getElementById("spreadOut").innerHTML=
+      `<span class="k">barycenter σ</span><span class="v">${fmt(bar)}  (mean of σ's)</span>
+       <span class="k">moment-average σ</span><span class="v">${fmt(mom)}</span>
+       <span class="k">variance inflation</span><span class="v">+${fmt(v,3)} = Var(σ)</span>
+       <span class="k">W₂² between them</span><span class="v">${fmt(w2,4)}</span>`;
+  }
+  sA.oninput=sB.oninput=draw;draw();
+})();
+
+/* ---------- Figure 2: Byzantine ---------- */
+(function(){
+  const svg=document.getElementById("figByz"),W=560,H=360;
+  let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const gauss=()=>{let u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const cx=200,cy=190;
+  const honest=Array.from({length:8},()=>[cx+gauss()*34,cy+gauss()*30]);
+  let adv=[[440,90]];
+  const hm=[honest.reduce((s,p)=>s+p[0],0)/8,honest.reduce((s,p)=>s+p[1],0)/8];
+  const r=Math.max(...honest.map(p=>Math.hypot(p[0]-hm[0],p[1]-hm[1])));
+  function median(pts){let z=[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
+    for(let it=0;it<300;it++){let nx=0,ny=0,dn=0;for(const p of pts){const d=Math.max(Math.hypot(p[0]-z[0],p[1]-z[1]),1e-6);nx+=p[0]/d;ny+=p[1]/d;dn+=1/d}z=[nx/dn,ny/dn]}return z}
+  let drag=-1;
+  function draw(){
+    clear(svg);
+    for(let x=0;x<=W;x+=40)el("line",{x1:x,x2:x,y1:0,y2:H,stroke:C.grid},svg);
+    for(let y=0;y<=H;y+=40)el("line",{x1:0,x2:W,y1:y,y2:y,stroke:C.grid},svg);
+    const pts=honest.concat(adv),n=pts.length,beta=adv.length/n;
+    const mean=[pts.reduce((s,p)=>s+p[0],0)/n,pts.reduce((s,p)=>s+p[1],0)/n],med=median(pts);
+    if(beta<0.5){const Cb=(1-beta)/Math.sqrt(1-2*beta);el("circle",{cx:hm[0],cy:hm[1],r:Cb*r,fill:"none",stroke:C.sage,"stroke-dasharray":"4 5","stroke-width":1.2},svg)}
+    for(const p of honest)el("circle",{cx:p[0],cy:p[1],r:6,fill:"#d8c7af",stroke:"#b9a487"},svg);
+    for(const p of honest)el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#e4d6c2"},svg);
+    adv.forEach((p,i)=>{el("line",{x1:p[0],y1:p[1],x2:med[0],y2:med[1],stroke:"#e9c4b6"},svg);const c=el("circle",{cx:p[0],cy:p[1],r:9,fill:C.rust,stroke:"#fff","stroke-width":2,style:"cursor:grab"},svg);c.dataset.i=i});
+    el("path",{d:`M${mean[0]-8},${mean[1]}L${mean[0]+8},${mean[1]}M${mean[0]},${mean[1]-8}L${mean[0]},${mean[1]+8}`,stroke:C.ink2,"stroke-width":2.6},svg);
+    txt(svg,mean[0]+11,mean[1]-8,"mean",{fill:C.ink2,"font-weight":600});
+    el("rect",{x:med[0]-6,y:med[1]-6,width:12,height:12,fill:C.sage,transform:`rotate(45 ${med[0]} ${med[1]})`},svg);
+    txt(svg,med[0]+11,med[1]+16,"median",{fill:C.sage,"font-weight":600});
+    const dm=Math.hypot(mean[0]-hm[0],mean[1]-hm[1]),dd=Math.hypot(med[0]-hm[0],med[1]-hm[1]);
+    document.getElementById("byzOut").innerHTML=
+     `<span class="k">adversaries</span><span class="v">${adv.length} of ${n} (β = ${fmt(beta)})</span>
+      <span class="k">mean, distance from honest centre</span><span class="v">${fmt(dm/r)} · r</span>
+      <span class="k">median, distance from honest centre</span><span class="v">${fmt(dd/r)} · r</span>
+      <span class="k">guarantee C<sub>β</sub></span><span class="v">${beta<0.5?fmt((1-beta)/Math.sqrt(1-2*beta)):"none (β ≥ ½)"}</span>`;
+  }
+  function pos(e){const b=svg.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-b.left)/b.width*W,(t.clientY-b.top)/b.height*H]}
+  const down=e=>{const p=pos(e);let best=-1,bd=30;adv.forEach((a,i)=>{const d=Math.hypot(a[0]-p[0],a[1]-p[1]);if(d<bd){bd=d;best=i}});drag=best;if(drag>=0)e.preventDefault()};
+  const move=e=>{if(drag<0)return;const p=pos(e);adv[drag]=[Math.max(8,Math.min(W-8,p[0])),Math.max(8,Math.min(H-8,p[1]))];draw();e.preventDefault()};
+  svg.addEventListener("pointerdown",down);window.addEventListener("pointermove",move);window.addEventListener("pointerup",()=>drag=-1);
+  addAdv.onclick=()=>{if(adv.length<7){adv.push([380+rnd()*150,40+rnd()*280]);draw()}};
+  rmAdv.onclick=()=>{if(adv.length>0){adv.pop();draw()}};
+  farAdv.onclick=()=>{adv=adv.map((p,i)=>[W-14,24+i*44]);draw()};
+  draw();
+})();
+
+/* ---------- Figure 3: staleness ---------- */
+(function(){
+  const s=[0,0,0,0,1,2,3,5],svg=document.getElementById("figStale"),sw=document.getElementById("figW");
+  const W=560,H=300,P={l:44,r:14,t:14,b:36},LMAX=4;
+  const weights=l=>{const e=s.map(v=>Math.exp(-l*v)),z=e.reduce((a,b)=>a+b,0);return e.map(v=>v/z)};
+  function draw(){
+    const kap=Math.pow(10,+kappa.value);
+    const L=[],B=[],V=[],T=[];for(let i=0;i<=200;i++){const l=LMAX*i/200,w=weights(l),sb=w.reduce((a,wi,j)=>a+wi*s[j],0),sq=w.reduce((a,wi)=>a+wi*wi,0);L.push(l);B.push(kap*sb*sb);V.push(sq);T.push(kap*sb*sb+sq)}
+    const ymax=Math.max(...T.slice(0,1),...V,...T)*1.05, sx=l=>P.l+l/LMAX*(W-P.l-P.r), sy=y=>H-P.b-y/ymax*(H-P.t-P.b);
+    clear(svg);
+    for(let k=0;k<=4;k++){const y=ymax*k/4;el("line",{x1:P.l,x2:W-P.r,y1:sy(y),y2:sy(y),stroke:C.grid},svg);txt(svg,P.l-8,sy(y)+4,fmt(y,2),{"text-anchor":"end"})}
+    for(let l=0;l<=LMAX;l++)txt(svg,sx(l),H-P.b+18,l,{"text-anchor":"middle"});
+    txt(svg,(W+P.l)/2,H-4,"λ (staleness penalty)",{"text-anchor":"middle"});
+    const line=(Y,col,w)=>{let d="";Y.forEach((y,i)=>d+=(i?"L":"M")+sx(L[i]).toFixed(1)+","+sy(y).toFixed(1));el("path",{d,fill:"none",stroke:col,"stroke-width":w},svg)};
+    line(B,C.ochre,2);line(V,C.sage,2);line(T,C.rust,2.8);
+    let im=0;T.forEach((t,i)=>{if(t<T[im])im=i});
+    el("line",{x1:sx(L[im]),x2:sx(L[im]),y1:P.t,y2:H-P.b,stroke:C.rust,"stroke-dasharray":"3 4"},svg);
+    el("circle",{cx:sx(L[im]),cy:sy(T[im]),r:5,fill:C.rust},svg);
+    txt(svg,sx(L[im])+8,P.t+12,"optimal λ",{fill:C.rust,"font-weight":600});
+    const w=weights(L[im]),neff=1/w.reduce((a,b)=>a+b*b,0);
+    document.getElementById("staleOut").innerHTML=
+      `<span class="k">optimal λ</span><span class="v">${L[im]>=LMAX-1e-9?"≥ "+LMAX+" (drop late)":fmt(L[im])}</span>
+       <span class="k">total at λ = 0 (average)</span><span class="v">${fmt(T[0],3)}</span>
+       <span class="k">total at optimum</span><span class="v">${fmt(T[im],3)}</span>
+       <span class="k">effective workers</span><span class="v">${fmt(neff,1)} of 8</span>`;
+    clear(sw);const bw=30;w.forEach((wi,j)=>{const h=wi/0.27*80;el("rect",{x:10+j*36,y:92-h,width:bw,height:h,rx:3,fill:s[j]?C.ochre:"#bfae95"},sw);txt(sw,10+j*36+bw/2,108,"s="+s[j],{"text-anchor":"middle","font-size":10})});
+  }
+  kappa.oninput=draw;draw();
+})();
+
+/* ---------- Figure 4: Byzantine results ---------- */
+(function(){
+  const A=DATA.acc, svg=document.getElementById("figAcc"),W=520,H=300,P={l:44,r:16,t:14,b:40};
+  const get=(rule,f)=>f===0?A.clean[rule]:A.byzantine[rule+"/f="+f];
+  const sx=f=>P.l+f/3*(W-P.l-P.r),sy=y=>H-P.b-y/100*(H-P.t-P.b);
+  for(let y=0;y<=100;y+=20){el("line",{x1:P.l,x2:W-P.r,y1:sy(y),y2:sy(y),stroke:C.grid},svg);txt(svg,P.l-8,sy(y)+4,y,{"text-anchor":"end"})}
+  for(let f=0;f<=3;f++)txt(svg,sx(f),H-P.b+18,f,{"text-anchor":"middle"});
+  txt(svg,(W+P.l)/2,H-6,"adversarial workers (of 8)",{"text-anchor":"middle"});
+  [["mean",C.ink2],["w1_median",C.sage]].forEach(([rule,col])=>{
+    let d="";for(let f=0;f<=3;f++){const [m,sd,dv]=get(rule,f);d+=(f?"L":"M")+sx(f)+","+sy(m);
+      el("line",{x1:sx(f),x2:sx(f),y1:sy(m-sd),y2:sy(m+sd),stroke:col,"stroke-width":1.4},svg);}
+    el("path",{d,fill:"none",stroke:col,"stroke-width":2.6},svg);
+    for(let f=0;f<=3;f++){const [m,,dv]=get(rule,f);el("circle",{cx:sx(f),cy:sy(m),r:dv?6:4.5,fill:dv?"#fff":col,stroke:col,"stroke-width":2},svg);
+      {const L=rule==="mean"&&f>0;txt(svg,sx(f)+(L?-8:8),sy(m)+(rule==="mean"?16:-9),fmt(m,1)+(dv?" ✕":""),{"text-anchor":L?"end":"start",fill:col,"font-weight":500})}}
+  });
+  txt(svg,W-P.r,P.t+8,"✕ diverged in 3/3 seeds",{"text-anchor":"end"});
+  // loss panels
+  const box=document.getElementById("lossPanels");
+  for(let f=0;f<=3;f++){
+    const s=el("svg",{viewBox:"0 0 220 150"});const wrap=document.createElement("div");wrap.appendChild(s);box.appendChild(wrap);
+    const m=f?DATA.curves["byzantine/mean/f="+f]:DATA.curves["clean/mean"], g=f?DATA.curves["byzantine/w1_median/f="+f]:DATA.curves["clean/w1_median"];
+    const lo=Math.log10(0.3),hi=Math.log10(3e5),PP={l:30,r:6,t:18,b:20};
+    const X=i=>PP.l+i/59*(220-PP.l-PP.r),Y=v=>150-PP.b-(Math.log10(Math.max(v,0.3))-lo)/(hi-lo)*(150-PP.t-PP.b);
+    [1,100,1e4].forEach(v=>{el("line",{x1:PP.l,x2:214,y1:Y(v),y2:Y(v),stroke:C.grid},s);txt(s,PP.l-4,Y(v)+3,v>=1e4?"10⁴":v,{"text-anchor":"end","font-size":9})});
+    txt(s,PP.l,11,f?`${f} adversar${f>1?"ies":"y"}`:"all honest",{fill:C.ink,"font-weight":500,"font-size":10.5});
+    [[m,C.ink2],[g,C.sage]].forEach(([arr,col])=>{let d="";arr.forEach((v,i)=>d+=(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1));el("path",{d,fill:"none",stroke:col,"stroke-width":1.8},s)});
+    txt(s,214,150-4,"round 60",{"text-anchor":"end","font-size":9});
+  }
+})();
+
+/* ---------- Figure 5: late workers ---------- */
+(function(){
+  const S=DATA.acc.stale,svg=document.getElementById("figLate"),W=1000,H=280,P={l:46,r:10,t:14,b:44};
+  const rules=[["mean","Euclidean mean (λ = 0)"],["drop_late","Drop late workers (λ = ∞)"],["w2_barycenter λ=0.5","W₂ barycenter, λ = 0.5"],["w2_barycenter λ=1","W₂ barycenter, λ = 1"]];
+  const y0=70,y1=90,sy=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);
+  for(let y=y0;y<=y1;y+=5){el("line",{x1:P.l,x2:W-P.r,y1:sy(y),y2:sy(y),stroke:C.grid},svg);txt(svg,P.l-8,sy(y)+4,y,{"text-anchor":"end"})}
+  const gw=(W-P.l-P.r)/rules.length;
+  rules.forEach(([k,label],i)=>{
+    [["0.0","#d9c3a5"],["0.05",C.rust]].forEach(([d,col],j)=>{
+      const [m,sd]=S[`${k}/drift=${d}`],x=P.l+i*gw+gw/2-62+j*66,bw=58;
+      el("rect",{x,y:sy(m),width:bw,height:sy(y0)-sy(m),fill:col,rx:3},svg);
+      el("line",{x1:x+bw/2,x2:x+bw/2,y1:sy(Math.min(m+sd,y1)),y2:sy(Math.max(m-sd,y0)),stroke:C.ink,"stroke-width":1.2,opacity:.55},svg);
+      txt(svg,x+bw/2,sy(m)-8,fmt(m,1),{"text-anchor":"middle",fill:C.ink,"font-weight":500});
+    });
+    txt(svg,P.l+i*gw+gw/2,H-P.b+22,label,{"text-anchor":"middle",fill:C.ink2,"font-size":12});
+  });
+})();
+
+/* ---------- Table ---------- */
+(function(){
+  const A=DATA.acc,tb=document.querySelector("#tbl tbody");
+  const cell=(v,best)=>{if(!v)return `<td class="bad">—</td>`;const [m,sd,dv]=v;return `<td class="${dv?"bad":best?"best":""}">${fmt(m,1)} ± ${fmt(sd,1)}${dv?" <span style='font-size:11px'>(diverged)</span>":""}</td>`};
+  let h=`<tr class="group"><td colspan="6">Adversarial workers</td></tr>`;
+  for(let f=0;f<=3;f++){const m=f?A.byzantine["mean/f="+f]:A.clean.mean,g=f?A.byzantine["w1_median/f="+f]:A.clean.w1_median;
+    h+=`<tr><td>${f} of 8 ${f?"sign-flipped ×5":"(all honest)"}</td>${cell(m,m[0]>g[0])}${cell(g,g[0]>=m[0])}<td class="bad">—</td><td class="bad">—</td><td class="bad">—</td></tr>`}
+  h+=`<tr class="group"><td colspan="6">Four of eight workers late (1, 2, 3, 5 rounds)</td></tr>`;
+  [["0.0","Static data"],["0.05","Drifting data"]].forEach(([d,lab])=>{
+    const r=k=>A.stale[`${k}/drift=${d}`],vals=[r("mean"),r("drop_late"),r("w2_barycenter λ=0.5"),r("w2_barycenter λ=1")],mx=Math.max(...vals.map(v=>v[0]));
+    h+=`<tr><td>${lab}</td>${cell(vals[0],vals[0][0]===mx)}<td class="bad">—</td>${cell(vals[1],vals[1][0]===mx)}${cell(vals[2],vals[2][0]===mx)}${cell(vals[3],vals[3][0]===mx)}</tr>`});
+  tb.innerHTML=h;
+})();
+</script>
+</body>
+</html>
